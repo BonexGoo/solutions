@@ -1,0 +1,82 @@
+{
+	"guard": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<configuration><system.webServer><handlers><clear/></handlers><directoryBrowse enabled=\"false\"/><security><authorization><clear/><add accessType=\"Deny\" users=\"*\"/></authorization></security></system.webServer></configuration>\r\n",
+	"builder": "@echo off\r\nsetlocal EnableExtensions DisableDelayedExpansion\r\nrem Only index public AppSite asset folders. Skip private folders.\r\nrem Usage: rebuild_zayapp_index.bat [--no-pause]\r\nset \"ZAYAPP_INDEX_SELF=%~f0\"\r\nset \"ZAYAPP_INDEX_ROOT=%~dp0\"\r\nset \"ZAYAPP_INDEX_NO_PAUSE=\"\r\nif /i \"%~1\"==\"--no-pause\" set \"ZAYAPP_INDEX_NO_PAUSE=1\"\r\n\r\n\"%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoLogo -NoProfile -NonInteractive -Command \"$ErrorActionPreference='Stop'; try { $source=[IO.File]::ReadAllText($env:ZAYAPP_INDEX_SELF); $marker='#==ZAYAPP_INDEX_POWERSHELL=='; $offset=$source.LastIndexOf($marker, [StringComparison]::Ordinal); if ($offset -lt 0) { throw 'Embedded PowerShell script was not found.' }; & ([ScriptBlock]::Create($source.Substring($offset + $marker.Length))) } catch { [Console]::Error.WriteLine(('[ERROR] ' + $_.Exception.Message)); exit 1 }\"\r\nset \"ZAYAPP_INDEX_EXIT=%ERRORLEVEL%\"\r\nif not \"%ZAYAPP_INDEX_EXIT%\"==\"0\" echo [ERROR] zayapp_index.json was not rebuilt.\r\nif not defined ZAYAPP_INDEX_NO_PAUSE pause\r\nexit /b %ZAYAPP_INDEX_EXIT%\r\n\r\n#==ZAYAPP_INDEX_POWERSHELL==\r\n# Requires Windows PowerShell 5.1. No separate PS1 or other dependency is needed.\r\n$ErrorActionPreference = 'Stop'\r\nSet-StrictMode -Version 2.0\r\n$temporaryPath = $null\r\n$exitCode = 1\r\n\r\ntry {\r\n    $root = [IO.Path]::GetFullPath($env:ZAYAPP_INDEX_ROOT)\r\n    $rootInfo = [IO.DirectoryInfo]::new($root)\r\n    if (-not $rootInfo.Exists) {\r\n        throw ('The BAT folder does not exist: ' + $root)\r\n    }\r\n\r\n    $rootPrefix = $rootInfo.FullName\r\n    $separator = [string][IO.Path]::DirectorySeparatorChar\r\n    if (-not $rootPrefix.EndsWith($separator, [StringComparison]::Ordinal)) {\r\n        $rootPrefix += $separator\r\n    }\r\n\r\n    $targetPath = [IO.Path]::Combine($root, 'zayapp_index.json')\r\n    $invariant = [Globalization.CultureInfo]::InvariantCulture\r\n    $reparsePoint = [IO.FileAttributes]::ReparsePoint\r\n    $pending = [Collections.Generic.Stack[IO.DirectoryInfo]]::new()\r\n    $byPath = [Collections.Generic.SortedDictionary[string,object]]::new([StringComparer]::Ordinal)\r\n    $folderCount = 0\r\n    $skippedLinks = 0\r\n    $skippedDotFolders = 0\r\n    $skippedIndexRoots = 0\r\n    $indexBuilderName = 'rebuild_zayapp_index.bat'\r\n\r\n    # Public AppSite v1 assets only, never the private project folder.\r\n    $publicDirs = @('apng', 'font', 'image', 'sound', 'widget')\r\n    foreach ($folder in $rootInfo.GetDirectories()) {\r\n        if ($publicDirs -cnotcontains $folder.Name) { continue }\r\n        if (($folder.Attributes -band $reparsePoint) -ne 0) {\r\n            $skippedLinks++\r\n            continue\r\n        }\r\n        # Skip dot-prefixed folders and independent index roots entirely.\r\n        if ($folder.Name.StartsWith('.', [StringComparison]::Ordinal)) {\r\n            $skippedDotFolders++\r\n            continue\r\n        }\r\n        if ([IO.File]::Exists([IO.Path]::Combine($folder.FullName, $indexBuilderName))) {\r\n            $skippedIndexRoots++\r\n            continue\r\n        }\r\n        $pending.Push($folder)\r\n        $folderCount++\r\n    }\r\n\r\n    [Console]::WriteLine(('Scanning {0} folder(s) in: {1}' -f $folderCount, $root))\r\n\r\n    while ($pending.Count -gt 0) {\r\n        $directory = $pending.Pop()\r\n        foreach ($item in $directory.GetFileSystemInfos()) {\r\n            if ($item.Name.StartsWith('.', [StringComparison]::Ordinal)) { continue }\r\n            $item.Refresh()\r\n            if (-not $item.Exists) {\r\n                throw ('An item disappeared during the scan: ' + $item.FullName)\r\n            }\r\n            # Do not follow links or junctions outside the asset tree or in loops.\r\n            if (($item.Attributes -band $reparsePoint) -ne 0) {\r\n                $skippedLinks++\r\n                continue\r\n            }\r\n            if ($item -is [IO.DirectoryInfo]) {\r\n                # Apply the same exclusions at every directory depth.\r\n                if ($item.Name.StartsWith('.', [StringComparison]::Ordinal)) {\r\n                    $skippedDotFolders++\r\n                    continue\r\n                }\r\n                if ([IO.File]::Exists([IO.Path]::Combine($item.FullName, $indexBuilderName))) {\r\n                    $skippedIndexRoots++\r\n                    continue\r\n                }\r\n                $pending.Push($item)\r\n                continue\r\n            }\r\n\r\n            $relativePath = $item.FullName.Substring($rootPrefix.Length).Replace('\\', '/')\r\n            $byPath.Add($relativePath, [ordered]@{\r\n                atime = $item.LastAccessTimeUtc.ToFileTimeUtc().ToString($invariant)\r\n                ctime = $item.CreationTimeUtc.ToFileTimeUtc().ToString($invariant)\r\n                mtime = $item.LastWriteTimeUtc.ToFileTimeUtc().ToString($invariant)\r\n                path  = $relativePath\r\n                size  = $item.Length.ToString($invariant)\r\n            })\r\n        }\r\n    }\r\n\r\n    # Keep list an array even with zero or one file. Paths use ordinal sorting.\r\n    $entries = [Collections.Generic.List[object]]::new()\r\n    foreach ($entry in $byPath.Values) {\r\n        $entries.Add($entry)\r\n    }\r\n    $document = [ordered]@{\r\n        list = $entries.ToArray()\r\n        version = 'zayapp_index_v1'\r\n    }\r\n    $json = ConvertTo-Json -InputObject $document -Depth 4\r\n\r\n    # Write completely before replacing the old index; leave it intact on failure.\r\n    $temporaryPath = [IO.Path]::Combine($root, ('.zayapp_index.' + [Guid]::NewGuid().ToString('N') + '.tmp'))\r\n    $encoding = [Text.UTF8Encoding]::new($false)\r\n    [IO.File]::WriteAllText($temporaryPath, ($json + [Environment]::NewLine), $encoding)\r\n\r\n    if ([IO.File]::Exists($targetPath)) {\r\n        if (([IO.File]::GetAttributes($targetPath) -band $reparsePoint) -ne 0) {\r\n            throw 'The output index is a link. Use a regular zayapp_index.json file.'\r\n        }\r\n        [IO.File]::Replace($temporaryPath, $targetPath, [System.Management.Automation.Language.NullString]::Value)\r\n    }\r\n    else {\r\n        [IO.File]::Move($temporaryPath, $targetPath)\r\n    }\r\n    $temporaryPath = $null\r\n    $exitCode = 0\r\n\r\n    [Console]::WriteLine(('OK: {0} folder(s), {1} file(s).' -f $folderCount, $entries.Count))\r\n    [Console]::WriteLine(('Written: ' + $targetPath))\r\n    if ($skippedLinks -gt 0) {\r\n        [Console]::WriteLine(('Skipped {0} symbolic link / junction item(s).' -f $skippedLinks))\r\n    }\r\n    if ($skippedDotFolders -gt 0) {\r\n        [Console]::WriteLine(('Skipped {0} dot-prefixed folder(s).' -f $skippedDotFolders))\r\n    }\r\n    if ($skippedIndexRoots -gt 0) {\r\n        [Console]::WriteLine(('Skipped {0} independent index root(s).' -f $skippedIndexRoots))\r\n    }\r\n}\r\ncatch {\r\n    [Console]::Error.WriteLine(('[ERROR] ' + $_.Exception.Message))\r\n}\r\nfinally {\r\n    if ($temporaryPath -and [IO.File]::Exists($temporaryPath)) {\r\n        try {\r\n            [IO.File]::Delete($temporaryPath)\r\n        }\r\n        catch {\r\n            [Console]::Error.WriteLine(('[WARNING] Could not remove temporary file: ' + $temporaryPath))\r\n        }\r\n    }\r\n}\r\n\r\nexit $exitCode\r\n",
+	"list": [
+		{
+			"path": "apng/gz_busy.apng",
+			"size": "226818"
+		},
+		{
+			"path": "apng/gz_done.apng",
+			"size": "78659"
+		},
+		{
+			"path": "font/NotoSansCJKjp-Bold.otf",
+			"size": "17032620"
+		},
+		{
+			"path": "font/NotoSansCJKjp-LICENSE.txt",
+			"size": "4348"
+		},
+		{
+			"path": "font/NotoSansCJKjp-Regular.otf",
+			"size": "16467712"
+		},
+		{
+			"path": "font/Roboto-LICENSE.txt",
+			"size": "4394"
+		},
+		{
+			"path": "font/Roboto-Regular.ttf",
+			"size": "146004"
+		},
+		{
+			"path": "font/Roboto-SemiBold.ttf",
+			"size": "146760"
+		},
+		{
+			"path": "font/SUIT-LICENSE.txt",
+			"size": "4327"
+		},
+		{
+			"path": "font/SUIT-Regular.ttf",
+			"size": "594324"
+		},
+		{
+			"path": "font/SUIT-SemiBold.ttf",
+			"size": "591696"
+		},
+		{
+			"path": "image/genzay_atlas.png",
+			"size": "270541"
+		},
+		{
+			"path": "image/icon/genzay.png",
+			"size": "9808"
+		},
+		{
+			"path": "image/icon/genzay_512.png",
+			"size": "225185"
+		},
+		{
+			"path": "sound/gz_drop.wav",
+			"size": "10278"
+		},
+		{
+			"path": "sound/gz_error.wav",
+			"size": "28712"
+		},
+		{
+			"path": "sound/gz_press.wav",
+			"size": "9572"
+		},
+		{
+			"path": "sound/gz_success.wav",
+			"size": "30034"
+		},
+		{
+			"path": "sound/gz_tap.wav",
+			"size": "5956"
+		}
+	]
+}

@@ -1,0 +1,880 @@
+﻿{
+	"atlas": [
+		{
+			"path": "genzay_atlas.png"
+		}
+	],
+	"fonts": [
+		{
+			"path": "font/SUIT-Regular.ttf"
+		},
+		{
+			"path": "font/SUIT-SemiBold.ttf"
+		},
+		{
+			"path": "font/Roboto-Regular.ttf"
+		},
+		{
+			"path": "font/Roboto-SemiBold.ttf"
+		},
+		{
+			"path": "font/NotoSansCJKjp-Regular.otf"
+		},
+		{
+			"path": "font/NotoSansCJKjp-Bold.otf"
+		}
+	],
+	"labels": {
+		"localgrant": {
+			"ko": "설정에서 로컬 파일 접근을 허용해 주세요.",
+			"en": "Allow local file access in Settings.",
+			"ja": "設定でローカルファイルへのアクセスを許可してください。"
+		},
+		"localblocked": {
+			"ko": "로컬 주소에서 일반 창으로 열어 주세요.",
+			"en": "Open a local address in a regular window.",
+			"ja": "通常のウィンドウでローカルのアドレスを開いてください。"
+		},
+		"localsaveerr": {
+			"ko": "권한을 저장하지 못했습니다. 다시 시도해 주세요.",
+			"en": "Could not save this setting. Try again.",
+			"ja": "設定を保存できませんでした。もう一度お試しください。"
+		},
+		"localcancel": {
+			"ko": "접근 권한을 변경하지 않았습니다.",
+			"en": "File access is unchanged.",
+			"ja": "アクセス権限は変更されていません。"
+		},
+		"localaccess": {
+			"ko": "로컬 파일 접근",
+			"en": "Local file access",
+			"ja": "ローカルファイルへのアクセス"
+		},
+		"localactive": {
+			"ko": "로컬 파일 접근 허용됨",
+			"en": "Local file access enabled",
+			"ja": "ローカルファイル利用許可済み"
+		},
+		"localaction": {
+			"ko": "접근 허용",
+			"en": "Allow access",
+			"ja": "許可する"
+		},
+		"localrevoke": {
+			"ko": "권한 해제",
+			"en": "Revoke access",
+			"ja": "許可を取り消す"
+		},
+		"localoff": {
+			"ko": "사용 불가",
+			"en": "Unavailable",
+			"ja": "利用不可"
+		},
+		"localhint": {
+			"ko": "이 사이트에서 프로젝트 파일을 읽고 저장할 수 있게 합니다.",
+			"en": "Let this site read and save project files.",
+			"ja": "このサイトにプロジェクトの読み書きを許可します。"
+		},
+		"localremember": {
+			"ko": "다음에 실행할 때도 이 사이트의 권한이 유지됩니다.",
+			"en": "Access stays on when you reopen this site.",
+			"ja": "次回からもこのサイトの許可が有効です。"
+		},
+		"pickerr": {
+			"ko": "폴더를 선택할 수 없습니다.",
+			"en": "Folder picker unavailable.",
+			"ja": "フォルダーを選択できません。"
+		},
+		"saveerr": {
+			"ko": "저장 실패. 변경된 파일을 확인하세요.",
+			"en": "Save failed. Check local changes.",
+			"ja": "保存失敗。変更を確認してください。"
+		},
+		"openerr": {
+			"ko": "폴더 또는 프로젝트를 열 수 없습니다.",
+			"en": "Cannot open this folder or project.",
+			"ja": "フォルダーまたはプロジェクトを開けません。"
+		},
+		"interrupted": {
+			"ko": "요청이 중단됐습니다.",
+			"en": "Request interrupted.",
+			"ja": "処理が中断されました。"
+		},
+		"createerr": {
+			"ko": "상위 폴더와 새 앱 ID를 확인하세요.",
+			"en": "Check the parent folder and new app ID.",
+			"ja": "親フォルダーとアプリ ID を確認してください。"
+		},
+		"deployerr": {
+			"ko": "배포할 폴더와 파일을 확인하세요.",
+			"en": "Check the publish folder and files.",
+			"ja": "公開先のファイルを確認してください。"
+		},
+		"referr": {
+			"ko": "참고자료 없음",
+			"en": "Missing reference",
+			"ja": "参照なし"
+		},
+		"imageserr": {
+			"ko": "이미지는 최대 5개입니다.",
+			"en": "Use up to five images.",
+			"ja": "画像は最大5枚です。"
+		},
+		"emptyerr": {
+			"ko": "요청을 입력해 주세요.",
+			"en": "Enter a request.",
+			"ja": "リクエストを入力してください。"
+		},
+		"needlogin": {
+			"ko": "ChatGPT에 연결하세요.",
+			"en": "Sign in with ChatGPT.",
+			"ja": "ChatGPT に接続してください。"
+		},
+		"building": {
+			"ko": "작업 중…",
+			"en": "Building…",
+			"ja": "作成中…"
+		},
+		"invalid": {
+			"ko": "결과 형식이나 외부 변경을 확인하세요.",
+			"en": "Check output format or local changes.",
+			"ja": "出力形式とローカルの変更を確認してください。"
+		},
+		"error": {
+			"ko": "완료되지 않음",
+			"en": "Incomplete",
+			"ja": "未完了"
+		},
+		"selectproject": {
+			"ko": "먼저 프로젝트를 선택하세요.",
+			"en": "Select a project first.",
+			"ja": "先にプロジェクトを選択してください。"
+		},
+		"tag": {
+			"ko": "ZayApp 사이트 제작 도구",
+			"en": "ZayApp site builder",
+			"ja": "ZayApp サイト制作"
+		},
+		"project": {
+			"ko": "프로젝트",
+			"en": "Project",
+			"ja": "プロジェクト"
+		},
+		"new": {
+			"ko": "새 요청",
+			"en": "New request",
+			"ja": "新しい依頼"
+		},
+		"results": {
+			"ko": "ZayApp 사이트 결과",
+			"en": "ZayApp sites",
+			"ja": "ZayApp サイト"
+		},
+		"requests": {
+			"ko": "작업 요청",
+			"en": "Requests",
+			"ja": "作業依頼"
+		},
+		"mine": {
+			"ko": "나의 요청",
+			"en": "My request",
+			"ja": "依頼内容"
+		},
+		"answer": {
+			"ko": "GPT 결과",
+			"en": "GPT result",
+			"ja": "GPT の結果"
+		},
+		"deploy": {
+			"ko": "배포",
+			"en": "Deploy",
+			"ja": "公開"
+		},
+		"run": {
+			"ko": "실행",
+			"en": "Run",
+			"ja": "実行"
+		},
+		"deployed": {
+			"ko": "배포됨",
+			"en": "Live",
+			"ja": "公開中"
+		},
+		"initial": {
+			"ko": "기본 사이트",
+			"en": "Starter site",
+			"ja": "初期サイト"
+		},
+		"refs": {
+			"ko": "참고자료",
+			"en": "References",
+			"ja": "参考資料"
+		},
+		"add": {
+			"ko": "추가",
+			"en": "Add",
+			"ja": "追加"
+		},
+		"join": {
+			"ko": "참고자료를 누르거나 입력칸에 끌어 놓으세요.",
+			"en": "Tap a reference or drag it into the request.",
+			"ja": "資料を選ぶか入力欄にドラッグしてください。"
+		},
+		"emptyref": {
+			"ko": "이미지나 문서를 추가하세요.",
+			"en": "Add an image or document.",
+			"ja": "画像や資料を追加してください。"
+		},
+		"pick": {
+			"ko": "프로젝트 폴더 지정",
+			"en": "Choose folder",
+			"ja": "フォルダーを選択"
+		},
+		"pickmsg": {
+			"ko": "작업할 상위 폴더를 선택하세요.",
+			"en": "Select the parent folder for your sites.",
+			"ja": "サイトの保存先を選択してください。"
+		},
+		"newproject": {
+			"ko": "프로젝트 추가",
+			"en": "Create project",
+			"ja": "プロジェクト追加"
+		},
+		"existing": {
+			"ko": "프로젝트 열기",
+			"en": "Open project",
+			"ja": "プロジェクトを開く"
+		},
+		"example": {
+			"ko": "프로젝트 ID   예) helloworld",
+			"en": "Project ID, e.g. helloworld",
+			"ja": "プロジェクト ID 例 helloworld"
+		},
+		"start": {
+			"ko": "새 사이트 만들기",
+			"en": "Create a site",
+			"ja": "サイトを作成"
+		},
+		"prompt": {
+			"ko": "어떤 제이앱사이트를 만들까요?",
+			"en": "What would you like to build?",
+			"ja": "どんなサイトを作りますか？"
+		},
+		"request": {
+			"ko": "요청하기",
+			"en": "Generate",
+			"ja": "作成する"
+		},
+		"compose": {
+			"ko": "요청을 입력하세요. 예) {1}의 색감으로 만들어 줘.",
+			"en": "Describe the site. Try “Use the colors of {1}”.",
+			"ja": "例）{1} の配色を使って作成して。"
+		},
+		"hint": {
+			"ko": "현재 소스·최근 대화·인용 자료를 GPT에 전달합니다.",
+			"en": "GPT receives source, recent turns and cited files.",
+			"ja": "ソース・最近の対話・指定資料を GPT に送ります。"
+		},
+		"settings": {
+			"ko": "설정",
+			"en": "Settings",
+			"ja": "設定"
+		},
+		"lang": {
+			"ko": "언어",
+			"en": "Language",
+			"ja": "言語"
+		},
+		"volume": {
+			"ko": "버튼 사운드",
+			"en": "Sound volume",
+			"ja": "操作音量"
+		},
+		"online": {
+			"ko": "GPT 연결됨",
+			"en": "Connected",
+			"ja": "接続済み"
+		},
+		"wait": {
+			"ko": "작업 중…",
+			"en": "Working…",
+			"ja": "処理中…"
+		},
+		"done": {
+			"ko": "완료",
+			"en": "Done",
+			"ja": "完了"
+		},
+		"logout": {
+			"ko": "연결 해제",
+			"en": "Sign out",
+			"ja": "ログアウト"
+		},
+		"agent_waiting": {
+			"ko": "다른 창에서 Codex 시작 중",
+			"en": "Waiting for Codex",
+			"ja": "別の画面で Codex を起動中"
+		},
+		"agent_waiting_hint": {
+			"ko": "같은 포트에서 시작 중인 서비스를 기다립니다.",
+			"en": "Waiting for a service on the same port.",
+			"ja": "同じポートで起動中のサービスを待っています。"
+		},
+		"agent_handshake": {
+			"ko": "Codex 초기화 중",
+			"en": "Initializing Codex",
+			"ja": "Codex を初期化中"
+		},
+		"agent_handshake_hint": {
+			"ko": "로컬 서버에 연결했습니다. 응답을 확인합니다.",
+			"en": "Connected. Waiting for the first response.",
+			"ja": "接続しました。最初の応答を待っています。"
+		},
+		"agent_policy": {
+			"ko": "Codex 설정 확인 중",
+			"en": "Checking Codex settings",
+			"ja": "Codex の設定を確認中"
+		},
+		"agent_policy_hint": {
+			"ko": "로그인 방식과 작업 권한을 확인합니다.",
+			"en": "Checking sign-in method and permissions.",
+			"ja": "ログイン方法と権限を確認しています。"
+		},
+		"agent_account": {
+			"ko": "ChatGPT 계정 확인 중",
+			"en": "Checking ChatGPT account",
+			"ja": "ChatGPT アカウントを確認中"
+		},
+		"agent_account_hint": {
+			"ko": "Codex에 로그인 상태를 요청했습니다.",
+			"en": "Waiting for the sign-in status from Codex.",
+			"ja": "Codex にログイン状態を照会しました。"
+		},
+		"agent_clierror": {
+			"ko": "Codex CLI 실행 실패",
+			"en": "Codex CLI failed to run",
+			"ja": "Codex CLI の実行に失敗"
+		},
+		"agent_clierror_hint": {
+			"ko": "실행 파일을 찾았지만 버전 확인 명령이 실패했습니다.",
+			"en": "Found the CLI, but the version check failed.",
+			"ja": "CLI を検出しましたがバージョン確認に失敗しました。"
+		},
+		"agent_homeerror": {
+			"ko": "Codex 폴더 준비 실패",
+			"en": "Codex folder unavailable",
+			"ja": "Codex フォルダーが使えません"
+		},
+		"agent_homeerror_hint": {
+			"ko": "사용자 폴더의 쓰기 권한을 확인하세요.",
+			"en": "Check write access to your user folder.",
+			"ja": "ユーザーフォルダーの書き込み権限を確認してください。"
+		},
+		"agent_starterror": {
+			"ko": "Codex 시작 준비 실패",
+			"en": "Could not prepare Codex",
+			"ja": "Codex の起動準備に失敗"
+		},
+		"agent_starterror_hint": {
+			"ko": "사용자 폴더와 백그라운드 실행 권한을 확인하세요.",
+			"en": "Check user folders and background launch permissions.",
+			"ja": "ユーザーフォルダーとバックグラウンドの起動権限を確認してください。"
+		},
+		"agent_exited": {
+			"ko": "Codex 서버가 종료됨",
+			"en": "Codex server exited",
+			"ja": "Codex サーバーが終了しました"
+		},
+		"agent_exited_hint": {
+			"ko": "CLI 버전 확인 후 서버가 연결 전에 종료됐습니다.",
+			"en": "The CLI ran but the server stopped early.",
+			"ja": "CLI 確認後、接続前にサーバーが終了しました。"
+		},
+		"agent_initwait": {
+			"ko": "Codex 초기화 시간 초과",
+			"en": "Codex handshake timed out",
+			"ja": "初期化がタイムアウトしました"
+		},
+		"agent_initwait_hint": {
+			"ko": "서버에 연결됐지만 초기 응답이 없습니다.",
+			"en": "Connected but received no initial response.",
+			"ja": "接続後に初期応答がありません。"
+		},
+		"agent_policywait": {
+			"ko": "설정 확인 시간 초과",
+			"en": "Settings check timed out",
+			"ja": "設定確認がタイムアウトしました"
+		},
+		"agent_policywait_hint": {
+			"ko": "Codex 설정을 받지 못했습니다. 다시 연결하세요.",
+			"en": "No settings response. Reconnect to retry.",
+			"ja": "設定の応答がありません。再接続してください。"
+		},
+		"agent_accountwait": {
+			"ko": "계정 확인 시간 초과",
+			"en": "Account check timed out",
+			"ja": "アカウント確認がタイムアウト"
+		},
+		"agent_accountwait_hint": {
+			"ko": "Codex에서 계정 정보를 받지 못했습니다.",
+			"en": "Codex did not return the account status.",
+			"ja": "Codex からアカウントの応答がありません。"
+		},
+		"agent_initerror": {
+			"ko": "Codex 초기화 실패",
+			"en": "Codex handshake failed",
+			"ja": "Codex の初期化に失敗"
+		},
+		"agent_initerror_hint": {
+			"ko": "서버 연결 후 초기 응답을 처리하지 못했습니다.",
+			"en": "Could not read the initial server response.",
+			"ja": "接続後の初期応答を処理できませんでした。"
+		},
+		"agent_policyerror": {
+			"ko": "Codex 설정 확인 실패",
+			"en": "Codex settings rejected",
+			"ja": "Codex の設定を確認できません"
+		},
+		"agent_policyerror_hint": {
+			"ko": "이전에 실행한 Codex 서버를 종료하고 재시도하세요.",
+			"en": "Close the previous Codex server and retry.",
+			"ja": "以前の Codex サーバーを終了して再試行してください。"
+		},
+		"agent_accounterror": {
+			"ko": "계정 조회 실패",
+			"en": "Account check failed",
+			"ja": "アカウント照会に失敗"
+		},
+		"agent_accounterror_hint": {
+			"ko": "Codex에 연결됐지만 로그인 상태 확인에 실패했습니다.",
+			"en": "Connected but could not read sign-in status.",
+			"ja": "接続後にログイン状態を確認できませんでした。"
+		},
+		"agent_versioncheck": {
+			"ko": "Codex CLI 버전 확인 중",
+			"en": "Checking CLI version",
+			"ja": "CLI バージョンを確認中"
+		},
+		"agent_versioncheck_hint": {
+			"ko": "실행 파일이 응답하는지 확인합니다.",
+			"en": "Checking that the CLI can run.",
+			"ja": "CLI が実行できるか確認しています。"
+		},
+		"agent_listening": {
+			"ko": "Codex 서버 연결 중",
+			"en": "Connecting to Codex server",
+			"ja": "Codex サーバーに接続中"
+		},
+		"agent_listening_hint": {
+			"ko": "CLI 실행을 확인했습니다. 서버 응답을 기다립니다.",
+			"en": "CLI verified. Waiting for the server.",
+			"ja": "CLI を確認しました。応答を待っています。"
+		},
+		"agent_shellwait": {
+			"ko": "실행 명령 응답 없음",
+			"en": "No launcher response",
+			"ja": "起動コマンドの応答なし"
+		},
+		"agent_shellwait_hint": {
+			"ko": "시작 명령의 실행 결과를 받지 못했습니다.",
+			"en": "The system did not report a launch result.",
+			"ja": "起動コマンドの結果を受信できませんでした。"
+		},
+		"agent_cliwait": {
+			"ko": "CLI 버전 확인 시간 초과",
+			"en": "CLI version check timed out",
+			"ja": "バージョン確認がタイムアウト"
+		},
+		"agent_cliwait_hint": {
+			"ko": "아래 경로에서 codex --version 응답을 받지 못했습니다.",
+			"en": "No reply to codex --version at the path below.",
+			"ja": "下記の CLI からバージョン応答がありません。"
+		},
+		"agent_spawnwait": {
+			"ko": "서버 실행 명령 응답 없음",
+			"en": "Server launch did not respond",
+			"ja": "サーバー起動の応答なし"
+		},
+		"agent_spawnwait_hint": {
+			"ko": "Windows PowerShell 실행 여부와 권한을 확인하세요.",
+			"en": "Check Windows PowerShell and launch permissions.",
+			"ja": "Windows PowerShell と起動権限を確認してください。"
+		},
+		"agent_lost": {
+			"ko": "연결 세션이 끊어졌습니다",
+			"en": "Session interrupted",
+			"ja": "接続セッションが切れました"
+		},
+		"agent_lost_hint": {
+			"ko": "다시 연결하면 새로 상태를 확인합니다.",
+			"en": "Reconnect to start a fresh check.",
+			"ja": "再接続すると新しい確認を開始します。"
+		},
+		"agent_cancelled": {
+			"ko": "연결 확인을 중지했습니다",
+			"en": "Connection check stopped",
+			"ja": "接続確認を停止しました"
+		},
+		"agent_cancelled_hint": {
+			"ko": "다시 연결을 눌러 상태를 확인할 수 있습니다.",
+			"en": "Reconnect to check the connection again.",
+			"ja": "再接続で接続状態を確認できます。"
+		},
+		"stopcheck": {
+			"ko": "확인 중지",
+			"en": "Stop checking",
+			"ja": "確認を停止"
+		},
+		"legacy": {
+			"ko": "이전 GLUE · 다시 빌드 필요",
+			"en": "Old GLUE · rebuild needed",
+			"ja": "旧 GLUE · 再ビルドが必要"
+		},
+		"waitws": {
+			"ko": "CLI 확인 후 서버가 응답하지 않았습니다.",
+			"en": "CLI verified. No server response.",
+			"ja": "CLI 確認後、サーバーから応答がありません。"
+		},
+		"agent_homewait": {
+			"ko": "사용자 폴더 확인 시간 초과",
+			"en": "User folder check timed out",
+			"ja": "ユーザーフォルダーの確認がタイムアウト"
+		},
+		"agent_homewait_hint": {
+			"ko": "CMD에서 폴더 준비 결과를 받지 못했습니다.",
+			"en": "No folder check response from CMD.",
+			"ja": "CMD から確認結果を受信できませんでした。"
+		},
+		"agent_localwait": {
+			"ko": "설치 폴더 확인 시간 초과",
+			"en": "Install folder check timed out",
+			"ja": "インストール先の確認がタイムアウト"
+		},
+		"agent_localwait_hint": {
+			"ko": "Codex 기본 설치 경로에서 응답이 없습니다.",
+			"en": "No response from the default install paths.",
+			"ja": "標準のインストール先から応答がありません。"
+		},
+		"agent_pathwait": {
+			"ko": "PATH 검색 시간 초과",
+			"en": "PATH search timed out",
+			"ja": "PATH の検索がタイムアウト"
+		},
+		"agent_pathwait_hint": {
+			"ko": "기본 폴더에 CLI가 없고 PATH 검색이 지연됩니다.",
+			"en": "No local CLI found. PATH lookup stalled.",
+			"ja": "既定の場所に CLI がなく、PATH の検索が遅延中です。"
+		},
+		"agent_home": {
+			"ko": "사용자 폴더 준비 중",
+			"en": "Checking the user folder",
+			"ja": "ユーザーフォルダーを準備中"
+		},
+		"agent_home_hint": {
+			"ko": "CMD에서 Codex 설정 폴더를 확인합니다.",
+			"en": "CMD is checking the Codex settings folder.",
+			"ja": "CMD で Codex 設定フォルダーを確認中です。"
+		},
+		"agent_local": {
+			"ko": "설치 폴더 확인 중",
+			"en": "Checking install folders",
+			"ja": "インストール先を確認中"
+		},
+		"agent_local_hint": {
+			"ko": "공식 설치 경로와 npm 폴더를 먼저 확인합니다.",
+			"en": "Checking the official install and npm folders.",
+			"ja": "公式のインストール先と npm を確認しています。"
+		},
+		"agent_path": {
+			"ko": "PATH에서 CLI 검색 중",
+			"en": "Searching PATH for the CLI",
+			"ja": "PATH から CLI を検索中"
+		},
+		"agent_path_hint": {
+			"ko": "기본 폴더에서 찾지 못해 where.exe로 검색합니다.",
+			"en": "Checking for codex.exe and codex.cmd with where.exe.",
+			"ja": "既定の場所にないため where.exe で検索中です。"
+		},
+		"agent_spawn": {
+			"ko": "Codex 서버 시작 요청",
+			"en": "Starting the Codex server",
+			"ja": "Codex サーバーを起動中"
+		},
+		"agent_spawn_hint": {
+			"ko": "버전 확인 완료. 서버 실행 신호를 기다립니다.",
+			"en": "Version checked. Waiting for the server to start.",
+			"ja": "バージョン確認完了。起動の通知を待っています。"
+		},
+		"diag_start": {
+			"ko": "시작 기록",
+			"en": "Startup",
+			"ja": "起動履歴"
+		},
+		"diag_cli": {
+			"ko": "CLI 경로",
+			"en": "CLI path",
+			"ja": "CLI パス"
+		},
+		"diag_ver": {
+			"ko": "CLI 버전",
+			"en": "CLI version",
+			"ja": "バージョン"
+		},
+		"diag_ws": {
+			"ko": "로컬 서버",
+			"en": "Local server",
+			"ja": "サーバー"
+		},
+		"diag_existing": {
+			"ko": "기존 서버 사용",
+			"en": "Using existing server",
+			"ja": "既存サーバーに接続"
+		},
+		"diag_absent": {
+			"ko": "설치 경로에서 찾지 못함",
+			"en": "No CLI found",
+			"ja": "CLI が見つかりません"
+		},
+		"diag_check": {
+			"ko": "버전 확인 중",
+			"en": "Checking version",
+			"ja": "確認中"
+		},
+		"diag_pass": {
+			"ko": "실행 확인 완료",
+			"en": "CLI verified",
+			"ja": "実行確認済み"
+		},
+		"agentlock": {
+			"ko": "로컬 접근 권한 필요",
+			"en": "Local access required",
+			"ja": "ローカルアクセスの許可が必要です"
+		},
+		"agentcheck": {
+			"ko": "Codex 연결 확인 중",
+			"en": "Checking Codex",
+			"ja": "Codex に接続中"
+		},
+		"agentcheckhint": {
+			"ko": "실행 중인 서비스를 확인하고 있습니다.",
+			"en": "Looking for a running service.",
+			"ja": "起動中のサービスを確認しています。"
+		},
+		"agentstart": {
+			"ko": "Codex 시작 중",
+			"en": "Starting Codex",
+			"ja": "Codex を起動中"
+		},
+		"agentstarthint": {
+			"ko": "최대 20초 동안 Codex의 시작을 확인합니다.",
+			"en": "Checking startup for up to 20 seconds.",
+			"ja": "起動を最大 20 秒間確認します。"
+		},
+		"agentready": {
+			"ko": "로그인 준비 완료",
+			"en": "Ready to sign in",
+			"ja": "ログインできます"
+		},
+		"agentreadyhint": {
+			"ko": "브라우저에서 ChatGPT 계정으로 로그인하세요.",
+			"en": "Sign in to ChatGPT in your browser.",
+			"ja": "ブラウザで ChatGPT にログインしてください。"
+		},
+		"agentsigning": {
+			"ko": "로그인 확인 중",
+			"en": "Waiting for sign-in",
+			"ja": "ログインを確認中"
+		},
+		"agentsigninghint": {
+			"ko": "브라우저에서 로그인을 완료해 주세요.",
+			"en": "Finish signing in through your browser.",
+			"ja": "ブラウザでログインを完了してください。"
+		},
+		"agentonlinehint": {
+			"ko": "현재 계정으로 사이트를 만들 수 있습니다.",
+			"en": "Your account is ready to create sites.",
+			"ja": "このアカウントでサイトを作成できます。"
+		},
+		"agentguide": {
+			"ko": "OpenAI 공식 Codex CLI 설치 안내",
+			"en": "OpenAI Codex CLI installation guide",
+			"ja": "OpenAI 公式 Codex CLI インストール手順"
+		},
+		"agentguidelink": {
+			"ko": "브라우저에서 열기  developers.openai.com/codex/cli/",
+			"en": "Open  developers.openai.com/codex/cli/",
+			"ja": "ブラウザで開く  developers.openai.com/codex/cli/"
+		},
+		"agentnow": {
+			"ko": "지금 상태 확인",
+			"en": "Check now",
+			"ja": "今すぐ確認"
+		},
+		"agentmissing": {
+			"ko": "Codex CLI를 찾을 수 없습니다",
+			"en": "Codex CLI not found",
+			"ja": "Codex CLI が見つかりません"
+		},
+		"agentmissinghint": {
+			"ko": "공식 안내에 따라 설치한 뒤 연결 확인을 누르세요.",
+			"en": "Follow the guide, then click Check connection.",
+			"ja": "手順に従ってインストールし、接続を確認してください。"
+		},
+		"agentinstall": {
+			"ko": "npm으로 설치",
+			"en": "Install via npm",
+			"ja": "npm でインストール"
+		},
+		"agentinstalling": {
+			"ko": "Codex 설치 중",
+			"en": "Installing Codex",
+			"ja": "Codex をインストール中"
+		},
+		"agentinstallhint": {
+			"ko": "설치가 끝날 때까지 잠시 기다려 주세요.",
+			"en": "Wait for the installation to finish.",
+			"ja": "インストールが終わるまでお待ちください。"
+		},
+		"agentnonpm": {
+			"ko": "npm을 찾을 수 없습니다",
+			"en": "npm not found",
+			"ja": "npm が見つかりません"
+		},
+		"agentnonpmhint": {
+			"ko": "공식 안내에서 npm 없이 설치할 수 있습니다.",
+			"en": "Use the standalone installer in the guide.",
+			"ja": "公式手順から npm なしでインストールできます。"
+		},
+		"agentnode": {
+			"ko": "Node.js 받기",
+			"en": "Download Node.js",
+			"ja": "Node.js を入手"
+		},
+		"agentinstallerror": {
+			"ko": "Codex 설치 실패",
+			"en": "Codex installation failed",
+			"ja": "Codex のインストール失敗"
+		},
+		"agentinstallerrorhint": {
+			"ko": "네트워크와 설치 권한을 확인하세요.",
+			"en": "Check your network and install permissions.",
+			"ja": "ネットワークとインストール権限を確認してください。"
+		},
+		"agentinstallretry": {
+			"ko": "설치 재시도",
+			"en": "Retry installation",
+			"ja": "再インストール"
+		},
+		"agentconflict": {
+			"ko": "연결 포트 사용 중",
+			"en": "Connection port is in use",
+			"ja": "接続ポートが使用中です"
+		},
+		"agentconflicthint": {
+			"ko": "같은 포트를 쓰는 프로그램을 확인하세요.",
+			"en": "Check which app is using the same port.",
+			"ja": "同じポートを使うアプリを確認してください。"
+		},
+		"agenttimeout": {
+			"ko": "연결 시간 초과",
+			"en": "Connection timed out",
+			"ja": "接続がタイムアウトしました"
+		},
+		"agenttimeouthint": {
+			"ko": "다시 연결해 서비스 상태를 확인하세요.",
+			"en": "Try connecting again to check the service.",
+			"ja": "再接続してサービスの状態を確認してください。"
+		},
+		"agenterror": {
+			"ko": "Codex 연결 실패",
+			"en": "Could not connect to Codex",
+			"ja": "Codex に接続できませんでした"
+		},
+		"agenterrorhint": {
+			"ko": "Codex 설치 상태를 확인하고 다시 시도하세요.",
+			"en": "Check your Codex installation and try again.",
+			"ja": "Codex のインストールを確認してください。"
+		},
+		"agentunsupported": {
+			"ko": "자동 실행 미지원",
+			"en": "Automatic launch unavailable",
+			"ja": "自動起動は利用できません"
+		},
+		"agentunsupportedhint": {
+			"ko": "Codex 서비스를 시작한 후 다시 연결하세요.",
+			"en": "Start the Codex service, then reconnect.",
+			"ja": "Codex サービスの起動後に再接続してください。"
+		},
+		"agentretry": {
+			"ko": "다시 연결",
+			"en": "Reconnect",
+			"ja": "再接続"
+		},
+		"agentrefresh": {
+			"ko": "연결 확인",
+			"en": "Check connection",
+			"ja": "接続を確認"
+		},
+		"account": {
+			"ko": "ChatGPT 계정",
+			"en": "ChatGPT account",
+			"ja": "ChatGPT アカウント"
+		},
+		"consent": {
+			"ko": "생성 요청은 연결한 ChatGPT 플랜의 사용량에 포함됩니다.",
+			"en": "Requests use your connected ChatGPT plan.",
+			"ja": "接続した ChatGPT プランの使用量に含まれます。"
+		},
+		"select": {
+			"ko": "폴더 선택",
+			"en": "Browse",
+			"ja": "参照"
+		},
+		"draft": {
+			"ko": "다음 요청을 작성하세요.",
+			"en": "Enter your next request.",
+			"ja": "次の依頼を入力してください。"
+		},
+		"reuse": {
+			"ko": "참고자료로 추가",
+			"en": "Use as reference",
+			"ja": "参考資料に追加"
+		},
+		"warning": {
+			"ko": "배포할 상위 폴더를 선택하면 해당 버전이 반영됩니다.",
+			"en": "Select a parent folder to publish this revision.",
+			"ja": "公開先の親フォルダーに選択した版を反映します。"
+		},
+		"cancel": {
+			"ko": "취소",
+			"en": "Cancel",
+			"ja": "キャンセル"
+		},
+		"autosave": {
+			"ko": "로컬 자동 저장",
+			"en": "Local autosave",
+			"ja": "ローカルに自動保存"
+		},
+		"folder": {
+			"ko": "폴더 열기",
+			"en": "Open folder",
+			"ja": "フォルダーを開く"
+		},
+		"usage": {
+			"ko": "사용량 관리",
+			"en": "Manage usage",
+			"ja": "使用量を管理"
+		},
+		"signin": {
+			"ko": "ChatGPT로 계속",
+			"en": "Continue with ChatGPT",
+			"ja": "ChatGPT で続行"
+		},
+		"projecthint": {
+			"ko": "프로젝트별로 작업 기록과 참고자료를 .genzay에 저장합니다.",
+			"en": "Each project stores its history and references in .genzay.",
+			"ja": "各プロジェクトの履歴と参考資料を .genzay に保存します。"
+		}
+	},
+	"version": "0.6.5"
+}

@@ -1,0 +1,11 @@
+﻿{
+	"list": [
+		{
+			"title": "GenZay",
+			"script": "genzay.zay",
+			"dom": "genzay"
+		}
+	],
+	"focus": -1,
+	"version": "zayapp_deck_v1"
+}

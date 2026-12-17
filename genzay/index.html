@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>GenZay · ZayApp</title>
+<link rel="icon" href="image/icon/genzay.png">
+<style>
+@font-face{font-family:SUIT;src:url("font/SUIT-Regular.ttf")}@font-face{font-family:SUIT;font-weight:600;src:url("font/SUIT-SemiBold.ttf")}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f1f4fa;display:grid;place-items:center;font:17px/1.65 SUIT,system-ui,sans-serif;color:#182338}
+main{background:white;max-width:40rem;width:92%;border:1px solid #dce2ed;padding:clamp(22px,6vw,46px);border-radius:24px;box-shadow:0 17px 60px #1e36570c}
+header{display:flex;gap:7px;align-items:center;font-size:30px;font-weight:600;letter-spacing:-1px}
+img{margin-left:-6px}small{margin-left:auto;color:#647187;font:14px system-ui;letter-spacing:0}
+h1{margin:30px 0 8px;font-size:24px;line-height:1.35;word-break:keep-all}
+p{margin:0 0 22px;color:#53617b;word-break:keep-all}code{overflow-wrap:anywhere;border-radius:10px;display:block;padding:15px;color:#9b4210;background:#fff6ed;font:15px/1.65 Consolas,monospace;border:1px solid #ffe0bf}
+</style></head><body><main>
+<header><img src="image/icon/genzay.png" width="56" height="56" alt="">GenZay<small>ZayApp · 0.6.5</small></header>
+<h1>GPT와 대화하며 제이앱 만들기</h1>
+<p>ZayApp 주소창에 아래 주소를 입력하고 GenZay를 여세요. 첫 실행 때 설정에서 ‘로컬 파일 접근’을 허용하면 다음 실행부터 같은 주소에서 바로 작업할 수 있습니다.</p>
+<code id="site">http://localhost/genzay/</code>
+</main><script>
+const locale=navigator.language.slice(0,2)
+if(['en','ja'].includes(locale)){
+  const ja=locale==='ja'
+  document.documentElement.lang=locale
+  document.querySelector('h1').textContent=ja?'GPT と対話して ZayApp を作成':'Build ZayApp sites with GPT'
+  document.querySelector('p').textContent=ja?'ZayApp に下のアドレスを入力し、GenZay を開いてください。初回は設定でローカルファイルへのアクセスを許可してください。次回から同じアドレスで利用できます。':'Enter this address in ZayApp and open GenZay. Allow local file access in Settings on your first visit. The app remembers your choice for this address.'
+}
+if(['localhost','127.0.0.1'].includes(location.hostname)){
+  document.getElementById('site').textContent=new URL('.',location.href).href
+}
+</script></body></html>
