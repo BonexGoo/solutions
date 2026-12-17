@@ -1,30 +1,306 @@
 <!doctype html>
-<html lang="ko"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><title>GenZay · ZayApp</title>
-<link rel="icon" href="image/icon/genzay.png">
-<style>
-@font-face{font-family:SUIT;src:url("font/SUIT-Regular.ttf")}@font-face{font-family:SUIT;font-weight:600;src:url("font/SUIT-SemiBold.ttf")}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f1f4fa;display:grid;place-items:center;font:17px/1.65 SUIT,system-ui,sans-serif;color:#182338}
-main{background:white;max-width:40rem;width:92%;border:1px solid #dce2ed;padding:clamp(22px,6vw,46px);border-radius:24px;box-shadow:0 17px 60px #1e36570c}
-header{display:flex;gap:7px;align-items:center;font-size:30px;font-weight:600;letter-spacing:-1px}
-img{margin-left:-6px}small{margin-left:auto;color:#647187;font:14px system-ui;letter-spacing:0}
-h1{margin:30px 0 8px;font-size:24px;line-height:1.35;word-break:keep-all}
-p{margin:0 0 22px;color:#53617b;word-break:keep-all}code{overflow-wrap:anywhere;border-radius:10px;display:block;padding:15px;color:#9b4210;background:#fff6ed;font:15px/1.65 Consolas,monospace;border:1px solid #ffe0bf}
-</style></head><body><main>
-<header><img src="image/icon/genzay.png" width="56" height="56" alt="">GenZay<small>ZayApp · 0.6.5</small></header>
-<h1>GPT와 대화하며 제이앱 만들기</h1>
-<p>ZayApp 주소창에 아래 주소를 입력하고 GenZay를 여세요. 첫 실행 때 설정에서 ‘로컬 파일 접근’을 허용하면 다음 실행부터 같은 주소에서 바로 작업할 수 있습니다.</p>
-<code id="site">http://localhost/genzay/</code>
-</main><script>
-const locale=navigator.language.slice(0,2)
-if(['en','ja'].includes(locale)){
-  const ja=locale==='ja'
-  document.documentElement.lang=locale
-  document.querySelector('h1').textContent=ja?'GPT と対話して ZayApp を作成':'Build ZayApp sites with GPT'
-  document.querySelector('p').textContent=ja?'ZayApp に下のアドレスを入力し、GenZay を開いてください。初回は設定でローカルファイルへのアクセスを許可してください。次回から同じアドレスで利用できます。':'Enter this address in ZayApp and open GenZay. Allow local file access in Settings on your first visit. The app remembers your choice for this address.'
-}
-if(['localhost','127.0.0.1'].includes(location.hostname)){
-  document.getElementById('site').textContent=new URL('.',location.href).href
-}
-</script></body></html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="no-referrer">
+  <title>GenZay · ZayApp Solutions</title>
+  <meta name="description" content="GPT와 대화하며 ZayApp 사이트를 만드세요. GenZay 웹 미리보기와 PC에서 프로젝트를 만드는 방법을 안내합니다.">
+  <link rel="canonical" href="https://zaystart.com/genzay/">
+  <link rel="icon" type="image/png" href="image/icon/genzay.png">
+  <link rel="apple-touch-icon" href="image/icon/genzay_512.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ZayApp Solutions">
+  <meta property="og:title" content="GenZay · ZayApp Solutions">
+  <meta property="og:description" content="GPT와 대화하며 ZayApp 사이트를 만드세요. GenZay 웹 미리보기와 PC에서 프로젝트를 만드는 방법을 안내합니다.">
+  <meta property="og:url" content="https://zaystart.com/genzay/">
+  <meta property="og:image" content="https://zaystart.com/genzay/image/icon/genzay_512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="GenZay">
+  <meta name="twitter:card" content="summary">
+  <style>
+    @font-face{font-family:SUIT;src:url("font/SUIT-Regular.ttf") format("truetype");font-display:swap}
+    @font-face{font-family:SUIT;src:url("font/SUIT-SemiBold.ttf") format("truetype");font-weight:600;font-display:swap}
+    :root{color-scheme:light;--ink:#182334;--muted:#526177;--line:#dee4ee;--blue:#3459c9;--warm:#b34412;
+          font:16px/1.65 SUIT,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink)}
+    *{box-sizing:border-box}
+    body,h1,h2,h3,p,ol{margin:0}
+    body{min-height:100vh;background:radial-gradient(ellipse at 85% 20%,#ffefe1,transparent 52%),#f7f9fd;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    button,input,select{font:inherit;color:inherit}
+    button,select{cursor:pointer}
+    button,a,select{-webkit-tap-highlight-color:transparent}
+    :focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+    h1,h2,h3,p{word-break:keep-all;overflow-wrap:anywhere}
+    html[lang=ja] :is(h1,h2,h3,p){word-break:normal;line-break:strict}
+    .wrap{width:min(1080px,100% - 80px);margin:auto}
+    header{background:#fff;border-bottom:1px solid var(--line)}
+    .top,.brand,.tools,.back,.identity,.actions,.preview,.address-line,#copy-button{display:flex;align-items:center}
+    .top{min-height:88px;justify-content:space-between;gap:12px}
+    .brand{font:800 1.5rem/1.2 system-ui,sans-serif;letter-spacing:-.04em;gap:11px}
+    .tools{gap:30px}
+    .back{min-height:42px;font-weight:600;gap:7px;font-size:.94rem}
+    .back:hover,.download:hover,.docs:hover{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+    #language{background:#fff;border:1px solid var(--line);border-radius:10px;font-size:.875rem;padding:8px 10px;min-height:42px}
+    main.wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,80px);align-items:center;padding-block:clamp(54px,10vh,112px)}
+    main section{min-width:0}
+    .identity{gap:15px}
+    .identity img{width:78px;height:78px;border-radius:20px;box-shadow:0 4px 14px #8e370414}
+    h1{font:800 clamp(2.5rem,4vw,3.3rem)/1.15 system-ui,sans-serif;letter-spacing:-.055em}
+    .version{font:600 .825rem system-ui,sans-serif;color:#647187;align-self:center}
+    .intro h2{font-size:clamp(1.55rem,2.2vw,1.95rem);letter-spacing:-.038em;line-height:1.35;margin:30px 0 12px;text-wrap:balance}
+    .intro p,.guide p{color:var(--muted);line-height:1.8}
+    .intro .summary{font-size:1.05rem}
+    .actions{gap:12px 22px;flex-wrap:wrap;margin-top:26px}
+    .preview,#copy-button{gap:9px;justify-content:center;font-weight:600;line-height:1.4;border-radius:11px}
+    .preview{background:var(--blue);color:white;min-height:51px;padding:12px 19px;box-shadow:0 4px 12px #365bce20}
+    .preview:hover{background:#2447ae}
+    .download,.docs{display:inline-flex;gap:6px;align-items:center;color:#34435b;font-size:.92rem;font-weight:600;min-height:42px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#b5c0d3}
+    .address{margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+    label{display:block;font-size:.9rem;font-weight:600}
+    .address-line{margin:8px 0;gap:8px;border:1px solid #ced7e5;background:#fff;border-radius:12px;padding:6px 6px 6px 14px}
+    #site-address{flex:1;min-width:0;border:0;background:transparent;font:.9rem/1.7 Consolas,monospace;color:#243a5b;padding:4px 0}
+    #copy-button{background:#eaf0ff;border:0;color:#284fbb;font-size:.875rem;padding:10px 13px;min-height:42px;border-radius:8px}
+    #copy-button:hover{background:#dce6ff}
+    .address p{font-size:.855rem}
+    #copy-status:not(:empty){color:var(--blue)}
+    .guide{border:1px solid #e4e5e9;border-radius:24px;background:#fff;box-shadow:0 22px 65px #29395712;padding:clamp(24px,3.2vw,42px)}
+    .guide h2{font-size:1.5rem;line-height:1.4;letter-spacing:-.03em}
+    ol{counter-reset:step;list-style:none;display:grid;gap:23px;padding:26px 0 0}
+    li{counter-increment:step;position:relative;padding-left:43px}
+    li::before{content:counter(step);position:absolute;left:0;top:0;display:grid;place-items:center;color:var(--warm);background:#fff0e4;width:29px;height:29px;border-radius:50%;font:700 .875rem system-ui,sans-serif}
+    h3{font-size:1.055rem;line-height:1.6;letter-spacing:-.016em;margin-bottom:4px}
+    .guide p{font-size:.94rem}
+    .example{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;margin-top:7px}
+    .example span{font-size:.8rem}
+    code{font: .85rem/1.6 Consolas,monospace;overflow-wrap:anywhere;color:#934016;background:#fff5ed;border-radius:6px;padding:3px 7px;user-select:all}
+    .docs{color:var(--blue);font-size:.875rem;min-height:34px}
+    .js-only{display:none!important}
+    @media(max-width:920px){
+      .wrap{width:min(600px,100% - 48px)}
+      main.wrap{grid-template-columns:minmax(0,1fr);gap:34px;padding-block:46px}
+      .top{min-height:76px}
+      .guide{padding:30px}
+    }
+    @media(max-width:540px){
+      .wrap{width:calc(100% - 36px)}
+      .brand{font-size:1.2rem;gap:7px}
+      .brand img{width:33px;height:33px}
+      .tools{gap:14px}
+      .back{font-size:.85rem;gap:4px}
+      #language{padding:6px;font-size:.8rem;max-width:88px}
+      main.wrap{padding-block:32px;gap:26px}
+      .identity{gap:11px}
+      .identity img{width:60px;height:60px;border-radius:15px}
+      .intro h2{margin-top:22px;font-size:1.45rem}
+      .intro .summary{font-size:1rem}
+      .actions{margin-top:21px;gap:7px 16px}
+      .preview{min-height:48px;padding:10px 14px;font-size:.92rem}
+      .download{font-size:.85rem}
+      .address{margin-top:20px;padding-top:18px}
+      .address-line{padding-left:10px;gap:4px}
+      #site-address{font-size:.78rem}
+      #copy-button{padding:10px}
+      .guide{border-radius:18px;padding:23px 20px}
+      .guide h2{font-size:1.29rem}
+      ol{padding-top:21px;gap:19px}
+      li{padding-left:36px}
+      li::before{width:26px;height:26px}
+      h3{font-size:1rem}
+      .guide p{font-size:.9rem}
+      code{font-size:.78rem}
+    }
+    @media(max-width:540px),(min-width:921px) and (max-width:1090px){
+      #copy-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    }
+    @media(max-width:355px){#site-address{font-size:.74rem}.brand img{display:none}.tools{gap:8px}.identity h1{font-size:2.1rem}.guide{padding-inline:16px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="https://zayapphome.com/"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPgogIDx0aXRsZSBpZD0idGl0bGUiPlpheUFwcCBpY29uPC90aXRsZT4KICA8ZGVzYyBpZD0iZGVzYyI+Rm91ciBsdW1pbm91cyBjb25uZWN0ZWQgY29sb3Igbm9kZXMgc3Vycm91bmRpbmcgYSBzaWx2ZXIgcGxheSBzeW1ib2wgb24gYSBnbG9zc3kgZGFyayByb3VuZGVkIHNxdWFyZS48L2Rlc2M+CiAgPGRlZnM+CiAgICA8IS0tIFRoZSBncmFwaGljIGlzIGNvbXBvc2VkIGVudGlyZWx5IG9mIHZlY3RvciBwYXRocywgZ3JhZGllbnRzLCBhbmQgU1ZHIGZpbHRlcnMuIC0tPgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJ0aWxlIiBjeD0iNDglIiBjeT0iMzYlIiByPSI3NyUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxNTFCMjUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNTQiIHN0b3AtY29sb3I9IiMwNzBCMTEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDEwMzA2Ii8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJ0aWxlUmltIiB4MT0iMCIgeTE9IjAiIHgyPSIwLjkzIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0I2QzREMyIgc3RvcC1vcGFjaXR5PSIuOTIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuMTciIHN0b3AtY29sb3I9IiM0RDY1NzgiIHN0b3Atb3BhY2l0eT0iLjY1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjQ4IiBzdG9wLWNvbG9yPSIjMTAxOTIzIiBzdG9wLW9wYWNpdHk9Ii4yIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjc2IiBzdG9wLWNvbG9yPSIjMjUzMDQwIiBzdG9wLW9wYWNpdHk9Ii4yMiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNBMkFGQkMiIHN0b3Atb3BhY2l0eT0iLjU2Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJ0b3BSaW0iIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRURGNUZGIiBzdG9wLW9wYWNpdHk9Ii45MCIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii4yNCIgc3RvcC1jb2xvcj0iI0E3QkJDQiIgc3RvcC1vcGFjaXR5PSIuNDgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDMwNzEwIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImNocm9tZUgiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMjMzNjQ3Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjA4IiBzdG9wLWNvbG9yPSIjOERBOUI4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjE2IiBzdG9wLWNvbG9yPSIjRjdGRkZGIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjMzIiBzdG9wLWNvbG9yPSIjOTZCNEM1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjQ5IiBzdG9wLWNvbG9yPSIjRENFQUY1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjU4IiBzdG9wLWNvbG9yPSIjRkZGRkZGIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjgzIiBzdG9wLWNvbG9yPSIjQTVCOENFIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjk0IiBzdG9wLWNvbG9yPSIjMkM0MzU5Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA3MTgyNCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iY2hyb21lViIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjAiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwNzFDMkEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuMDgiIHN0b3AtY29sb3I9IiM1MDc1OEQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuMjEiIHN0b3AtY29sb3I9IiNERkY2RkYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuMzYiIHN0b3AtY29sb3I9IiM4Q0FDQzAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiNGRkZGRkYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuODAiIHN0b3AtY29sb3I9IiNCNUM5RDkiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuOTQiIHN0b3AtY29sb3I9IiM0QjZGOEMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMEUyNDM1Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJjeWFuU3BoZXJlIiB4MT0iLjE3IiB5MT0iLjA1IiB4Mj0iLjg0IiB5Mj0iLjk5Ij4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRDhGRkZGIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjE0IiBzdG9wLWNvbG9yPSIjNDVGRkZGIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjUwIiBzdG9wLWNvbG9yPSIjMDRERURCIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjg1IiBzdG9wLWNvbG9yPSIjMDBCNUM1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAxN0M5QyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ29sZFNwaGVyZSIgeDE9Ii4xNiIgeTE9Ii4wNiIgeDI9Ii44NSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkZGQzkiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuMTciIHN0b3AtY29sb3I9IiNGRkZGMjkiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNTIiIHN0b3AtY29sb3I9IiNGRkM0MDAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuODUiIHN0b3AtY29sb3I9IiNGRjkyMDAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjQUU0QzAwIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJwaW5rU3BoZXJlIiB4MT0iLjE2IiB5MT0iLjA1IiB4Mj0iLjg1IiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0ZGQ0FGMSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii4yIiBzdG9wLWNvbG9yPSIjRkY2MEQwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjRkYwOTk0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjg4IiBzdG9wLWNvbG9yPSIjRDAwMDYzIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhFMEE1OSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmx1ZVNwaGVyZSIgeDE9Ii4xNSIgeTE9Ii4wNSIgeDI9Ii44NiIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNDNEZGRkYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuMTgiIHN0b3AtY29sb3I9IiM0MEU5RkYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNTIiIHN0b3AtY29sb3I9IiMwMDhGRkMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuODMiIHN0b3AtY29sb3I9IiMwMDU4RTYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDAxQzk5Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJjeWFuUmluZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNBNkZGRkYiLz48c3RvcCBvZmZzZXQ9Ii40IiBzdG9wLWNvbG9yPSIjMDlGOUVFIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDI4NjlGIi8+PC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ29sZFJpbmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjRkZGRjk2Ii8+PHN0b3Agb2Zmc2V0PSIuNCIgc3RvcC1jb2xvcj0iI0ZGRDgwMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0Q2NUEwMCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InBpbmtSaW5nIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI0ZGQzJFOSIvPjxzdG9wIG9mZnNldD0iLjQiIHN0b3AtY29sb3I9IiNGRjBBOTEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNDMDAwNTMiLz48L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJibHVlUmluZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM5NUZBRkYiLz48c3RvcCBvZmZzZXQ9Ii40IiBzdG9wLWNvbG9yPSIjMEQ5REZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDAzMUE3Ii8+PC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0idHJpYW5nbGVSaW0iIHgxPSIwIiB5MT0iMCIgeDI9Ii45NSIgeTI9IjEiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjRkVGRkZGIi8+PHN0b3Agb2Zmc2V0PSIuMyIgc3RvcC1jb2xvcj0iIzg4QkZENSIvPjxzdG9wIG9mZnNldD0iLjY1IiBzdG9wLWNvbG9yPSIjM0I2NDdEIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjQjBEQkU4Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJ0cmlhbmdsZUJvZHkiIHgxPSIuMTIiIHkxPSIuMDQiIHgyPSIuOTEiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI0ZGRkZGRiIvPjxzdG9wIG9mZnNldD0iLjM4IiBzdG9wLWNvbG9yPSIjRjNGOEZGIi8+PHN0b3Agb2Zmc2V0PSIuNzIiIHN0b3AtY29sb3I9IiNFNkVFRjciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNBRUJFRDEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJ0aWxlU2hhZG93IiB4PSItMzAlIiB5PSItMzAlIiB3aWR0aD0iMTYwJSIgaGVpZ2h0PSIxNzAlIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxMCIvPjwvZmlsdGVyPgogICAgPGZpbHRlciBpZD0iZ2xvd1NvZnQiIHg9Ii05MCUiIHk9Ii05MCUiIHdpZHRoPSIyODAlIiBoZWlnaHQ9IjI4MCUiPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjEzIi8+PC9maWx0ZXI+CiAgICA8ZmlsdGVyIGlkPSJnbG93VGlnaHQiIHg9Ii00MCUiIHk9Ii00MCUiIHdpZHRoPSIxODAlIiBoZWlnaHQ9IjE4MCUiPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjUiLz48L2ZpbHRlcj4KICAgIDxmaWx0ZXIgaWQ9ImJhclNoYWRvdyIgeD0iLTI1JSIgeT0iLTI1JSIgd2lkdGg9IjE1MCUiIGhlaWdodD0iMTUwJSI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iNSIvPjwvZmlsdGVyPgogICAgPGZpbHRlciBpZD0icGxheVNoYWRvdyIgeD0iLTM1JSIgeT0iLTM1JSIgd2lkdGg9IjE3MCUiIGhlaWdodD0iMTgwJSI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iNyIvPjwvZmlsdGVyPgogICAgPGNsaXBQYXRoIGlkPSJ0aWxlQ2xpcCI+PHJlY3QgeD0iMTQiIHk9IjE0IiB3aWR0aD0iNDg0IiBoZWlnaHQ9IjQ4NCIgcng9Ijk4Ii8+PC9jbGlwUGF0aD4KICA8L2RlZnM+CgogIDwhLS0gYmxhY2ssIHNvZnRseSBpbGx1bWluYXRlZCBhcHAgdGlsZSAtLT4KICA8cmVjdCB4PSIxNCIgeT0iMTQiIHdpZHRoPSI0ODQiIGhlaWdodD0iNDg0IiByeD0iOTgiIGZpbGw9InVybCgjdGlsZSkiIHN0cm9rZT0idXJsKCN0aWxlUmltKSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPGcgY2xpcC1wYXRoPSJ1cmwoI3RpbGVDbGlwKSI+CiAgICA8cGF0aCBkPSJNMjUgMTA0IEMzMiA1MSA2OCAyMyAxMjMgMTkgQzIwNyAxMiAzMTcgMTIgMzk4IDE4IEM0NDggMjIgNDgwIDUzIDQ5MCA5NyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI3RvcFJpbSkiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuNzYiLz4KICAgIDxwYXRoIGQ9Ik0yNyAxMDUgQzM4IDU0IDY4IDMwIDEyOSAyNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjFGQ0ZGIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjM4Ii8+CiAgICA8ZWxsaXBzZSBjeD0iMjQwIiBjeT0iMCIgcng9IjE4MCIgcnk9Ijc1IiBmaWxsPSIjOEJBNUI5IiBvcGFjaXR5PSIuMDciIGZpbHRlcj0idXJsKCNnbG93U29mdCkiLz4KICA8L2c+CgogIDwhLS0gcmVjdGFuZ3VsYXIgY29ubmVjdGluZyBmcmFtZSwgc2N1bHB0ZWQgYXMgbWlycm9yZWQgY2hyb21lIC0tPgogIDxnIG9wYWNpdHk9Ii43IiBmaWx0ZXI9InVybCgjYmFyU2hhZG93KSI+CiAgICA8cmVjdCB4PSIxMjQiIHk9IjExMSIgd2lkdGg9IjI2MiIgaGVpZ2h0PSI0OSIgcng9IjE2IiBmaWxsPSIjQThFM0YwIi8+CiAgICA8cmVjdCB4PSIxMjQiIHk9IjMzMSIgd2lkdGg9IjI2MiIgaGVpZ2h0PSI0OSIgcng9IjE2IiBmaWxsPSIjQThENkZGIi8+CiAgICA8cmVjdCB4PSIxMTMiIHk9IjEyMSIgd2lkdGg9IjQ5IiBoZWlnaHQ9IjI1NyIgcng9IjE2IiBmaWxsPSIjODNDNkU2Ii8+CiAgICA8cmVjdCB4PSIzNTAiIHk9IjEyMSIgd2lkdGg9IjQ5IiBoZWlnaHQ9IjI1NyIgcng9IjE2IiBmaWxsPSIjODhDQUZGIi8+CiAgPC9nPgogIDxyZWN0IHg9IjEyMyIgeT0iMTEyIiB3aWR0aD0iMjY2IiBoZWlnaHQ9IjQ2IiByeD0iMTIiIGZpbGw9InVybCgjY2hyb21lSCkiLz4KICA8cmVjdCB4PSIxMjMiIHk9IjMzMiIgd2lkdGg9IjI2NiIgaGVpZ2h0PSI0NiIgcng9IjEyIiBmaWxsPSJ1cmwoI2Nocm9tZUgpIi8+CiAgPHJlY3QgeD0iMTE0IiB5PSIxMjYiIHdpZHRoPSI0NSIgaGVpZ2h0PSIyNDkiIHJ4PSIxMiIgZmlsbD0idXJsKCNjaHJvbWVWKSIvPgogIDxyZWN0IHg9IjM1MyIgeT0iMTI2IiB3aWR0aD0iNDUiIGhlaWdodD0iMjQ5IiByeD0iMTIiIGZpbGw9InVybCgjY2hyb21lVikiLz4KICA8IS0tIHN1YnRsZSB3aGl0ZSBzcGVjdWxhciB0cmltcywgbWFza2VkIG5hdHVyYWxseSBieSBjb2xvciBodWJzIC0tPgogIDxwYXRoIGQ9Ik0xNjggMTE5IEgzNDIiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLW9wYWNpdHk9Ii43NiIgc3Ryb2tlLXdpZHRoPSIyLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0xNjggMzM4IEgzNDIiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLW9wYWNpdHk9Ii41NSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0xMjEgMTY1IFYzMjgiIHN0cm9rZT0iI0Y3RkZGRiIgc3Ryb2tlLW9wYWNpdHk9Ii40NCIgc3Ryb2tlLXdpZHRoPSIyLjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0zNjAgMTY1IFYzMjgiIHN0cm9rZT0iI0Y3RkZGRiIgc3Ryb2tlLW9wYWNpdHk9Ii4zOSIgc3Ryb2tlLXdpZHRoPSIyLjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgoKICA8IS0tIGNlbnRyYWwgcmFpc2VkIGJldmVsZWQgcGxheSBidXR0b24gLS0+CiAgPHBhdGggZD0iTTIyNSAxODggQzIxMyAxODEgMTk4IDE4OCAxOTggMjA3IEwyMDMgMjg4IEMyMDQgMzA3IDIxNiAzMTUgMjMyIDMwNiBMMzA3IDI2MSBDMzIyIDI1MiAzMjIgMjQwIDMwNyAyMzEgWiIgZmlsbD0iIzAwMDAwMCIgb3BhY2l0eT0iLjY4IiBmaWx0ZXI9InVybCgjcGxheVNoYWRvdykiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgNikiLz4KICA8cGF0aCBkPSJNMjI2IDE4NiBDMjExIDE3NyAxOTYgMTg2IDE5NSAyMDUgTDIwMCAyODkgQzIwMCAzMDggMjEyIDMxNSAyMzEgMzA2IEwzMDggMjYyIEMzMjQgMjUyIDMyNCAyMzkgMzA3IDIyOSBaIiBmaWxsPSJ1cmwoI3RyaWFuZ2xlUmltKSIgc3Ryb2tlPSIjQjVFMUVFIiBzdHJva2Utd2lkdGg9IjIuMiIvPgogIDxwYXRoIGQ9Ik0yMjcgMTk3IEMyMTkgMTkyIDIwNyAxOTYgMjA3IDIwOSBMMjExIDI4NSBDMjExIDI5NSAyMTkgMzAxIDIyOSAyOTUgTDMwMSAyNTUgQzMxMCAyNTAgMzEwIDI0NSAzMDAgMjM5IFoiIGZpbGw9InVybCgjdHJpYW5nbGVCb2R5KSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utb3BhY2l0eT0iLjciIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPHBhdGggZD0iTTIxNSAyMDggQzIxNSAyMDIgMjE5IDE5OSAyMjYgMjAyIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuODMiLz4KCiAgPCEtLSBGb3VyIGx1bWlub3VzIHJvdW5kIGNvbm5lY3RvcnM6IG91dGVyIGdsb3csIGNvbG9yZWQgcmltLCBnbG9zc3kgbGVucyAtLT4KICA8Zz4KICAgIDwhLS0gdHVycXVvaXNlIC0tPgogICAgPGNpcmNsZSBjeD0iMTM5IiBjeT0iMTMyIiByPSI1MyIgZmlsbD0iIzAwRkZFQiIgb3BhY2l0eT0iLjcyIiBmaWx0ZXI9InVybCgjZ2xvd1NvZnQpIi8+CiAgICA8Y2lyY2xlIGN4PSIxMzkiIGN5PSIxMzIiIHI9IjUwIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMUZCRTkiIHN0cm9rZS13aWR0aD0iOCIgb3BhY2l0eT0iLjc4IiBmaWx0ZXI9InVybCgjZ2xvd1RpZ2h0KSIvPgogICAgPGNpcmNsZSBjeD0iMTM5IiBjeT0iMTMyIiByPSI0OCIgZmlsbD0iIzA0NDc1NiIgc3Ryb2tlPSJ1cmwoI2N5YW5SaW5nKSIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgICA8Y2lyY2xlIGN4PSIxMzkiIGN5PSIxMzIiIHI9IjQwIiBmaWxsPSJ1cmwoI2N5YW5TcGhlcmUpIiBzdHJva2U9IiM2NkZGRkYiIHN0cm9rZS1vcGFjaXR5PSIuNTIiIHN0cm9rZS13aWR0aD0iMS40Ii8+CiAgICA8cGF0aCBkPSJNMTExIDExNSBDMTE4IDEwMCAxMzEgOTUgMTQ1IDk3IiBmaWxsPSJub25lIiBzdHJva2U9IiNGNEZGRkYiIHN0cm9rZS1vcGFjaXR5PSIuODQiIHN0cm9rZS13aWR0aD0iNS4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDwhLS0gZ29sZCAtLT4KICAgIDxjaXJjbGUgY3g9IjM3MyIgY3k9IjEzMiIgcj0iNTMiIGZpbGw9IiNGRkE5MDAiIG9wYWNpdHk9Ii43MiIgZmlsdGVyPSJ1cmwoI2dsb3dTb2Z0KSIvPgogICAgPGNpcmNsZSBjeD0iMzczIiBjeT0iMTMyIiByPSI1MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZFMDE4IiBzdHJva2Utd2lkdGg9IjgiIG9wYWNpdHk9Ii43IiBmaWx0ZXI9InVybCgjZ2xvd1RpZ2h0KSIvPgogICAgPGNpcmNsZSBjeD0iMzczIiBjeT0iMTMyIiByPSI0OCIgZmlsbD0iIzcxM0EwMCIgc3Ryb2tlPSJ1cmwoI2dvbGRSaW5nKSIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgICA8Y2lyY2xlIGN4PSIzNzMiIGN5PSIxMzIiIHI9IjQwIiBmaWxsPSJ1cmwoI2dvbGRTcGhlcmUpIiBzdHJva2U9IiNGRkZGQTYiIHN0cm9rZS1vcGFjaXR5PSIuNjUiIHN0cm9rZS13aWR0aD0iMS40Ii8+CiAgICA8cGF0aCBkPSJNMzQ2IDExNSBDMzUyIDEwMSAzNjcgOTUgMzgwIDk4IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS1vcGFjaXR5PSIuNzUiIHN0cm9rZS13aWR0aD0iNS4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDwhLS0gcGluayAtLT4KICAgIDxjaXJjbGUgY3g9IjEzOSIgY3k9IjM1NiIgcj0iNTMiIGZpbGw9IiNGRjAwN0EiIG9wYWNpdHk9Ii43NCIgZmlsdGVyPSJ1cmwoI2dsb3dTb2Z0KSIvPgogICAgPGNpcmNsZSBjeD0iMTM5IiBjeT0iMzU2IiByPSI1MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkYxRTlEIiBzdHJva2Utd2lkdGg9IjgiIG9wYWNpdHk9Ii43MyIgZmlsdGVyPSJ1cmwoI2dsb3dUaWdodCkiLz4KICAgIDxjaXJjbGUgY3g9IjEzOSIgY3k9IjM1NiIgcj0iNDgiIGZpbGw9IiM2NTEzM0QiIHN0cm9rZT0idXJsKCNwaW5rUmluZykiIHN0cm9rZS13aWR0aD0iOCIvPgogICAgPGNpcmNsZSBjeD0iMTM5IiBjeT0iMzU2IiByPSI0MCIgZmlsbD0idXJsKCNwaW5rU3BoZXJlKSIgc3Ryb2tlPSIjRkZDMEVDIiBzdHJva2Utb3BhY2l0eT0iLjU4IiBzdHJva2Utd2lkdGg9IjEuNCIvPgogICAgPHBhdGggZD0iTTExMiAzMzkgQzExNyAzMjYgMTMxIDMyMCAxNDQgMzIzIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkYyRkMiIHN0cm9rZS1vcGFjaXR5PSIuOCIgc3Ryb2tlLXdpZHRoPSI1LjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPCEtLSBibHVlIC0tPgogICAgPGNpcmNsZSBjeD0iMzczIiBjeT0iMzU2IiByPSI1MyIgZmlsbD0iIzAwN0FGRiIgb3BhY2l0eT0iLjczIiBmaWx0ZXI9InVybCgjZ2xvd1NvZnQpIi8+CiAgICA8Y2lyY2xlIGN4PSIzNzMiIGN5PSIzNTYiIHI9IjUwIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjhCRkYiIHN0cm9rZS13aWR0aD0iOCIgb3BhY2l0eT0iLjc0IiBmaWx0ZXI9InVybCgjZ2xvd1RpZ2h0KSIvPgogICAgPGNpcmNsZSBjeD0iMzczIiBjeT0iMzU2IiByPSI0OCIgZmlsbD0iIzAzM0Y4OCIgc3Ryb2tlPSJ1cmwoI2JsdWVSaW5nKSIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgICA8Y2lyY2xlIGN4PSIzNzMiIGN5PSIzNTYiIHI9IjQwIiBmaWxsPSJ1cmwoI2JsdWVTcGhlcmUpIiBzdHJva2U9IiM5M0VERkYiIHN0cm9rZS1vcGFjaXR5PSIuNTciIHN0cm9rZS13aWR0aD0iMS40Ii8+CiAgICA8cGF0aCBkPSJNMzQ2IDMzOSBDMzUyIDMyNSAzNjUgMzIyIDM3OSAzMjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0VGRkZGRiIgc3Ryb2tlLW9wYWNpdHk9Ii43NyIgc3Ryb2tlLXdpZHRoPSI1LjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KPC9zdmc+Cg==" width="42" height="42" alt="">ZayApp</a>
+      <div class="tools">
+        <a id="solutions" class="back" href="../"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg>Solutions</a>
+        <select class="js-only" id="language" data-i18n-aria="language" aria-label="언어 선택">
+          <option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="app-name">
+      <div class="identity">
+        <img src="image/icon/genzay.png" srcset="image/icon/genzay_512.png 2x" alt="" width="78" height="78">
+        <h1 id="app-name">GenZay</h1><span class="version">v0.6.5</span>
+      </div>
+      <h2 data-i18n="heading">GPT와 대화하며 앱 만들기</h2>
+      <p class="summary" data-i18n="summary">만들고 싶은 앱을 설명하고 이미지나 문서를 첨부하세요. GPT가 만든 ZayApp 사이트를 실행해 보고, 대화를 이어 가며 수정할 수 있어요.</p>
+      <div class="actions">
+        <a class="preview" href="https://zayapphome.com/?app=genzay&amp;url=https%3A%2F%2Fzaystart.com%2Fgenzay%2F" target="_blank" rel="noopener noreferrer">
+          <span data-i18n="preview">웹에서 미리보기</span>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+        </a>
+        <a class="download" href="https://github.com/BonexGoo/zayapp/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="download">PC용 ZayApp 다운로드</a>
+      </div>
+      <div class="address">
+        <label for="site-address" data-i18n="address">GenZay 앱 사이트 주소</label>
+        <div class="address-line">
+          <input id="site-address" type="text" readonly spellcheck="false" autocomplete="off" dir="ltr" value="https://zaystart.com/genzay/">
+          <button class="js-only" type="button" id="copy-button">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg>
+            <span id="copy-text" data-i18n="copy">주소 복사</span>
+          </button>
+        </div>
+        <p data-i18n="addressHint">PC용 ZayApp의 주소창에 붙여 넣으면 GenZay가 열립니다.</p>
+        <p id="copy-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      </div>
+    </section>
+    <section class="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title" data-i18n="guide">PC에서 프로젝트 편집하기</h2>
+      <ol>
+        <li>
+          <h3 data-i18n="local">로컬 주소로 열기</h3>
+          <p data-i18n="localText">genzay 폴더를 PC의 로컬 웹 서버에 올린 뒤, PC용 ZayApp의 일반 창에서 해당 로컬 주소를 여세요.</p>
+          <p class="example"><span id="example-label" data-i18n="example">예시</span><code id="local-address">http://localhost/genzay/</code></p>
+        </li>
+        <li>
+          <h3 data-i18n="access">로컬 파일 접근 허용</h3>
+          <p data-i18n="accessText">GenZay 설정에서 ‘로컬 파일 접근’을 허용하고 작업할 프로젝트 폴더를 선택하세요. 다음에도 같은 주소에서 권한이 유지됩니다.</p>
+        </li>
+        <li>
+          <h3 data-i18n="account">ChatGPT 계정 연결</h3>
+          <p data-i18n="accountText">Codex CLI가 설치되어 있는지 확인하고 GenZay에서 ChatGPT 계정으로 로그인하세요.</p>
+          <a class="docs" href="https://developers.openai.com/codex/cli/#install-codex" target="_blank" rel="noopener noreferrer"><span data-i18n="docs">Codex CLI 설치 안내</span><span aria-hidden="true">↗</span></a>
+        </li>
+      </ol>
+    </section>
+  </main>
+  <script>
+  (() => {
+    'use strict';
+    const address = document.getElementById('site-address');
+    const copy = document.getElementById('copy-button');
+    const status = document.getElementById('copy-status');
+    const languages = document.getElementById('language');
+    const meta = document.querySelector('meta[name="description"]');
+    const fields = document.querySelectorAll('[data-i18n]');
+    const local = ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+    if (location.protocol === 'http:' || location.protocol === 'https:') {
+      // Resolve the directory, dropping index.html, the language query and any fragment.
+      const directory = new URL('.', location.href);
+      directory.username = directory.password = '';
+      address.value = directory.href;
+    }
+    if (local) {
+      document.getElementById('local-address').textContent = address.value;
+      document.getElementById('example-label').hidden = true;
+    }
+    const translations = {
+      ko: {
+        ...Object.fromEntries(Array.from(fields, el => [el.dataset.i18n, el.textContent])),
+        description: meta.content,
+        language: '언어 선택',
+        localReady: 'PC용 ZayApp의 일반 창에서 아래 주소를 여세요.',
+        copied: '주소를 복사했습니다.',
+        manual: '선택된 주소를 직접 복사해 주세요.'
+      },
+      en: {
+        description: 'Build ZayApp sites with GPT. Preview GenZay on the web and set up your project on a PC.',
+        language: 'Choose language',
+        heading: 'Build apps with GPT',
+        summary: 'Describe your app and attach images or documents. Run the ZayApp site that GPT creates, then keep chatting to refine it.',
+        preview: 'Preview on the web',
+        download: 'Download ZayApp for PC',
+        address: 'GenZay app site address',
+        copy: 'Copy address',
+        copied: 'Address copied.',
+        manual: 'Please copy the selected address manually.',
+        addressHint: 'Paste this address into the address bar in ZayApp for PC.',
+        guide: 'Edit projects on your PC',
+        local: 'Open a local address',
+        localText: 'Serve the genzay folder from a local web server on your PC. Open its local address in a regular ZayApp window.',
+        localReady: 'Open this address in a regular window in ZayApp for PC.',
+        example: 'Example',
+        access: 'Allow local file access',
+        accessText: 'Enable “Local file access” in GenZay settings and select your project folder. ZayApp remembers this permission for the same address.',
+        account: 'Connect your ChatGPT account',
+        accountText: 'Make sure Codex CLI is installed, then sign in to ChatGPT from GenZay.',
+        docs: 'Codex CLI installation guide'
+      },
+      ja: {
+        description: 'GPTと対話しながらZayAppサイトを作りましょう。GenZayのWebプレビューとPCでの使い方をご案内します。',
+        language: '言語を選択',
+        heading: 'GPTと対話しながらアプリを作成',
+        summary: '作りたいアプリを説明し、画像や資料を添付します。GPTが作成したZayAppサイトを実行し、対話を続けながら修正できます。',
+        preview: 'Webでプレビュー',
+        download: 'PC版ZayAppをダウンロード',
+        address: 'GenZayのアプリサイトのアドレス',
+        copy: 'アドレスをコピー',
+        copied: 'アドレスをコピーしました。',
+        manual: '選択したアドレスを手動でコピーしてください。',
+        addressHint: 'PC版ZayAppのアドレスバーに貼り付けてください。',
+        guide: 'PCでプロジェクトを編集する',
+        local: 'ローカルアドレスを開く',
+        localText: 'PCのローカルWebサーバーにgenzayフォルダーを配置し、PC版ZayAppの通常ウィンドウでそのローカルアドレスを開きます。',
+        localReady: 'PC版ZayAppの通常ウィンドウで下のアドレスを開きます。',
+        example: '例',
+        access: 'ローカルファイルへのアクセスを許可',
+        accessText: 'GenZayの設定で「ローカルファイルへのアクセス」を許可し、プロジェクトフォルダーを選びます。次回も同じアドレスで許可が維持されます。',
+        account: 'ChatGPTアカウントを接続',
+        accountText: 'Codex CLIがインストールされていることを確認し、GenZayからChatGPTにログインします。',
+        docs: 'Codex CLIのインストール方法'
+      }
+    };
+    const supported = value => Object.hasOwn(translations, value);
+    let selected = new URLSearchParams(location.search).get('lang');
+    if (!supported(selected)) {
+      try { selected = localStorage.getItem('zayapp-site-language'); } catch (_) {}
+    }
+    if (!supported(selected)) {
+      selected = (navigator.languages || [navigator.language || 'ko'])
+        .map(value => value.toLowerCase().split('-')[0]).find(supported) || 'en';
+    }
+    function setLanguage(lang) {
+      selected = lang;
+      const labels = translations[lang];
+      document.documentElement.lang = lang;
+      languages.value = lang;
+      languages.setAttribute('aria-label', labels.language);
+      meta.content = labels.description;
+      document.querySelector('meta[property="og:description"]').content = labels.description;
+      for (const el of fields) {
+        const key = el.dataset.i18n;
+        el.textContent = local && key === 'localText' ? labels.localReady : labels[key];
+      }
+      document.getElementById('solutions').href =
+        (location.protocol === 'file:' ? '../index.html' : '../') + '?lang=' + lang;
+      status.textContent = '';
+    }
+    setLanguage(selected);
+    languages.addEventListener('change', () => {
+      setLanguage(languages.value);
+      try { localStorage.setItem('zayapp-site-language', selected); } catch (_) {}
+    });
+    address.addEventListener('click', () => address.select());
+    copy.addEventListener('click', async () => {
+      let copied = false;
+      if (window.isSecureContext && navigator.clipboard) {
+        try { await navigator.clipboard.writeText(address.value); copied = true; } catch (_) {}
+      }
+      if (!copied) {
+        address.focus();
+        address.select();
+        address.setSelectionRange(0, address.value.length);
+        try { copied = document.execCommand('copy'); } catch (_) {}
+      }
+      if (copied) copy.focus({preventScroll:true});
+      status.textContent = translations[selected][copied ? 'copied' : 'manual'];
+    });
+    for (const el of [languages, copy]) el.classList.remove('js-only');
+  })();
+  </script>
+</body>
+</html>
