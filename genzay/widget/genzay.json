@@ -26,59 +26,124 @@
 	],
 	"labels": {
 		"localgrant": {
-			"ko": "설정에서 로컬 파일 접근을 허용해 주세요.",
-			"en": "Allow local file access in Settings.",
-			"ja": "設定でローカルファイルへのアクセスを許可してください。"
+			"ko": "일반 창에서 GenZay를 열고 PC 연결을 승인해 주세요.",
+			"en": "Open a regular window and approve the PC connection.",
+			"ja": "通常ウィンドウで PC への接続を許可してください。"
 		},
-		"localblocked": {
-			"ko": "로컬 주소에서 일반 창으로 열어 주세요.",
-			"en": "Open a local address in a regular window.",
-			"ja": "通常のウィンドウでローカルのアドレスを開いてください。"
+		"retryhost": {
+			"ko": "PC 연결 다시 시도",
+			"en": "Reconnect to PC",
+			"ja": "PC に再接続"
 		},
-		"localsaveerr": {
-			"ko": "권한을 저장하지 못했습니다. 다시 시도해 주세요.",
-			"en": "Could not save this setting. Try again.",
-			"ja": "設定を保存できませんでした。もう一度お試しください。"
+		"destination": {
+			"ko": "배포 위치",
+			"en": "Deploy to",
+			"ja": "公開先"
 		},
-		"localcancel": {
-			"ko": "접근 권한을 변경하지 않았습니다.",
-			"en": "File access is unchanged.",
-			"ja": "アクセス権限は変更されていません。"
+		"foldermode": {
+			"ko": "로컬 폴더",
+			"en": "Local folder",
+			"ja": "ローカル"
 		},
-		"localaccess": {
-			"ko": "로컬 파일 접근",
-			"en": "Local file access",
-			"ja": "ローカルファイルへのアクセス"
+		"chooseout": {
+			"ko": "배포할 상위 폴더를 선택하세요.",
+			"en": "Choose a parent folder for deployment.",
+			"ja": "公開先の親フォルダーを選択してください。"
 		},
-		"localactive": {
-			"ko": "로컬 파일 접근 허용됨",
-			"en": "Local file access enabled",
-			"ja": "ローカルファイル利用許可済み"
+		"winscphint": {
+			"ko": "FTP·SFTP는 WinSCP에 저장한 사이트를 사용합니다.",
+			"en": "FTP and SFTP use saved WinSCP sites.",
+			"ja": "FTP・SFTP は WinSCP の保存済みサイトを使います。"
 		},
-		"localaction": {
-			"ko": "접근 허용",
-			"en": "Allow access",
-			"ja": "許可する"
+		"subfolder": {
+			"ko": "프로젝트 폴더",
+			"en": "Project folder",
+			"ja": "プロジェクトフォルダー"
 		},
-		"localrevoke": {
-			"ko": "권한 해제",
-			"en": "Revoke access",
-			"ja": "許可を取り消す"
+		"childhint": {
+			"ko": "프로젝트 ID와 같은 이름의 하위 폴더에 배포합니다.",
+			"en": "Each project is deployed in a folder named after its ID.",
+			"ja": "プロジェクト ID と同名のサブフォルダーに公開します。"
 		},
-		"localoff": {
-			"ko": "사용 불가",
-			"en": "Unavailable",
-			"ja": "利用不可"
+		"send_ok": {
+			"ko": "배포 완료",
+			"en": "Deployed",
+			"ja": "公開完了"
 		},
-		"localhint": {
-			"ko": "이 사이트에서 프로젝트 파일을 읽고 저장할 수 있게 합니다.",
-			"en": "Let this site read and save project files.",
-			"ja": "このサイトにプロジェクトの読み書きを許可します。"
+		"send_running": {
+			"ko": "배포 중…",
+			"en": "Deploying…",
+			"ja": "公開中…"
 		},
-		"localremember": {
-			"ko": "다음에 실행할 때도 이 사이트의 권한이 유지됩니다.",
-			"en": "Access stays on when you reopen this site.",
-			"ja": "次回からもこのサイトの許可が有効です。"
+		"send_busy": {
+			"ko": "배포가 끝나면 다시 시도하세요.",
+			"en": "Wait for the current deployment to finish.",
+			"ja": "公開が完了するまでお待ちください。"
+		},
+		"send_save": {
+			"ko": "배포 위치를 저장하지 못했습니다.",
+			"en": "Could not save the destination.",
+			"ja": "公開先を保存できませんでした。"
+		},
+		"send_source": {
+			"ko": "선택한 버전의 파일을 확인하세요.",
+			"en": "Check the selected revision files.",
+			"ja": "選択した版のファイルを確認してください。"
+		},
+		"send_copy": {
+			"ko": "복사 실패 · 폴더 권한과 기존 파일을 확인하세요.",
+			"en": "Copy failed. Check permissions and existing files.",
+			"ja": "コピー失敗。アクセス権と既存ファイルを確認してください。"
+		},
+		"send_stage": {
+			"ko": "전송 준비 실패 · 원본 파일과 디스크 공간을 확인하세요.",
+			"en": "Check the source and free disk space.",
+			"ja": "公開元とディスクの空き容量を確認してください。"
+		},
+		"send_invalid": {
+			"ko": "사이트 이름과 상위 폴더 경로를 확인하세요.",
+			"en": "Check the site name and parent path.",
+			"ja": "サイト名と親フォルダーを確認してください。"
+		},
+		"send_missing": {
+			"ko": "Windows용 WinSCP를 설치하세요.",
+			"en": "Install WinSCP for Windows.",
+			"ja": "Windows 用 WinSCP をインストールしてください。"
+		},
+		"send_profile": {
+			"ko": "WinSCP에 저장한 사이트 이름을 확인하세요.",
+			"en": "Check your saved WinSCP site name.",
+			"ja": "WinSCP の保存済みサイト名を確認してください。"
+		},
+		"send_protocol": {
+			"ko": "WinSCP 사이트와 배포 방식이 다릅니다.",
+			"en": "The protocol does not match the saved site.",
+			"ja": "WinSCP のサイトとプロトコルが異なります。"
+		},
+		"send_transfer": {
+			"ko": "전송 실패 · WinSCP 로그인과 쓰기 권한을 확인하세요.",
+			"en": "Check WinSCP login and write access.",
+			"ja": "WinSCP のログインと書き込み権限を確認してください。"
+		},
+		"send_timeout": {
+			"ko": "전송 시간 초과 · 서버에서 파일을 확인하세요.",
+			"en": "Timed out. Check the files on the server.",
+			"ja": "タイムアウト。サーバー上のファイルを確認してください。"
+		},
+		"send_launch": {
+			"ko": "PowerShell 실행 실패 · 스크립트 정책을 확인하세요.",
+			"en": "Check the PowerShell execution policy.",
+			"ja": "PowerShell の実行ポリシーを確認してください。"
+		},
+		"send_platform": {
+			"ko": "원격 배포는 Windows용 WinSCP가 필요합니다.",
+			"en": "Remote deployment requires WinSCP on Windows.",
+			"ja": "リモート公開には Windows 版 WinSCP が必要です。"
+		},
+		"send_idle": {
+			"ko": "배포 상태를 확인할 수 없습니다.",
+			"en": "Deployment status unavailable.",
+			"ja": "公開状況を確認できません。"
 		},
 		"pickerr": {
 			"ko": "폴더를 선택할 수 없습니다.",
@@ -840,11 +905,6 @@
 			"en": "Use as reference",
 			"ja": "参考資料に追加"
 		},
-		"warning": {
-			"ko": "배포할 상위 폴더를 선택하면 해당 버전이 반영됩니다.",
-			"en": "Select a parent folder to publish this revision.",
-			"ja": "公開先の親フォルダーに選択した版を反映します。"
-		},
 		"cancel": {
 			"ko": "취소",
 			"en": "Cancel",
@@ -876,5 +936,5 @@
 			"ja": "各プロジェクトの履歴と参考資料を .genzay に保存します。"
 		}
 	},
-	"version": "0.6.5"
+	"version": "0.7.0"
 }

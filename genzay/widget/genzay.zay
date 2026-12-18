@@ -264,7 +264,34 @@
 		},
 		"setcomment('d.genzay.edit.draft', '')",
 		"setcomment('d.genzay.edit.name', '')",
-		"update(0.5)"
+		"update(0.5)",
+		{
+			"gz_shipname": "''"
+		},
+		{
+			"gz_shipstate": "''"
+		},
+		{
+			"gz_outmode": "''"
+		},
+		{
+			"gz_outpath": "''"
+		},
+		{
+			"gz_desterror": "''"
+		},
+		{
+			"gz_pickmode": "''"
+		},
+		{
+			"gz_cfgresult": "''"
+		},
+		{
+			"gz_shipping": "0"
+		},
+		{
+			"gz_sentver": "0"
+		}
 	],
 	"extends": [
 		{
@@ -326,13 +353,7 @@
 						{
 							"gz_work": "0"
 						},
-						{
-							"gz_modal": "2"
-						},
-						{
-							"gz_slide": "10 ~ 0 : 0.19"
-						},
-						"update(0.24)",
+						"jumpcall('gz_allow', 0)",
 						"endif"
 					]
 				},
@@ -553,14 +574,13 @@
 					"posx": "5300",
 					"posy": "2520",
 					"compinputs": [
-						"if(gz_grant == 0)",
+						"if(gz_access == 1)",
 						{
-							"gz_modal": "2"
+							"gz_access": "local_access(gz_lang, 1)"
 						},
 						{
-							"gz_slide": "10 ~ 0 : 0.19"
+							"gz_grant": "local_enabled()"
 						},
-						"update(0.24)",
 						"endif"
 					]
 				},
@@ -575,6 +595,8 @@
 					"compinputs": [
 						"if(gz_grant == 1)",
 						"jumpcall('gz_restore', 0)",
+						"else",
+						"setvalue('d.genzay.live.fail', ('' @ ('d.genzay.data.labels.localgrant.' + gz_lang)))",
 						"endif"
 					]
 				}
@@ -603,6 +625,12 @@
 						"setdom('d.genzay.prefs', '', 'main/widget/genzay_local.json')",
 						{
 							"gz_rootpath": "local_mount(('' @ 'd.genzay.prefs.root'))"
+						},
+						{
+							"gz_outmode": "site_destination('mode')"
+						},
+						{
+							"gz_outpath": "site_destination('path')"
 						},
 						"endif"
 					]
@@ -738,7 +766,8 @@
 							"gz_serial": "gz_serial + 1"
 						},
 						"jumpcall('gz_restore', 0)",
-						"setvalue('d.genzay.live.notice', ('' @ ('d.genzay.data.labels.localactive.' + gz_lang)))",
+						"else",
+						"setvalue('d.genzay.live.fail', ('' @ ('d.genzay.data.labels.localgrant.' + gz_lang)))",
 						"endif"
 					]
 				}
@@ -1658,7 +1687,16 @@
 					"posx": "4800",
 					"posy": "11030",
 					"compinputs": [
-						"file_folder_pick('d.genzay.pick')"
+						"if(gz_shipping == 1)",
+						"setvalue('d.genzay.live.notice', gz_shipname + '  ·  ' + ('' @ ('d.genzay.data.labels.send_running.' + gz_lang)))",
+						"else",
+						{
+							"gz_shipname": "gz_id + ' / R' + gz_args"
+						},
+						{
+							"gz_shipstate": "site_deploy(gz_id, gz_args)"
+						},
+						"endif"
 					]
 				},
 				{
@@ -1670,13 +1708,17 @@
 					"posx": "4800",
 					"posy": "11200",
 					"compinputs": [
-						"if(((0 @ 'd.genzay.pick.ok') == 1) [and] ((0 @ 'd.genzay.pick.cancelled') == 0))",
+						"if(gz_shipstate == 'unset')",
 						{
-							"gz_folderpath": "('' @ 'd.genzay.pick.path')"
+							"gz_modal": "2"
 						},
 						{
-							"gz_ok": "site_publish(gz_id + '/.genzay/revisions/' + gz_args, gz_folderpath, gz_id)"
+							"gz_desterror": "''"
 						},
+						{
+							"gz_slide": "10 ~ 0 : 0.19"
+						},
+						"update(0.24)",
 						"endif"
 					]
 				},
@@ -1689,8 +1731,8 @@
 					"posx": "4800",
 					"posy": "11370",
 					"compinputs": [
-						"if((gz_folderpath != '') [and] (gz_ok == 0))",
-						"setvalue('d.genzay.live.fail', ('' @ ('d.genzay.data.labels.deployerr.' + gz_lang)))",
+						"if((gz_shipstate != 'running') [and] (gz_shipstate != 'ok') [and] (gz_shipstate != 'unset'))",
+						"setvalue('d.genzay.live.fail', gz_shipname + '  ·  ' + ('' @ ('d.genzay.data.labels.send_' + gz_shipstate + '.' + gz_lang)))",
 						"endif"
 					]
 				},
@@ -1703,8 +1745,14 @@
 					"posx": "4800",
 					"posy": "11540",
 					"compinputs": [
-						"if((gz_folderpath != '') [and] (gz_ok == 1))",
-						"setvalue('d.genzay.live.notice', ('' @ ('d.genzay.data.labels.deployed.' + gz_lang)) + ' · ' + gz_folderpath)",
+						"if(gz_shipstate == 'running')",
+						{
+							"gz_shipping": "1"
+						},
+						"setvalue('d.genzay.live.notice', gz_shipname + '  ·  ' + ('' @ ('d.genzay.data.labels.send_running.' + gz_lang)))",
+						"update(0.5)",
+						"elif(gz_shipstate == 'ok')",
+						"setvalue('d.genzay.live.notice', gz_shipname + '  ·  ' + ('' @ ('d.genzay.data.labels.send_ok.' + gz_lang)) + '  ·  ' + gz_outpath)",
 						"endif"
 					]
 				},
@@ -1717,7 +1765,8 @@
 					"posx": "4800",
 					"posy": "11710",
 					"compinputs": [
-						"if((gz_folderpath == gz_rootpath) [and] (gz_ok == 1))",
+						"if((gz_outmode == 'local') [and] (gz_outpath == gz_rootpath) [and] (gz_shipstate == 'ok'))",
+						"setvalue('d.genzay.live.deployed', gz_args * 1)",
 						"setvalue('d.genzay.book.deployed', gz_args * 1)",
 						"jumpcall('gz_save', 0)",
 						"endif"
@@ -1732,9 +1781,9 @@
 					"posx": "4800",
 					"posy": "11880",
 					"compinputs": [
-						{
-							"gz_folderpath": "''"
-						}
+						"if(gz_shipstate == 'ok')",
+						"playsound('sound/gz_success.wav', (gz_volume / 100.0) * ((100 @ 'd.settings.sound_volume') / 100.0))",
+						"endif"
 					]
 				}
 			]
@@ -2596,7 +2645,14 @@
 						"setvalue('d.genzay.live.connected', (0 @ 'd.genzay.agent.connected'))",
 						"endif",
 						"setvalue('d.genzay.live.job', gz_action)",
-						"setvalue('d.genzay.live.deployed', (0 @ 'd.genzay.book.deployed'))",
+						"if(gz_grant == 1)",
+						{
+							"gz_sentver": "site_deployed(gz_id)"
+						},
+						"setvalue('d.genzay.live.deployed', gz_sentver)",
+						"else",
+						"setvalue('d.genzay.live.deployed', 0)",
+						"endif",
 						"setvalue('d.genzay.live.nt', (0 @ 'd.genzay.book.nt'))",
 						"setvalue('d.genzay.live.nr', (0 @ 'd.genzay.book.nr'))",
 						"setvalue('d.genzay.live.nl', 0)",
@@ -3180,6 +3236,12 @@
 							"gz_previewing": "site_preview_tick()"
 						},
 						"update(0.1)",
+						"endif",
+						"if(gz_shipping == 1)",
+						{
+							"gz_shipstate": "site_deploy_poll()"
+						},
+						"update(0.35)",
 						"endif"
 					]
 				},
@@ -3220,6 +3282,19 @@
 						{
 							"gz_clock": "renderclock()"
 						},
+						"endif",
+						"if((gz_shipping == 1) [and] (gz_shipstate != 'running'))",
+						{
+							"gz_shipping": "0"
+						},
+						{
+							"gz_notice": "gz_shipname + '  ·  ' + ('' @ ('d.genzay.data.labels.send_' + gz_shipstate + '.' + gz_lang))"
+						},
+						{
+							"gz_sentver": "site_deployed(gz_id)"
+						},
+						"setvalue('d.genzay.live.deployed', gz_sentver)",
+						"update(0.3)",
 						"endif"
 					],
 					"compid": "520003",
@@ -3262,6 +3337,11 @@
 						},
 						{
 							"gz_bold": "'SUIT.SemiBold'"
+						},
+						"endif",
+						"if((gz_shipping == 1) [and] (gz_notice == ''))",
+						{
+							"gz_notice": "gz_shipname + '  ·  ' + ('' @ ('d.genzay.data.labels.send_running.' + gz_lang))"
 						},
 						"endif"
 					],
@@ -6476,12 +6556,12 @@
 									"gz_target": "(0 @ ('d.genzay.live.revs.' + (gz_rev + 0) + '.id'))"
 								},
 								{
-									"gz_modal": "4"
+									"gz_op": "'deploy'"
 								},
 								{
-									"gz_slide": "10 ~ 0 : 0.19"
+									"gz_args": "'' + gz_target"
 								},
-								"update(0.24)",
+								"jumpcall('gz_dispatch', 0)",
 								"update(0.16)",
 								"endif"
 							],
@@ -7776,12 +7856,12 @@
 									"gz_target": "(0 @ ('d.genzay.live.revs.' + (gz_rev + 1) + '.id'))"
 								},
 								{
-									"gz_modal": "4"
+									"gz_op": "'deploy'"
 								},
 								{
-									"gz_slide": "10 ~ 0 : 0.19"
+									"gz_args": "'' + gz_target"
 								},
-								"update(0.24)",
+								"jumpcall('gz_dispatch', 0)",
 								"update(0.16)",
 								"endif"
 							],
@@ -9076,12 +9156,12 @@
 									"gz_target": "(0 @ ('d.genzay.live.revs.' + (gz_rev + 2) + '.id'))"
 								},
 								{
-									"gz_modal": "4"
+									"gz_op": "'deploy'"
 								},
 								{
-									"gz_slide": "10 ~ 0 : 0.19"
+									"gz_args": "'' + gz_target"
 								},
-								"update(0.24)",
+								"jumpcall('gz_dispatch', 0)",
 								"update(0.16)",
 								"endif"
 							],
@@ -12551,12 +12631,12 @@
 											"gz_target": "gz_selected"
 										},
 										{
-											"gz_modal": "4"
+											"gz_op": "'deploy'"
 										},
 										{
-											"gz_slide": "10 ~ 0 : 0.19"
+											"gz_args": "'' + gz_target"
 										},
-										"update(0.24)",
+										"jumpcall('gz_dispatch', 0)",
 										"update(0.16)",
 										"endif"
 									],
@@ -18229,23 +18309,13 @@
 									"expanded": "1",
 									"stable": "0",
 									"compvalues": [
-										"if(gz_grant == 1)",
-										[
-											"r.gz_status"
-										],
-										"elif(gz_access == 0)",
 										[
 											"r.gz_card"
-										],
-										"else",
-										[
-											"r.gz_active"
-										],
-										"endif"
+										]
 									],
-									"compid": "410000",
-									"posx": "2980",
-									"posy": "305058"
+									"compid": "610001",
+									"posx": "4420",
+									"posy": "355180"
 								},
 								{
 									"compname": "xywh",
@@ -18254,10 +18324,10 @@
 									"stable": "0",
 									"compvalues": [
 										[
-											"17",
 											"16",
-											"25",
-											"25",
+											"18",
+											"24",
+											"24",
 											"true"
 										]
 									],
@@ -18274,14 +18344,14 @@
 													"inner"
 												]
 											],
-											"compid": "410001",
-											"posx": "3940",
-											"posy": "305718"
+											"compid": "610002",
+											"posx": "2020",
+											"posy": "355360"
 										}
 									],
-									"compid": "410002",
-									"posx": "2980",
-									"posy": "305388"
+									"compid": "610003",
+									"posx": "2500",
+									"posy": "355540"
 								},
 								{
 									"compname": "xywh",
@@ -18290,10 +18360,10 @@
 									"stable": "0",
 									"compvalues": [
 										[
-											"50",
-											"9",
-											"343",
-											"39",
+											"47",
+											"10",
+											"197",
+											"41",
 											"true"
 										]
 									],
@@ -18316,162 +18386,7 @@
 													"stable": "0",
 													"compvalues": [
 														[
-															"1.61",
-															"gz_bold"
-														]
-													],
-													"ui": [
-														{
-															"compname": "text",
-															"addw": "0",
-															"expanded": "1",
-															"stable": "0",
-															"compvalues": [
-																"if(gz_grant == 1)",
-																[
-																	"('Local file access enabled' @ ('d.genzay.data.labels.localactive.' + gz_lang))",
-																	"leftmiddle",
-																	"right"
-																],
-																"else",
-																[
-																	"('Local file access' @ ('d.genzay.data.labels.localaccess.' + gz_lang))",
-																	"leftmiddle",
-																	"right"
-																],
-																"endif"
-															],
-															"compid": "410003",
-															"posx": "5860",
-															"posy": "307038"
-														}
-													],
-													"compid": "410004",
-													"posx": "4900",
-													"posy": "306708"
-												}
-											],
-											"compid": "410005",
-											"posx": "3940",
-											"posy": "306378"
-										}
-									],
-									"compid": "410006",
-									"posx": "2980",
-									"posy": "306048"
-								},
-								{
-									"compname": "xywh",
-									"addw": "0",
-									"expanded": "1",
-									"stable": "0",
-									"compvalues": [
-										[
-											"18",
-											"48",
-											"373",
-											"28",
-											"true"
-										]
-									],
-									"ui": [
-										{
-											"compname": "hexcolor",
-											"addw": "0",
-											"expanded": "1",
-											"stable": "0",
-											"compvalues": [
-												[
-													"#43526A"
-												]
-											],
-											"ui": [
-												{
-													"compname": "font",
-													"addw": "0",
-													"expanded": "1",
-													"stable": "0",
-													"compvalues": [
-														[
-															"1.31",
-															"gz_font"
-														]
-													],
-													"ui": [
-														{
-															"compname": "text",
-															"addw": "0",
-															"expanded": "1",
-															"stable": "0",
-															"compvalues": [
-																[
-																	"gz_origin",
-																	"leftmiddle",
-																	"right"
-																]
-															],
-															"compid": "410007",
-															"posx": "5860",
-															"posy": "308358"
-														}
-													],
-													"compid": "410008",
-													"posx": "4900",
-													"posy": "308028"
-												}
-											],
-											"compid": "410009",
-											"posx": "3940",
-											"posy": "307698"
-										}
-									],
-									"compid": "410010",
-									"posx": "2980",
-									"posy": "307368"
-								},
-								{
-									"compname": "if(gz_access == 0)",
-									"addw": "0",
-									"expanded": "1",
-									"stable": "0",
-									"compid": "410011",
-									"posx": "2980",
-									"posy": "308688"
-								},
-								{
-									"compname": "xywh",
-									"addw": "0",
-									"expanded": "1",
-									"stable": "0",
-									"compvalues": [
-										[
-											"400",
-											"15",
-											"163",
-											"54",
-											"true"
-										]
-									],
-									"ui": [
-										{
-											"compname": "hexcolor",
-											"addw": "0",
-											"expanded": "1",
-											"stable": "0",
-											"compvalues": [
-												[
-													"#566379"
-												]
-											],
-											"ui": [
-												{
-													"compname": "font",
-													"addw": "0",
-													"expanded": "1",
-													"stable": "0",
-													"compvalues": [
-														[
-															"1.42",
+															"1.58",
 															"gz_bold"
 														]
 													],
@@ -18483,145 +18398,60 @@
 															"stable": "0",
 															"compvalues": [
 																[
-																	"('Unavailable' @ ('d.genzay.data.labels.localoff.' + gz_lang))",
-																	"centermiddle",
+																	"('' @ ('d.genzay.data.labels.destination.' + gz_lang))",
+																	"leftmiddle",
 																	"right"
 																]
 															],
-															"compid": "410012",
-															"posx": "5860",
-															"posy": "310008"
+															"compid": "610004",
+															"posx": "2980",
+															"posy": "355720"
 														}
 													],
-													"compid": "410013",
-													"posx": "4900",
-													"posy": "309678"
+													"compid": "610005",
+													"posx": "3460",
+													"posy": "355900"
 												}
 											],
-											"compid": "410014",
+											"compid": "610006",
 											"posx": "3940",
-											"posy": "309348"
+											"posy": "356080"
 										}
 									],
-									"compid": "410015",
-									"posx": "2980",
-									"posy": "309018"
-								},
-								{
-									"compname": "elif(gz_busy != 0)",
-									"addw": "0",
-									"expanded": "1",
-									"stable": "0",
-									"compid": "410016",
-									"posx": "2980",
-									"posy": "310338"
+									"compid": "610007",
+									"posx": "4420",
+									"posy": "356260"
 								},
 								{
 									"compname": "xywh",
 									"addw": "0",
 									"expanded": "1",
 									"stable": "0",
-									"compvalues": [
-										[
-											"400",
-											"15",
-											"163",
-											"54",
-											"true"
-										]
-									],
-									"ui": [
-										{
-											"compname": "hexcolor",
-											"addw": "0",
-											"expanded": "1",
-											"stable": "0",
-											"compvalues": [
-												[
-													"#566379"
-												]
-											],
-											"ui": [
-												{
-													"compname": "font",
-													"addw": "0",
-													"expanded": "1",
-													"stable": "0",
-													"compvalues": [
-														[
-															"1.42",
-															"gz_bold"
-														]
-													],
-													"ui": [
-														{
-															"compname": "text",
-															"addw": "0",
-															"expanded": "1",
-															"stable": "0",
-															"compvalues": [
-																[
-																	"('Working…' @ ('d.genzay.data.labels.wait.' + gz_lang))",
-																	"centermiddle",
-																	"right"
-																]
-															],
-															"compid": "410017",
-															"posx": "5860",
-															"posy": "311658"
-														}
-													],
-													"compid": "410018",
-													"posx": "4900",
-													"posy": "311328"
-												}
-											],
-											"compid": "410019",
-											"posx": "3940",
-											"posy": "310998"
-										}
-									],
-									"compid": "410020",
-									"posx": "2980",
-									"posy": "310668"
-								},
-								{
-									"compname": "elif(gz_grant == 1)",
-									"addw": "0",
-									"expanded": "1",
-									"stable": "0",
-									"compid": "410021",
-									"posx": "2980",
-									"posy": "311988"
-								},
-								{
-									"compname": "xywh",
-									"addw": "0",
-									"expanded": "1",
-									"stable": "0",
-									"uiname": "gz_access_revoke",
+									"uiname": "gz_set_local",
 									"onclick": [
 										"ifoutreleased",
 										"elifcancelreleased",
 										"else",
 										"clearcapture()",
 										"playsound('sound/gz_tap.wav', (gz_volume / 100.0) * ((100 @ 'd.settings.sound_volume') / 100.0))",
+										"if(gz_grant == 0)",
+										"jumpcall('gz_allow', 0)",
+										"endif",
+										"if(gz_grant == 1)",
 										{
-											"gz_op": "'revoke'"
+											"gz_pickmode": "'local'"
 										},
-										{
-											"gz_args": "''"
-										},
-										"jumpcall('gz_dispatch', 0)",
-										"update(0.16)",
+										"jumpcall('gz_destination', 0)",
+										"endif",
+										"update(0.18)",
 										"endif"
 									],
 									"compvalues": [
 										[
-											"400",
-											"15",
-											"163",
-											"54",
+											"247",
+											"11",
+											"128",
+											"40",
 											"true"
 										]
 									],
@@ -18632,11 +18462,15 @@
 											"expanded": "1",
 											"stable": "0",
 											"compvalues": [
-												"ifpressed(gz_access_revoke)",
+												"ifpressed(gz_set_local)",
 												[
-													"r.gz_button_pressed"
+													"r.gz_primary_pressed"
 												],
-												"eliffocused(gz_access_revoke)",
+												"elif(gz_outmode == 'local')",
+												[
+													"r.gz_primary"
+												],
+												"eliffocused(gz_set_local)",
 												[
 													"r.gz_button_hover"
 												],
@@ -18646,9 +18480,9 @@
 												],
 												"endif"
 											],
-											"compid": "410022",
-											"posx": "3940",
-											"posy": "312928"
+											"compid": "610008",
+											"posx": "2020",
+											"posy": "356440"
 										},
 										{
 											"compname": "xywh",
@@ -18657,9 +18491,9 @@
 											"stable": "0",
 											"compvalues": [
 												[
-													"5",
+													"3",
 													"0",
-													"pW - 10",
+													"pW - 6",
 													"pH",
 													"true"
 												]
@@ -18671,9 +18505,19 @@
 													"expanded": "1",
 													"stable": "0",
 													"compvalues": [
+														"ifpressed(gz_set_local)",
+														[
+															"#FFFFFF"
+														],
+														"elif(gz_outmode == 'local')",
+														[
+															"#FFFFFF"
+														],
+														"else",
 														[
 															"#192333"
-														]
+														],
+														"endif"
 													],
 													"ui": [
 														{
@@ -18683,7 +18527,7 @@
 															"stable": "0",
 															"compvalues": [
 																[
-																	"1.48",
+																	"1.36",
 																	"gz_bold"
 																]
 															],
@@ -18695,72 +18539,65 @@
 																	"stable": "0",
 																	"compvalues": [
 																		[
-																			"('Revoke access' @ ('d.genzay.data.labels.localrevoke.' + gz_lang))",
+																			"('' @ ('d.genzay.data.labels.foldermode.' + gz_lang))",
 																			"centermiddle",
 																			"right"
 																		]
 																	],
-																	"compid": "410023",
-																	"posx": "6820",
-																	"posy": "314248"
+																	"compid": "610009",
+																	"posx": "2500",
+																	"posy": "356620"
 																}
 															],
-															"compid": "410024",
-															"posx": "5860",
-															"posy": "313918"
+															"compid": "610010",
+															"posx": "2980",
+															"posy": "356800"
 														}
 													],
-													"compid": "410025",
-													"posx": "4900",
-													"posy": "313588"
+													"compid": "610011",
+													"posx": "3460",
+													"posy": "356980"
 												}
 											],
-											"compid": "410026",
+											"compid": "610012",
 											"posx": "3940",
-											"posy": "313258"
+											"posy": "357160"
 										}
 									],
-									"compid": "410027",
-									"posx": "2980",
-									"posy": "312318"
-								},
-								{
-									"compname": "else",
-									"addw": "0",
-									"expanded": "1",
-									"stable": "0",
-									"compid": "410028",
-									"posx": "2980",
-									"posy": "314578"
+									"compid": "610013",
+									"posx": "4420",
+									"posy": "357340"
 								},
 								{
 									"compname": "xywh",
 									"addw": "0",
 									"expanded": "1",
 									"stable": "0",
-									"uiname": "gz_access_allow",
+									"uiname": "gz_set_ftp",
 									"onclick": [
 										"ifoutreleased",
 										"elifcancelreleased",
 										"else",
 										"clearcapture()",
-										"playsound('sound/gz_press.wav', (gz_volume / 100.0) * ((100 @ 'd.settings.sound_volume') / 100.0))",
+										"playsound('sound/gz_tap.wav', (gz_volume / 100.0) * ((100 @ 'd.settings.sound_volume') / 100.0))",
+										"if(gz_grant == 0)",
+										"jumpcall('gz_allow', 0)",
+										"endif",
+										"if(gz_grant == 1)",
 										{
-											"gz_op": "'allow'"
+											"gz_pickmode": "'ftp'"
 										},
-										{
-											"gz_args": "''"
-										},
-										"jumpcall('gz_dispatch', 0)",
-										"update(0.16)",
+										"jumpcall('gz_destination', 0)",
+										"endif",
+										"update(0.18)",
 										"endif"
 									],
 									"compvalues": [
 										[
-											"400",
-											"15",
-											"163",
-											"54",
+											"383",
+											"11",
+											"79",
+											"40",
 											"true"
 										]
 									],
@@ -18771,23 +18608,27 @@
 											"expanded": "1",
 											"stable": "0",
 											"compvalues": [
-												"ifpressed(gz_access_allow)",
+												"ifpressed(gz_set_ftp)",
 												[
 													"r.gz_primary_pressed"
 												],
-												"eliffocused(gz_access_allow)",
-												[
-													"r.gz_primary_hover"
-												],
-												"else",
+												"elif(gz_outmode == 'ftp')",
 												[
 													"r.gz_primary"
 												],
+												"eliffocused(gz_set_ftp)",
+												[
+													"r.gz_button_hover"
+												],
+												"else",
+												[
+													"r.gz_button"
+												],
 												"endif"
 											],
-											"compid": "410029",
-											"posx": "3940",
-											"posy": "315518"
+											"compid": "610014",
+											"posx": "2020",
+											"posy": "357520"
 										},
 										{
 											"compname": "xywh",
@@ -18796,9 +18637,9 @@
 											"stable": "0",
 											"compvalues": [
 												[
-													"5",
+													"3",
 													"0",
-													"pW - 10",
+													"pW - 6",
 													"pH",
 													"true"
 												]
@@ -18810,9 +18651,19 @@
 													"expanded": "1",
 													"stable": "0",
 													"compvalues": [
+														"ifpressed(gz_set_ftp)",
 														[
 															"#FFFFFF"
-														]
+														],
+														"elif(gz_outmode == 'ftp')",
+														[
+															"#FFFFFF"
+														],
+														"else",
+														[
+															"#192333"
+														],
+														"endif"
 													],
 													"ui": [
 														{
@@ -18822,7 +18673,7 @@
 															"stable": "0",
 															"compvalues": [
 																[
-																	"1.48",
+																	"1.36",
 																	"gz_bold"
 																]
 															],
@@ -18834,43 +18685,180 @@
 																	"stable": "0",
 																	"compvalues": [
 																		[
-																			"('Allow access' @ ('d.genzay.data.labels.localaction.' + gz_lang))",
+																			"'FTP'",
 																			"centermiddle",
 																			"right"
 																		]
 																	],
-																	"compid": "410030",
-																	"posx": "6820",
-																	"posy": "316838"
+																	"compid": "610015",
+																	"posx": "2500",
+																	"posy": "357700"
 																}
 															],
-															"compid": "410031",
-															"posx": "5860",
-															"posy": "316508"
+															"compid": "610016",
+															"posx": "2980",
+															"posy": "357880"
 														}
 													],
-													"compid": "410032",
-													"posx": "4900",
-													"posy": "316178"
+													"compid": "610017",
+													"posx": "3460",
+													"posy": "358060"
 												}
 											],
-											"compid": "410033",
+											"compid": "610018",
 											"posx": "3940",
-											"posy": "315848"
+											"posy": "358240"
 										}
 									],
-									"compid": "410034",
-									"posx": "2980",
-									"posy": "314908"
+									"compid": "610019",
+									"posx": "4420",
+									"posy": "358420"
 								},
 								{
-									"compname": "endif",
+									"compname": "xywh",
 									"addw": "0",
 									"expanded": "1",
 									"stable": "0",
-									"compid": "410035",
-									"posx": "2980",
-									"posy": "317168"
+									"uiname": "gz_set_sftp",
+									"onclick": [
+										"ifoutreleased",
+										"elifcancelreleased",
+										"else",
+										"clearcapture()",
+										"playsound('sound/gz_tap.wav', (gz_volume / 100.0) * ((100 @ 'd.settings.sound_volume') / 100.0))",
+										"if(gz_grant == 0)",
+										"jumpcall('gz_allow', 0)",
+										"endif",
+										"if(gz_grant == 1)",
+										{
+											"gz_pickmode": "'sftp'"
+										},
+										"jumpcall('gz_destination', 0)",
+										"endif",
+										"update(0.18)",
+										"endif"
+									],
+									"compvalues": [
+										[
+											"470",
+											"11",
+											"94",
+											"40",
+											"true"
+										]
+									],
+									"ui": [
+										{
+											"compname": "ninepatch",
+											"addw": "0",
+											"expanded": "1",
+											"stable": "0",
+											"compvalues": [
+												"ifpressed(gz_set_sftp)",
+												[
+													"r.gz_primary_pressed"
+												],
+												"elif(gz_outmode == 'sftp')",
+												[
+													"r.gz_primary"
+												],
+												"eliffocused(gz_set_sftp)",
+												[
+													"r.gz_button_hover"
+												],
+												"else",
+												[
+													"r.gz_button"
+												],
+												"endif"
+											],
+											"compid": "610020",
+											"posx": "2020",
+											"posy": "358600"
+										},
+										{
+											"compname": "xywh",
+											"addw": "0",
+											"expanded": "1",
+											"stable": "0",
+											"compvalues": [
+												[
+													"3",
+													"0",
+													"pW - 6",
+													"pH",
+													"true"
+												]
+											],
+											"ui": [
+												{
+													"compname": "hexcolor",
+													"addw": "0",
+													"expanded": "1",
+													"stable": "0",
+													"compvalues": [
+														"ifpressed(gz_set_sftp)",
+														[
+															"#FFFFFF"
+														],
+														"elif(gz_outmode == 'sftp')",
+														[
+															"#FFFFFF"
+														],
+														"else",
+														[
+															"#192333"
+														],
+														"endif"
+													],
+													"ui": [
+														{
+															"compname": "font",
+															"addw": "0",
+															"expanded": "1",
+															"stable": "0",
+															"compvalues": [
+																[
+																	"1.36",
+																	"gz_bold"
+																]
+															],
+															"ui": [
+																{
+																	"compname": "text",
+																	"addw": "0",
+																	"expanded": "1",
+																	"stable": "0",
+																	"compvalues": [
+																		[
+																			"'SFTP'",
+																			"centermiddle",
+																			"right"
+																		]
+																	],
+																	"compid": "610021",
+																	"posx": "2500",
+																	"posy": "358780"
+																}
+															],
+															"compid": "610022",
+															"posx": "2980",
+															"posy": "358960"
+														}
+													],
+													"compid": "610023",
+													"posx": "3460",
+													"posy": "359140"
+												}
+											],
+											"compid": "610024",
+											"posx": "3940",
+											"posy": "359320"
+										}
+									],
+									"compid": "610025",
+									"posx": "4420",
+									"posy": "359500"
 								},
 								{
 									"compname": "xywh",
@@ -18879,9 +18867,9 @@
 									"stable": "0",
 									"compvalues": [
 										[
-											"18",
-											"82",
-											"544",
+											"17",
+											"56",
+											"546",
 											"32",
 											"true"
 										]
@@ -18893,13 +18881,86 @@
 											"expanded": "1",
 											"stable": "0",
 											"compvalues": [
-												"if(gz_access == 3)",
+												[
+													"#192333"
+												]
+											],
+											"ui": [
+												{
+													"compname": "font",
+													"addw": "0",
+													"expanded": "1",
+													"stable": "0",
+													"compvalues": [
+														[
+															"1.44",
+															"gz_bold"
+														]
+													],
+													"ui": [
+														{
+															"compname": "text",
+															"addw": "0",
+															"expanded": "1",
+															"stable": "0",
+															"compvalues": [
+																"if(gz_outmode == '')",
+																[
+																	"('' @ ('d.genzay.data.labels.chooseout.' + gz_lang))",
+																	"leftmiddle",
+																	"right"
+																],
+																"else",
+																[
+																	"gz_outpath",
+																	"leftmiddle",
+																	"right"
+																],
+																"endif"
+															],
+															"compid": "610026",
+															"posx": "2020",
+															"posy": "359680"
+														}
+													],
+													"compid": "610027",
+													"posx": "2500",
+													"posy": "359860"
+												}
+											],
+											"compid": "610028",
+											"posx": "2980",
+											"posy": "360040"
+										}
+									],
+									"compid": "610029",
+									"posx": "3460",
+									"posy": "360220"
+								},
+								{
+									"compname": "xywh",
+									"addw": "0",
+									"expanded": "1",
+									"stable": "0",
+									"compvalues": [
+										[
+											"17",
+											"88",
+											"546",
+											"28",
+											"true"
+										]
+									],
+									"ui": [
+										{
+											"compname": "hexcolor",
+											"addw": "0",
+											"expanded": "1",
+											"stable": "0",
+											"compvalues": [
+												"if(gz_desterror != '')",
 												[
 													"#AD3112"
-												],
-												"elif(gz_grant == 1)",
-												[
-													"#126B54"
 												],
 												"else",
 												[
@@ -18915,7 +18976,7 @@
 													"stable": "0",
 													"compvalues": [
 														[
-															"1.32",
+															"1.27",
 															"gz_font"
 														]
 													],
@@ -18926,56 +18987,56 @@
 															"expanded": "1",
 															"stable": "0",
 															"compvalues": [
-																"if(gz_access == 0)",
+																"if(gz_desterror != '')",
 																[
-																	"('Open a local address in a regular window.' @ ('d.genzay.data.labels.localblocked.' + gz_lang))",
+																	"gz_desterror",
 																	"leftmiddle",
 																	"right"
 																],
-																"elif(gz_access == 3)",
+																"elif(gz_shipping == 1)",
 																[
-																	"('Could not save this setting. Try again.' @ ('d.genzay.data.labels.localsaveerr.' + gz_lang))",
+																	"gz_shipname + '  ·  ' + ('' @ ('d.genzay.data.labels.send_running.' + gz_lang))",
 																	"leftmiddle",
 																	"right"
 																],
-																"elif(gz_access == 4)",
+																"elif(gz_outmode == '')",
 																[
-																	"('File access is unchanged.' @ ('d.genzay.data.labels.localcancel.' + gz_lang))",
+																	"('' @ ('d.genzay.data.labels.winscphint.' + gz_lang))",
 																	"leftmiddle",
 																	"right"
 																],
-																"elif(gz_grant == 1)",
+																"elif(gz_id != '')",
 																[
-																	"('Access stays on when you reopen this site.' @ ('d.genzay.data.labels.localremember.' + gz_lang))",
+																	"('' @ ('d.genzay.data.labels.subfolder.' + gz_lang)) + '  /' + gz_id",
 																	"leftmiddle",
 																	"right"
 																],
 																"else",
 																[
-																	"('Let this site read and save project files.' @ ('d.genzay.data.labels.localhint.' + gz_lang))",
+																	"('' @ ('d.genzay.data.labels.childhint.' + gz_lang))",
 																	"leftmiddle",
 																	"right"
 																],
 																"endif"
 															],
-															"compid": "410036",
-															"posx": "5860",
-															"posy": "318488"
+															"compid": "610030",
+															"posx": "3940",
+															"posy": "360400"
 														}
 													],
-													"compid": "410037",
-													"posx": "4900",
-													"posy": "318158"
+													"compid": "610031",
+													"posx": "4420",
+													"posy": "360580"
 												}
 											],
-											"compid": "410038",
-											"posx": "3940",
-											"posy": "317828"
+											"compid": "610032",
+											"posx": "2020",
+											"posy": "360760"
 										}
 									],
-									"compid": "410039",
-									"posx": "2980",
-									"posy": "317498"
+									"compid": "610033",
+									"posx": "2500",
+									"posy": "360940"
 								}
 							],
 							"compid": "410040",
@@ -21077,25 +21138,25 @@
 													"compvalues": [
 														"if(gz_grant == 0)",
 														[
-															"'0.6.5'",
+															"'0.7.0'",
 															"rightmiddle",
 															"right"
 														],
 														"elif((0 @ 'd.genzay.agent.revision') < 5)",
 														[
-															"'0.6.5 · ' + ('Old GLUE · rebuild needed' @ ('d.genzay.data.labels.legacy.' + gz_lang))",
+															"'0.7.0 · ' + ('Old GLUE · rebuild needed' @ ('d.genzay.data.labels.legacy.' + gz_lang))",
 															"rightmiddle",
 															"right"
 														],
 														"elif((gz_agent == 'online') [or] (gz_agent == 'ready'))",
 														[
-															"'0.6.5 · GLUE 5'",
+															"'0.7.0 · GLUE 5'",
 															"rightmiddle",
 															"right"
 														],
 														"else",
 														[
-															"'0.6.5  ·  ' + (0 @ 'd.genzay.agent.port') + '  ·  ' + ('CHECK' @ 'd.genzay.agent.step') + '  ·  ' + (0 @ 'd.genzay.agent.seconds') + 's'",
+															"'0.7.0  ·  ' + (0 @ 'd.genzay.agent.port') + '  ·  ' + ('CHECK' @ 'd.genzay.agent.step') + '  ·  ' + (0 @ 'd.genzay.agent.seconds') + 's'",
 															"rightmiddle",
 															"right"
 														],
@@ -21710,7 +21771,7 @@
 															"compvalues": [
 																"if((gz_grant == 0) [or] (gz_agent == 'locked'))",
 																[
-																	"('Allow local file access in Settings.' @ ('d.genzay.data.labels.localgrant.' + gz_lang))",
+																	"('' @ ('d.genzay.data.labels.localgrant.' + gz_lang))",
 																	"leftmiddle",
 																	"right"
 																],
@@ -23190,12 +23251,12 @@
 								"clearcapture()",
 								"playsound('sound/gz_tap.wav', (gz_volume / 100.0) * ((100 @ 'd.settings.sound_volume') / 100.0))",
 								{
-									"gz_modal": "2"
+									"gz_op": "'allow'"
 								},
 								{
-									"gz_slide": "10 ~ 0 : 0.19"
+									"gz_args": "''"
 								},
-								"update(0.24)",
+								"jumpcall('gz_dispatch', 0)",
 								"update(0.16)",
 								"endif"
 							],
@@ -23278,7 +23339,7 @@
 															"stable": "0",
 															"compvalues": [
 																[
-																	"('Settings' @ ('d.genzay.data.labels.settings.' + gz_lang))",
+																	"('' @ ('d.genzay.data.labels.retryhost.' + gz_lang))",
 																	"centermiddle",
 																	"right"
 																]
@@ -24337,803 +24398,59 @@
 			"addw": "0",
 			"expanded": "1",
 			"stable": "0",
-			"uiname": "gz_dialog4",
+			"uiname": "gz_destination",
 			"ui": [
 				{
-					"compname": "xywh",
+					"compname": "code",
 					"addw": "0",
 					"expanded": "1",
 					"stable": "0",
-					"uiname": "gz_back4",
-					"onclick": [
-						"ifoutreleased",
-						"elifcancelreleased",
-						"else",
-						"clearcapture()",
-						"playsound('sound/gz_tap.wav', (gz_volume / 100.0) * ((100 @ 'd.settings.sound_volume') / 100.0))",
+					"compinputs": [
 						{
-							"gz_modal": "0"
+							"gz_desterror": "''"
 						},
 						{
-							"gz_slide": "10 ~ 0 : 0.19"
-						},
-						"update(0.24)",
-						"update(0.16)",
-						"endif"
-					],
-					"compvalues": [
-						[
-							"0",
-							"0",
-							"pW",
-							"pH",
-							"true"
-						]
-					],
-					"ui": [
-						{
-							"compname": "hexcolor",
-							"addw": "0",
-							"expanded": "1",
-							"stable": "0",
-							"compvalues": [
-								[
-									"#17243A",
-									"0.42"
-								]
-							],
-							"ui": [
-								{
-									"compname": "fill",
-									"addw": "0",
-									"expanded": "1",
-									"stable": "0",
-									"compid": "181035",
-									"posx": "2980",
-									"posy": "288878"
-								}
-							],
-							"compid": "181034",
-							"posx": "2020",
-							"posy": "288634"
+							"gz_cfgresult": "site_configure(gz_pickmode, gz_lang)"
 						}
 					],
-					"compid": "181033",
-					"posx": "1060",
-					"posy": "288050"
+					"compid": "610034",
+					"posx": "2980",
+					"posy": "361120"
 				},
 				{
-					"compname": "xywh",
+					"compname": "code",
 					"addw": "0",
 					"expanded": "1",
 					"stable": "0",
-					"compvalues": [
-						[
-							"(pW - 628) / 2",
-							"(pH - 293) / 2 + gz_slide",
-							"628",
-							"293",
-							"true"
-						]
+					"compinputs": [
+						"if(gz_cfgresult == 'ok')",
+						{
+							"gz_outmode": "site_destination('mode')"
+						},
+						{
+							"gz_outpath": "site_destination('path')"
+						},
+						{
+							"gz_sentver": "site_deployed(gz_id)"
+						},
+						"setvalue('d.genzay.live.deployed', gz_sentver)",
+						{
+							"gz_notice": "''"
+						},
+						"elif(gz_cfgresult != 'cancel')",
+						{
+							"gz_desterror": "('' @ ('d.genzay.data.labels.send_' + gz_cfgresult + '.' + gz_lang))"
+						},
+						"endif"
 					],
-					"ui": [
-						{
-							"compname": "ninepatch",
-							"addw": "0",
-							"expanded": "1",
-							"stable": "0",
-							"compvalues": [
-								[
-									"r.gz_panel"
-								]
-							],
-							"compid": "181037",
-							"posx": "2020",
-							"posy": "289332"
-						},
-						{
-							"compname": "xywh",
-							"addw": "0",
-							"expanded": "1",
-							"stable": "0",
-							"uiname": "gz_dialog4",
-							"onclick": [
-								"ifoutreleased",
-								"elifcancelreleased",
-								"else",
-								"update(0.01)",
-								"endif"
-							],
-							"compvalues": [
-								[
-									"2",
-									"2",
-									"pW - 4",
-									"pH - 4",
-									"true"
-								]
-							],
-							"ui": [
-								{
-									"compname": "inner",
-									"addw": "0",
-									"expanded": "1",
-									"stable": "0",
-									"compvalues": [
-										[
-											"0"
-										]
-									],
-									"compid": "181039",
-									"posx": "2980",
-									"posy": "289990"
-								}
-							],
-							"compid": "181038",
-							"posx": "2020",
-							"posy": "289576"
-						},
-						{
-							"compname": "xywh",
-							"addw": "0",
-							"expanded": "1",
-							"stable": "0",
-							"compvalues": [
-								[
-									"24",
-									"10",
-									"pW - 100",
-									"49",
-									"true"
-								]
-							],
-							"ui": [
-								{
-									"compname": "hexcolor",
-									"addw": "0",
-									"expanded": "1",
-									"stable": "0",
-									"compvalues": [
-										[
-											"#192333"
-										]
-									],
-									"ui": [
-										{
-											"compname": "font",
-											"addw": "0",
-											"expanded": "1",
-											"stable": "0",
-											"compvalues": [
-												[
-													"2.04",
-													"gz_bold"
-												]
-											],
-											"ui": [
-												{
-													"compname": "text",
-													"addw": "0",
-													"expanded": "1",
-													"stable": "0",
-													"compvalues": [
-														[
-															"('Deploy' @ ('d.genzay.data.labels.deploy.' + gz_lang))",
-															"leftmiddle",
-															"right"
-														]
-													],
-													"compid": "181043",
-													"posx": "4900",
-													"posy": "290966"
-												}
-											],
-											"compid": "181042",
-											"posx": "3940",
-											"posy": "290722"
-										}
-									],
-									"compid": "181041",
-									"posx": "2980",
-									"posy": "290478"
-								}
-							],
-							"compid": "181040",
-							"posx": "2020",
-							"posy": "290234"
-						},
-						{
-							"compname": "xywh",
-							"addw": "0",
-							"expanded": "1",
-							"stable": "0",
-							"uiname": "gz_close4",
-							"onclick": [
-								"ifoutreleased",
-								"elifcancelreleased",
-								"else",
-								"clearcapture()",
-								"playsound('sound/gz_tap.wav', (gz_volume / 100.0) * ((100 @ 'd.settings.sound_volume') / 100.0))",
-								{
-									"gz_modal": "0"
-								},
-								{
-									"gz_slide": "10 ~ 0 : 0.19"
-								},
-								"update(0.24)",
-								"update(0.16)",
-								"endif"
-							],
-							"compvalues": [
-								[
-									"pW - 60",
-									"12",
-									"41",
-									"41",
-									"true"
-								]
-							],
-							"ui": [
-								{
-									"compname": "ninepatch",
-									"addw": "0",
-									"expanded": "1",
-									"stable": "0",
-									"compvalues": [
-										"ifpressed(gz_close4)",
-										[
-											"r.gz_button_pressed"
-										],
-										"eliffocused(gz_close4)",
-										[
-											"r.gz_button_hover"
-										],
-										"else",
-										[
-											"r.gz_button"
-										],
-										"endif"
-									],
-									"compid": "181045",
-									"posx": "2980",
-									"posy": "291794"
-								},
-								{
-									"compname": "xywh",
-									"addw": "0",
-									"expanded": "1",
-									"stable": "0",
-									"compvalues": [
-										[
-											"(pW - 23) / 2",
-											"(pH - 23) / 2",
-											"23",
-											"23",
-											"true"
-										]
-									],
-									"ui": [
-										{
-											"compname": "stretch",
-											"addw": "0",
-											"expanded": "1",
-											"stable": "0",
-											"compvalues": [
-												[
-													"r.gz_close",
-													"true",
-													"inner"
-												]
-											],
-											"compid": "181047",
-											"posx": "3940",
-											"posy": "292486"
-										}
-									],
-									"compid": "181046",
-									"posx": "2980",
-									"posy": "292242"
-								}
-							],
-							"compid": "181044",
-							"posx": "2020",
-							"posy": "291210"
-						},
-						{
-							"compname": "xywh",
-							"addw": "0",
-							"expanded": "1",
-							"stable": "0",
-							"compvalues": [
-								[
-									"20",
-									"66",
-									"pW - 40",
-									"1",
-									"true"
-								]
-							],
-							"ui": [
-								{
-									"compname": "hexcolor",
-									"addw": "0",
-									"expanded": "1",
-									"stable": "0",
-									"compvalues": [
-										[
-											"#EBEEF4"
-										]
-									],
-									"ui": [
-										{
-											"compname": "fill",
-											"addw": "0",
-											"expanded": "1",
-											"stable": "0",
-											"compid": "181050",
-											"posx": "3940",
-											"posy": "293218"
-										}
-									],
-									"compid": "181049",
-									"posx": "2980",
-									"posy": "292974"
-								}
-							],
-							"compid": "181048",
-							"posx": "2020",
-							"posy": "292730"
-						},
-						{
-							"compname": "xywh",
-							"addw": "0",
-							"expanded": "1",
-							"stable": "0",
-							"compvalues": [
-								[
-									"24",
-									"81",
-									"580",
-									"44",
-									"true"
-								]
-							],
-							"ui": [
-								{
-									"compname": "hexcolor",
-									"addw": "0",
-									"expanded": "1",
-									"stable": "0",
-									"compvalues": [
-										[
-											"#D95C05"
-										]
-									],
-									"ui": [
-										{
-											"compname": "font",
-											"addw": "0",
-											"expanded": "1",
-											"stable": "0",
-											"compvalues": [
-												[
-													"1.94",
-													"gz_bold"
-												]
-											],
-											"ui": [
-												{
-													"compname": "text",
-													"addw": "0",
-													"expanded": "1",
-													"stable": "0",
-													"compvalues": [
-														[
-															"gz_project + '   /   R' + gz_target",
-															"leftmiddle",
-															"right"
-														]
-													],
-													"compid": "181054",
-													"posx": "4900",
-													"posy": "294160"
-												}
-											],
-											"compid": "181053",
-											"posx": "3940",
-											"posy": "293916"
-										}
-									],
-									"compid": "181052",
-									"posx": "2980",
-									"posy": "293672"
-								}
-							],
-							"compid": "181051",
-							"posx": "2020",
-							"posy": "293428"
-						},
-						{
-							"compname": "xywh",
-							"addw": "0",
-							"expanded": "1",
-							"stable": "0",
-							"compvalues": [
-								[
-									"24",
-									"128",
-									"580",
-									"44",
-									"true"
-								]
-							],
-							"ui": [
-								{
-									"compname": "hexcolor",
-									"addw": "0",
-									"expanded": "1",
-									"stable": "0",
-									"compvalues": [
-										[
-											"#192333"
-										]
-									],
-									"ui": [
-										{
-											"compname": "font",
-											"addw": "0",
-											"expanded": "1",
-											"stable": "0",
-											"compvalues": [
-												[
-													"1.44",
-													"gz_font"
-												]
-											],
-											"ui": [
-												{
-													"compname": "text",
-													"addw": "0",
-													"expanded": "1",
-													"stable": "0",
-													"compvalues": [
-														[
-															"('Select a parent folder to publish this revision.' @ ('d.genzay.data.labels.warning.' + gz_lang))",
-															"leftmiddle",
-															"right"
-														]
-													],
-													"compid": "181058",
-													"posx": "4900",
-													"posy": "295136"
-												}
-											],
-											"compid": "181057",
-											"posx": "3940",
-											"posy": "294892"
-										}
-									],
-									"compid": "181056",
-									"posx": "2980",
-									"posy": "294648"
-								}
-							],
-							"compid": "181055",
-							"posx": "2020",
-							"posy": "294404"
-						},
-						{
-							"compname": "xywh",
-							"addw": "0",
-							"expanded": "1",
-							"stable": "0",
-							"uiname": "gz_no",
-							"onclick": [
-								"ifoutreleased",
-								"elifcancelreleased",
-								"else",
-								"clearcapture()",
-								"playsound('sound/gz_tap.wav', (gz_volume / 100.0) * ((100 @ 'd.settings.sound_volume') / 100.0))",
-								{
-									"gz_modal": "0"
-								},
-								{
-									"gz_slide": "10 ~ 0 : 0.19"
-								},
-								"update(0.24)",
-								"update(0.16)",
-								"endif"
-							],
-							"compvalues": [
-								[
-									"24",
-									"197",
-									"280",
-									"54",
-									"true"
-								]
-							],
-							"ui": [
-								{
-									"compname": "ninepatch",
-									"addw": "0",
-									"expanded": "1",
-									"stable": "0",
-									"compvalues": [
-										"ifpressed(gz_no)",
-										[
-											"r.gz_button_pressed"
-										],
-										"eliffocused(gz_no)",
-										[
-											"r.gz_button_hover"
-										],
-										"else",
-										[
-											"r.gz_button"
-										],
-										"endif"
-									],
-									"compid": "181060",
-									"posx": "2980",
-									"posy": "295964"
-								},
-								{
-									"compname": "xywh",
-									"addw": "0",
-									"expanded": "1",
-									"stable": "0",
-									"compvalues": [
-										[
-											"5",
-											"0",
-											"pW - 10",
-											"pH",
-											"true"
-										]
-									],
-									"ui": [
-										{
-											"compname": "hexcolor",
-											"addw": "0",
-											"expanded": "1",
-											"stable": "0",
-											"compvalues": [
-												[
-													"#192333"
-												]
-											],
-											"ui": [
-												{
-													"compname": "font",
-													"addw": "0",
-													"expanded": "1",
-													"stable": "0",
-													"compvalues": [
-														[
-															"1.52",
-															"gz_bold"
-														]
-													],
-													"ui": [
-														{
-															"compname": "text",
-															"addw": "0",
-															"expanded": "1",
-															"stable": "0",
-															"compvalues": [
-																[
-																	"('Cancel' @ ('d.genzay.data.labels.cancel.' + gz_lang))",
-																	"centermiddle",
-																	"right"
-																]
-															],
-															"compid": "181064",
-															"posx": "5860",
-															"posy": "297144"
-														}
-													],
-													"compid": "181063",
-													"posx": "4900",
-													"posy": "296900"
-												}
-											],
-											"compid": "181062",
-											"posx": "3940",
-											"posy": "296656"
-										}
-									],
-									"compid": "181061",
-									"posx": "2980",
-									"posy": "296412"
-								}
-							],
-							"compid": "181059",
-							"posx": "2020",
-							"posy": "295380"
-						},
-						{
-							"compname": "xywh",
-							"addw": "0",
-							"expanded": "1",
-							"stable": "0",
-							"uiname": "gz_yes",
-							"onclick": [
-								"ifoutreleased",
-								"elifcancelreleased",
-								"else",
-								"clearcapture()",
-								"playsound('sound/gz_press.wav', (gz_volume / 100.0) * ((100 @ 'd.settings.sound_volume') / 100.0))",
-								{
-									"gz_modal": "0"
-								},
-								{
-									"gz_slide": "10 ~ 0 : 0.19"
-								},
-								"update(0.24)",
-								{
-									"gz_op": "'deploy'"
-								},
-								{
-									"gz_args": "'' + gz_target"
-								},
-								"jumpcall('gz_dispatch', 0)",
-								"update(0.16)",
-								"endif"
-							],
-							"compvalues": [
-								[
-									"316",
-									"197",
-									"286",
-									"54",
-									"true"
-								]
-							],
-							"ui": [
-								{
-									"compname": "ninepatch",
-									"addw": "0",
-									"expanded": "1",
-									"stable": "0",
-									"compvalues": [
-										"ifpressed(gz_yes)",
-										[
-											"r.gz_primary_pressed"
-										],
-										"eliffocused(gz_yes)",
-										[
-											"r.gz_primary_hover"
-										],
-										"else",
-										[
-											"r.gz_primary"
-										],
-										"endif"
-									],
-									"compid": "181066",
-									"posx": "2980",
-									"posy": "298074"
-								},
-								{
-									"compname": "xywh",
-									"addw": "0",
-									"expanded": "1",
-									"stable": "0",
-									"compvalues": [
-										[
-											"12",
-											"(pH - 21) / 2",
-											"21",
-											"21",
-											"true"
-										]
-									],
-									"ui": [
-										{
-											"compname": "stretch",
-											"addw": "0",
-											"expanded": "1",
-											"stable": "0",
-											"compvalues": [
-												[
-													"r.gz_upload_white",
-													"true",
-													"inner"
-												]
-											],
-											"compid": "181068",
-											"posx": "3940",
-											"posy": "298766"
-										}
-									],
-									"compid": "181067",
-									"posx": "2980",
-									"posy": "298522"
-								},
-								{
-									"compname": "xywh",
-									"addw": "0",
-									"expanded": "1",
-									"stable": "0",
-									"compvalues": [
-										[
-											"35",
-											"0",
-											"pW - 41",
-											"pH",
-											"true"
-										]
-									],
-									"ui": [
-										{
-											"compname": "hexcolor",
-											"addw": "0",
-											"expanded": "1",
-											"stable": "0",
-											"compvalues": [
-												[
-													"#FFFFFF"
-												]
-											],
-											"ui": [
-												{
-													"compname": "font",
-													"addw": "0",
-													"expanded": "1",
-													"stable": "0",
-													"compvalues": [
-														[
-															"1.52",
-															"gz_bold"
-														]
-													],
-													"ui": [
-														{
-															"compname": "text",
-															"addw": "0",
-															"expanded": "1",
-															"stable": "0",
-															"compvalues": [
-																[
-																	"('Deploy' @ ('d.genzay.data.labels.deploy.' + gz_lang))",
-																	"centermiddle",
-																	"right"
-																]
-															],
-															"compid": "181072",
-															"posx": "5860",
-															"posy": "299742"
-														}
-													],
-													"compid": "181071",
-													"posx": "4900",
-													"posy": "299498"
-												}
-											],
-											"compid": "181070",
-											"posx": "3940",
-											"posy": "299254"
-										}
-									],
-									"compid": "181069",
-									"posx": "2980",
-									"posy": "299010"
-								}
-							],
-							"compid": "181065",
-							"posx": "2020",
-							"posy": "297388"
-						}
-					],
-					"compid": "181036",
-					"posx": "1060",
-					"posy": "289088"
+					"compid": "610035",
+					"posx": "3460",
+					"posy": "361300"
 				}
 			],
-			"compid": "181032",
-			"posx": "100",
-			"posy": "287840"
+			"compid": "610036",
+			"posx": "3940",
+			"posy": "361480"
 		},
 		{
 			"compname": "gate",
@@ -26126,34 +25443,6 @@
 							"compid": "180054",
 							"posx": "2980",
 							"posy": "12692"
-						},
-						{
-							"compname": "if(gz_modal == 4)",
-							"addw": "0",
-							"expanded": "1",
-							"stable": "0",
-							"compid": "180055",
-							"posx": "2980",
-							"posy": "12902"
-						},
-						{
-							"compname": "jump",
-							"addw": "0",
-							"expanded": "1",
-							"stable": "0",
-							"uiname": "gz_dialog4",
-							"compid": "180056",
-							"posx": "2980",
-							"posy": "13112"
-						},
-						{
-							"compname": "endif",
-							"addw": "0",
-							"expanded": "1",
-							"stable": "0",
-							"compid": "180057",
-							"posx": "2980",
-							"posy": "13322"
 						}
 					],
 					"compid": "180009",
