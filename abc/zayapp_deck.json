@@ -1,0 +1,12 @@
+{
+	"focus":-1,
+	"list":
+	[
+		{
+			"dom":"abc",
+			"script":"abc.zay",
+			"title":"abc"
+		}
+	],
+	"version":"zayapp_deck_v1"
+}

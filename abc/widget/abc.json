@@ -1,0 +1,19 @@
+{
+	"atlas":[{"path":"genzay_atlas.png"}],
+	"fonts":[{"path":"font/SUIT-Regular.ttf"},{"path":"font/SUIT-SemiBold.ttf"},{"path":"font/NotoSansCJKjp-Regular.otf"},{"path":"font/NotoSansCJKjp-Bold.otf"}],
+	"title":{"ko":"네온 블록 드롭","en":"Neon Block Drop","ja":"ネオンブロック"},
+	"score":{"ko":"점수","en":"Score","ja":"スコア"},
+	"best":{"ko":"최고 점수","en":"Best","ja":"最高得点"},
+	"lines":{"ko":"지운 줄","en":"Lines","ja":"消した列"},
+	"start":{"ko":"게임 시작","en":"Start game","ja":"スタート"},
+	"pause":{"ko":"일시정지","en":"Pause","ja":"一時停止"},
+	"paused":{"ko":"일시정지","en":"Paused","ja":"一時停止中"},
+	"resume":{"ko":"계속하기","en":"Resume","ja":"再開する"},
+	"over":{"ko":"게임 종료","en":"Game over","ja":"ゲーム終了"},
+	"again":{"ko":"다시 도전","en":"Play again","ja":"もう一度"},
+	"rotate":{"ko":"회전","en":"Rotate","ja":"回転"},
+	"drop":{"ko":"낙하","en":"Drop","ja":"落下"},
+	"rule":{"ko":"5칸을 채워 가로줄을 지우세요","en":"Fill all five columns","ja":"横の5マスを埋めよう"},
+	"gravity":{"ko":"착지하면 각 칸이 따로 내려가요","en":"Blocks settle separately","ja":"着地後は各マスが別々に落下"},
+	"hint":{"ko":"한 줄 100점 · 동시에 두 줄은 400점","en":"1 line +100 · 2 lines +400","ja":"1列で100点・同時に2列で400点"}
+}
