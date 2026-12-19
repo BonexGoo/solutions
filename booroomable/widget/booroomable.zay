@@ -1,41 +1,55 @@
 {
-	"addw":"0","expanded":"1","posx":"0","posy":"0","savecount":"1",
-	"oncreate":[{"za_lang":"'ko' @ 'd.settings.language'"},{"za_font":"'SUIT.Regular'"},{"bold":"'SUIT.SemiBold'"},{"turn":"0"},{"round":"0"},{"phase":"0"},{"cash1":"1000"},{"cash2":"1000"},{"asset1":"0"},{"asset2":"0"},{"pawn1":"0"},{"pawn2":"0"},{"dice":"0"},{"seed":"17"},{"spot":"0"},{"owner":"0"},{"price":"0"},{"rent":"0"},{"money":"1000"},{"event":"0"},{"o1":"0"},{"o2":"0"},{"o4":"0"},{"o5":"0"},{"o7":"0"},{"o8":"0"},{"o10":"0"},{"o11":"0"},{"idx":"0"},{"land":"0"},{"cost":"0"},{"side":"0"},{"cell":"0"},{"wide":"0"},{"lift":"0"},{"score1":"1000"},{"score2":"1000"},{"gain":"0.7"},{"passed":"0"}],
+	"addw":"0","expanded":"1","posx":"0","posy":"0","savecount":"2",
+	"oncreate":[{"za_lang":"'ko' @ 'd.settings.language'"},{"za_font":"'SUIT.Regular'"},{"bold":"'SUIT.SemiBold'"},{"turn":"0"},{"round":"0"},{"phase":"0"},{"cash1":"1000"},{"cash2":"1000"},{"asset1":"0"},{"asset2":"0"},{"pawn1":"0"},{"pawn2":"0"},{"dice":"0"},{"seed":"17"},{"spot":"0"},{"owner":"0"},{"price":"0"},{"rent":"0"},{"money":"1000"},{"event":"0"},{"o1":"0"},{"o2":"0"},{"o4":"0"},{"o5":"0"},{"o7":"0"},{"o8":"0"},{"o10":"0"},{"o11":"0"},{"idx":"0"},{"land":"0"},{"cost":"0"},{"side":"0"},{"cell":"0"},{"wide":"0"},{"lift":"0"},{"score1":"1000"},{"score2":"1000"},{"gain":"0.7"},{"passed":"0"},{"sound":"1"},{"elapsed":"0"},{"face":"5"},{"shift":"0"},{"bounce":"0"},{"size":"0"},{"dot":"0"},{"finish":"0"},{"flash":"0"},{"volume":"0.8"}],
 	"extends":[
 		{"compname":"gate","compid":"101","uiname":"za_content","posx":"0","posy":"1500","ui":[
-			{"compname":"xywh","compid":"102","posx":"800","posy":"1530","compvalues":[["16","8","pW - 92","38","true"]],"ui":[
-				{"compname":"hexcolor","compid":"103","posx":"1600","posy":"1530","compvalues":[["#193D39"]],"ui":[
-					{"compname":"font","compid":"104","posx":"2400","posy":"1530","compvalues":[["1.78","bold"]],"ui":[
+			{"compname":"xywh","compid":"401","posx":"800","posy":"1510","compvalues":[["0","0","pW","50","true"]],"ui":[
+				{"compname":"hexcolor","compid":"402","posx":"1600","posy":"1510","compvalues":[["#142747"]],"ui":[{"compname":"fill","compid":"403","posx":"2400","posy":"1510"}]}
+			]},
+			{"compname":"xywh","compid":"404","posx":"800","posy":"1520","compvalues":[["12","9","32","32","true"]],"ui":[
+				{"compname":"icon","compid":"405","posx":"1600","posy":"1520","compvalues":[["r.gz_stack","center"]]}
+			]},
+			{"compname":"xywh","compid":"102","posx":"800","posy":"1530","compvalues":[["49","6","pW - 176","38","true"]],"ui":[
+				{"compname":"hexcolor","compid":"103","posx":"1600","posy":"1530","compvalues":[["#FFFFFF"]],"ui":[
+					{"compname":"font","compid":"104","posx":"2400","posy":"1530","compvalues":[["1.48","bold"]],"ui":[
 						{"compname":"text","compid":"105","posx":"3200","posy":"1530","compvalues":[["'World Tour' @ ('d.booroomable.data.title.' + za_lang)","leftmiddle","right"]]}
 					]}
 				]}
 			]},
-			{"compname":"xywh","compid":"106","posx":"800","posy":"1800","uiname":"za_reset","compvalues":[["pW - 80","9","66","34","true"]],"onclick":[{"turn":"0"},{"round":"0"},{"phase":"0"},{"cash1":"1000"},{"cash2":"1000"},{"asset1":"0"},{"asset2":"0"},{"pawn1":"0"},{"pawn2":"0"},{"dice":"0"},{"seed":"seed + 13"},{"spot":"0"},{"owner":"0"},{"price":"0"},{"rent":"0"},{"event":"0"},{"o1":"0"},{"o2":"0"},{"o4":"0"},{"o5":"0"},{"o7":"0"},{"o8":"0"},{"o10":"0"},{"o11":"0"},{"passed":"0"},"playsound('sound/gz_tap.wav', gain)","update(0.1)"],"ui":[
+			{"compname":"xywh","compid":"406","posx":"800","posy":"1640","uiname":"sound_toggle","compvalues":[["pW - 123","9","42","32","true"]],"onclick":["if(sound == 1)",{"sound":"0"},"stopsound('sound/gz_press.wav')","stopsound('sound/gz_drop.wav')","stopsound('sound/gz_success.wav')","stopsound('sound/gz_error.wav')","stopsound('sound/gz_tap.wav')","else",{"sound":"1"},"playsound('sound/gz_tap.wav', volume)","endif","update(0.1)"],"ui":[
+				{"compname":"ninepatch","compid":"407","posx":"1600","posy":"1640","compvalues":["ifpressed(sound_toggle)",["r.gz_button_pressed"],"elif(sound == 1)",["r.gz_active"],"else",["r.gz_button"],"endif"]},
+				{"compname":"hexcolor","compid":"408","posx":"1600","posy":"1700","compvalues":["if(sound == 1)",["#2364D6"],"else",["#7D899D"],"endif"],"ui":[
+					{"compname":"font","compid":"409","posx":"2400","posy":"1700","compvalues":[["1.05","bold"]],"ui":[
+						{"compname":"text","compid":"410","posx":"3200","posy":"1700","compvalues":["if(sound == 1)",["'♪ ON'","centermiddle","right"],"else",["'OFF'","centermiddle","right"],"endif"]}
+					]}
+				]}
+			]},
+			{"compname":"xywh","compid":"106","posx":"800","posy":"1800","uiname":"za_reset","compvalues":[["pW - 75","9","64","32","true"]],"onclick":[{"turn":"0"},{"round":"0"},{"phase":"0"},{"cash1":"1000"},{"cash2":"1000"},{"asset1":"0"},{"asset2":"0"},{"pawn1":"0"},{"pawn2":"0"},{"dice":"0"},{"seed":"seed + 13"},{"spot":"0"},{"owner":"0"},{"price":"0"},{"rent":"0"},{"event":"0"},{"o1":"0"},{"o2":"0"},{"o4":"0"},{"o5":"0"},{"o7":"0"},{"o8":"0"},{"o10":"0"},{"o11":"0"},{"passed":"0"},{"elapsed":"0"},{"finish":"0"},{"face":"5"},{"lift":"0"},{"flash":"0"},"stopsound('sound/gz_press.wav')","playsound('sound/gz_tap.wav', gain)","update(0.1)"],"ui":[
 				{"compname":"ninepatch","compid":"107","posx":"1600","posy":"1800","compvalues":["ifpressed(za_reset)",["r.gz_button_pressed"],"else",["r.gz_button"],"endif"]},
-				{"compname":"hexcolor","compid":"108","posx":"1600","posy":"2000","compvalues":[["#405C58"]],"ui":[
-					{"compname":"font","compid":"109","posx":"2400","posy":"2000","compvalues":[["1.12","bold"]],"ui":[
+				{"compname":"hexcolor","compid":"108","posx":"1600","posy":"2000","compvalues":[["#263C60"]],"ui":[
+					{"compname":"font","compid":"109","posx":"2400","posy":"2000","compvalues":[["1.08","bold"]],"ui":[
 						{"compname":"text","compid":"110","posx":"3200","posy":"2000","compvalues":[["'Restart' @ ('d.booroomable.data.reset.' + za_lang)","centermiddle","right"]]}
 					]}
 				]}
 			]},
 			{"compname":"if(wide == 0)","compid":"111","posx":"800","posy":"2250"},
-			{"compname":"xywh","compid":"112","posx":"800","posy":"2450","compvalues":[["12","50","pW - 24","66","true"]],"ui":[
+			{"compname":"xywh","compid":"112","posx":"800","posy":"2450","compvalues":[["12","58","pW - 24","66","true"]],"ui":[
 				{"compname":"jump","compid":"113","uiname":"players","posx":"1600","posy":"2450"}
 			]},
-			{"compname":"xywh","compid":"114","posx":"800","posy":"2700","compvalues":[["(pW - side) [divide] 2","124","side","side","true"]],"ui":[
+			{"compname":"xywh","compid":"114","posx":"800","posy":"2700","compvalues":[["(pW - side) [divide] 2","132","side","side","true"]],"ui":[
 				{"compname":"jump","compid":"115","uiname":"board","posx":"1600","posy":"2700"}
 			]},
-			{"compname":"xywh","compid":"116","posx":"800","posy":"2950","compvalues":[["12","132 + side","pW - 24","pH - side - 142","true"]],"ui":[
+			{"compname":"xywh","compid":"116","posx":"800","posy":"2950","compvalues":[["12","140 + side","pW - 24","pH - side - 150","true"]],"ui":[
 				{"compname":"jump","compid":"117","uiname":"controls","posx":"1600","posy":"2950"}
 			]},
 			{"compname":"else","compid":"118","posx":"800","posy":"3200"},
-			{"compname":"xywh","compid":"119","posx":"800","posy":"3400","compvalues":[["12","50 + ((pH - 62 - side) [divide] 2)","side","side","true"]],"ui":[
+			{"compname":"xywh","compid":"119","posx":"800","posy":"3400","compvalues":[["12","58 + ((pH - 70 - side) [divide] 2)","side","side","true"]],"ui":[
 				{"compname":"jump","compid":"120","uiname":"board","posx":"1600","posy":"3400"}
 			]},
-			{"compname":"xywh","compid":"121","posx":"800","posy":"3650","compvalues":[["side + 24","50","pW - side - 36","70","true"]],"ui":[
+			{"compname":"xywh","compid":"121","posx":"800","posy":"3650","compvalues":[["side + 24","58","pW - side - 36","70","true"]],"ui":[
 				{"compname":"jump","compid":"122","uiname":"players","posx":"1600","posy":"3650"}
 			]},
-			{"compname":"xywh","compid":"123","posx":"800","posy":"3900","compvalues":[["side + 24","130","pW - side - 36","pH - 142","true"]],"ui":[
+			{"compname":"xywh","compid":"123","posx":"800","posy":"3900","compvalues":[["side + 24","138","pW - side - 36","pH - 150","true"]],"ui":[
 				{"compname":"jump","compid":"124","uiname":"controls","posx":"1600","posy":"3900"}
 			]},
 			{"compname":"endif","compid":"125","posx":"800","posy":"4150"}
@@ -43,10 +57,11 @@
 		{"compname":"gate","compid":"130","uiname":"players","posx":"0","posy":"4500","ui":[
 			{"compname":"xywh","compid":"131","posx":"800","posy":"4500","compvalues":[["0","0","(pW [divide] 2) - 4","pH","true"]],"ui":[
 				{"compname":"ninepatch","compid":"132","posx":"1600","posy":"4500","compvalues":["if(turn == 0)",["r.gz_active"],"else",["r.gz_card"],"endif"]},
-				{"compname":"xywh","compid":"133","posx":"1600","posy":"4750","compvalues":[["10","9","10","10","true"]],"ui":[
-					{"compname":"hexcolor","compid":"134","posx":"2400","posy":"4750","compvalues":[["#2475ED"]],"ui":[{"compname":"circle","compid":"135","posx":"3200","posy":"4750"}]}
+				{"compname":"xywh","compid":"133","posx":"1600","posy":"4750","compvalues":[["8","5","18","18","true"]],"ui":[
+					{"compname":"hexcolor","compid":"134","posx":"2400","posy":"4750","compvalues":[["#2875ED"]],"ui":[{"compname":"circle","compid":"135","posx":"3200","posy":"4750"}]},
+					{"compname":"hexcolor","compid":"411","posx":"2400","posy":"4820","compvalues":[["#FFFFFF"]],"ui":[{"compname":"font","compid":"412","posx":"3200","posy":"4820","compvalues":[["0.95","bold"]],"ui":[{"compname":"text","compid":"413","posx":"4000","posy":"4820","compvalues":[["'1'","centermiddle"]]}]}]}
 				]},
-				{"compname":"xywh","compid":"136","posx":"1600","posy":"5000","compvalues":[["26","3","pW - 32","22","true"]],"ui":[
+				{"compname":"xywh","compid":"136","posx":"1600","posy":"5000","compvalues":[["31","3","pW - 37","22","true"]],"ui":[
 					{"compname":"hexcolor","compid":"137","posx":"2400","posy":"5000","compvalues":[["#245AB2"]],"ui":[
 						{"compname":"font","compid":"138","posx":"3200","posy":"5000","compvalues":[["1.1","bold"]],"ui":[
 							{"compname":"text","compid":"139","posx":"4000","posy":"5000","compvalues":[["'Player 1' @ ('d.booroomable.data.p1.' + za_lang)","leftmiddle","right"]]}
@@ -70,10 +85,11 @@
 			]},
 			{"compname":"xywh","compid":"148","posx":"800","posy":"5750","compvalues":[["(pW [divide] 2) + 4","0","(pW [divide] 2) - 4","pH","true"]],"ui":[
 				{"compname":"ninepatch","compid":"149","posx":"1600","posy":"5750","compvalues":["if(turn == 1)",["r.gz_active"],"else",["r.gz_card"],"endif"]},
-				{"compname":"xywh","compid":"150","posx":"1600","posy":"6000","compvalues":[["10","9","10","10","true"]],"ui":[
-					{"compname":"hexcolor","compid":"151","posx":"2400","posy":"6000","compvalues":[["#EF6153"]],"ui":[{"compname":"circle","compid":"152","posx":"3200","posy":"6000"}]}
+				{"compname":"xywh","compid":"150","posx":"1600","posy":"6000","compvalues":[["8","5","18","18","true"]],"ui":[
+					{"compname":"hexcolor","compid":"151","posx":"2400","posy":"6000","compvalues":[["#F26455"]],"ui":[{"compname":"circle","compid":"152","posx":"3200","posy":"6000"}]},
+					{"compname":"hexcolor","compid":"414","posx":"2400","posy":"6070","compvalues":[["#FFFFFF"]],"ui":[{"compname":"font","compid":"415","posx":"3200","posy":"6070","compvalues":[["0.95","bold"]],"ui":[{"compname":"text","compid":"416","posx":"4000","posy":"6070","compvalues":[["'2'","centermiddle"]]}]}]}
 				]},
-				{"compname":"xywh","compid":"153","posx":"1600","posy":"6250","compvalues":[["26","3","pW - 32","22","true"]],"ui":[
+				{"compname":"xywh","compid":"153","posx":"1600","posy":"6250","compvalues":[["31","3","pW - 37","22","true"]],"ui":[
 					{"compname":"hexcolor","compid":"154","posx":"2400","posy":"6250","compvalues":[["#C74D40"]],"ui":[
 						{"compname":"font","compid":"155","posx":"3200","posy":"6250","compvalues":[["1.1","bold"]],"ui":[
 							{"compname":"text","compid":"156","posx":"4000","posy":"6250","compvalues":[["'Player 2' @ ('d.booroomable.data.p2.' + za_lang)","leftmiddle","right"]]}
@@ -97,28 +113,50 @@
 			]}
 		]},
 		{"compname":"gate","compid":"170","uiname":"board","posx":"0","posy":"7100","ui":[
-			{"compname":"hexcolor","compid":"171","posx":"800","posy":"7100","compvalues":[["#D5EAE2"]],"ui":[{"compname":"fill","compid":"172","posx":"1600","posy":"7100"}]},
-			{"compname":"xywh","compid":"173","posx":"800","posy":"7350","compvalues":[["cell + 3","cell + 3","cell * 2 - 6","cell * 2 - 6","true"]],"ui":[
-				{"compname":"hexcolor","compid":"174","posx":"1600","posy":"7350","compvalues":[["#174F45"]],"ui":[{"compname":"fill","compid":"175","posx":"2400","posy":"7350"}]},
-				{"compname":"xywh","compid":"176","posx":"1600","posy":"7600","compvalues":[["2","pH * 0.05","pW - 4","pH * 0.19","true"]],"ui":[
-					{"compname":"hexcolor","compid":"177","posx":"2400","posy":"7600","compvalues":[["#BFE9D6"]],"ui":[
+			{"compname":"hexcolor","compid":"171","posx":"800","posy":"7100","compvalues":[["#233E62"]],"ui":[{"compname":"fill","compid":"172","posx":"1600","posy":"7100"}]},
+			{"compname":"xywh","compid":"173","posx":"800","posy":"7350","compvalues":[["cell + 2","cell + 2","cell * 2 - 4","cell * 2 - 4","true"]],"ui":[
+				{"compname":"hexcolor","compid":"174","posx":"1600","posy":"7350","compvalues":[["#17385B"]],"ui":[{"compname":"fill","compid":"175","posx":"2400","posy":"7350"}]},
+				{"compname":"xywh","compid":"417","posx":"1600","posy":"7370","compvalues":[["pW * 0.12","pH * 0.12","pW * 0.76","pH * 0.76","true"]],"ui":[
+					{"compname":"hexcolor","compid":"418","posx":"2400","posy":"7370","compvalues":[["#20496B"]],"ui":[{"compname":"circle","compid":"419","posx":"3200","posy":"7370"}]}
+				]},
+				{"compname":"xywh","compid":"420","posx":"1600","posy":"7410","compvalues":[["pW * 0.19","pH * 0.19","pW * 0.62","pH * 0.62","true"]],"ui":[
+					{"compname":"hexcolor","compid":"421","posx":"2400","posy":"7410","compvalues":[["#295B79"]],"ui":[{"compname":"circle","compid":"422","posx":"3200","posy":"7410"}]}
+				]},
+				{"compname":"xywh","compid":"423","posx":"1600","posy":"7450","compvalues":[["pW * 0.065","pH * 0.32","pW * 0.09","pH * 0.09","true"]],"ui":[
+					{"compname":"hexcolor","compid":"424","posx":"2400","posy":"7450","compvalues":[["#FFCD65"]],"ui":[{"compname":"font","compid":"425","posx":"3200","posy":"7450","compvalues":[["cell * 0.014","bold"]],"ui":[{"compname":"text","compid":"426","posx":"4000","posy":"7450","compvalues":[["'✦'","centermiddle"]]}]}]}
+				]},
+				{"compname":"xywh","compid":"427","posx":"1600","posy":"7490","compvalues":[["pW * 0.83","pH * 0.55","pW * 0.11","pH * 0.11","true"]],"ui":[
+					{"compname":"hexcolor","compid":"428","posx":"2400","posy":"7490","compvalues":[["#73E1D3"]],"ui":[{"compname":"font","compid":"429","posx":"3200","posy":"7490","compvalues":[["cell * 0.017","bold"]],"ui":[{"compname":"text","compid":"430","posx":"4000","posy":"7490","compvalues":[["'✦'","centermiddle"]]}]}]}
+				]},
+				{"compname":"xywh","compid":"176","posx":"1600","posy":"7600","compvalues":[["2","pH * 0.015","pW - 4","pH * 0.18","true"]],"ui":[
+					{"compname":"hexcolor","compid":"177","posx":"2400","posy":"7600","compvalues":[["#FFE19A"]],"ui":[
 						{"compname":"font","compid":"178","posx":"3200","posy":"7600","compvalues":[["(cell * 0.014) [min] 1.35","bold"]],"ui":[
 							{"compname":"text","compid":"179","posx":"4000","posy":"7600","compvalues":[["'TURN  ' + ((round + 1) [min] 20) + ' / 20'","centermiddle","right"]]}
 						]}
 					]}
 				]},
-				{"compname":"xywh","compid":"180","posx":"1600","posy":"7850","compvalues":[["pW * 0.27","pH * 0.25 - lift","pW * 0.46","pH * 0.46","true"]],"ui":[
-					{"compname":"ninepatch","compid":"181","posx":"2400","posy":"7850","compvalues":[["r.gz_card"]]},
-					{"compname":"hexcolor","compid":"182","posx":"2400","posy":"8100","compvalues":[["#174F45"]],"ui":[
-						{"compname":"font","compid":"183","posx":"3200","posy":"8100","compvalues":[["(cell * 0.041) [min] 4.8","bold"]],"ui":[
-							{"compname":"text","compid":"184","posx":"4000","posy":"8100","compvalues":["if(dice == 0)",["'?'","centermiddle"],"else",["'' + dice","centermiddle"],"endif"]}
-						]}
+				{"compname":"xywh","compid":"431","posx":"1600","posy":"7680","compvalues":[["pW * 0.15","pH * 0.195","pW * 0.7","pH * 0.025","true"]],"ui":[
+					{"compname":"hexcolor","compid":"432","posx":"2400","posy":"7680","compvalues":[["#426889"]],"ui":[{"compname":"fill","compid":"433","posx":"3200","posy":"7680"}]},
+					{"compname":"xywh","compid":"434","posx":"2400","posy":"7730","compvalues":[["0","0","pW * (((round + 1) [min] 20) [divide] 20)","pH","true"]],"ui":[
+						{"compname":"hexcolor","compid":"435","posx":"3200","posy":"7730","compvalues":[["#FFCC64"]],"ui":[{"compname":"fill","compid":"436","posx":"4000","posy":"7730"}]}
 					]}
 				]},
-				{"compname":"xywh","compid":"185","posx":"1600","posy":"8350","compvalues":[["3","pH * 0.75","pW - 6","pH * 0.2","true"]],"ui":[
-					{"compname":"hexcolor","compid":"186","posx":"2400","posy":"8350","compvalues":[["#FFFFFF"]],"ui":[
-						{"compname":"font","compid":"187","posx":"3200","posy":"8350","compvalues":[["(cell * 0.016) [min] 1.6","bold"]],"ui":[
-							{"compname":"text","compid":"188","posx":"4000","posy":"8350","compvalues":["if(phase == 4)",["'Game over' @ ('d.booroomable.data.over.' + za_lang)","centermiddle","right"],"elif(turn == 0)",["'Player 1' @ ('d.booroomable.data.p1.' + za_lang)","centermiddle","right"],"else",["'Player 2' @ ('d.booroomable.data.p2.' + za_lang)","centermiddle","right"],"endif"]}
+				{"compname":"xywh","compid":"437","posx":"1600","posy":"7790","compvalues":[["pW * 0.28","pH * 0.645","pW * 0.44","pH * 0.105","true"]],"ui":[
+					{"compname":"hexcolor","compid":"438","posx":"2400","posy":"7790","compvalues":[["#112D49"]],"ui":[{"compname":"circle","compid":"439","posx":"3200","posy":"7790"}]}
+				]},
+				{"compname":"if(phase == 4)","compid":"440","posx":"1600","posy":"7810"},
+				{"compname":"xywh","compid":"441","posx":"1600","posy":"7820","compvalues":[["pW * 0.24","pH * 0.235","pW * 0.52","pH * 0.52","true"]],"ui":[
+					{"compname":"user_content","compid":"442","posx":"2400","posy":"7820","compvalues":[["'apng'","'apng/gz_done.apng'","finish"]]}
+				]},
+				{"compname":"else","compid":"443","posx":"1600","posy":"7830"},
+				{"compname":"xywh","compid":"180","posx":"1600","posy":"7850","compvalues":[["((pW - size) [divide] 2) + shift","(pH * 0.49) - (size [divide] 2) - bounce - lift","size","size","true"]],"ui":[
+					{"compname":"jump","compid":"444","uiname":"die","posx":"2400","posy":"7850"}
+				]},
+				{"compname":"endif","compid":"445","posx":"1600","posy":"8120"},
+				{"compname":"xywh","compid":"185","posx":"1600","posy":"8350","compvalues":[["3","pH * 0.765","pW - 6","pH * 0.2","true"]],"ui":[
+					{"compname":"hexcolor","compid":"186","posx":"2400","posy":"8350","compvalues":["if(phase == 1)",["#FFDA82"],"elif(phase == 4)",["#FFDA82"],"elif(turn == 0)",["#A9D3FF"],"else",["#FFB9AC"],"endif"],"ui":[
+						{"compname":"font","compid":"187","posx":"3200","posy":"8350","compvalues":[["(cell * 0.015) [min] 1.6","bold"]],"ui":[
+							{"compname":"text","compid":"188","posx":"4000","posy":"8350","compvalues":["if(phase == 4)",["'Game over' @ ('d.booroomable.data.over.' + za_lang)","centermiddle","right"],"elif(phase == 1)",["'Rolling...' @ ('d.booroomable.data.rolling.' + za_lang)","centermiddle","right"],"elif(turn == 0)",["'Player 1' @ ('d.booroomable.data.p1.' + za_lang)","centermiddle","right"],"else",["'Player 2' @ ('d.booroomable.data.p2.' + za_lang)","centermiddle","right"],"endif"]}
 						]}
 					]}
 				]}
@@ -150,32 +188,38 @@
 		]},
 		{"compname":"gate","compid":"230","uiname":"tile","posx":"0","posy":"13600","ui":[
 			{"compname":"inner","compid":"231","posx":"800","posy":"13600","compvalues":[["2"]],"ui":[
-				{"compname":"hexcolor","compid":"232","posx":"1600","posy":"13600","compvalues":["if(idx == 0)",["#B3ECCB"],"elif(idx == 3)",["#FFEDB7"],"elif(idx == 6)",["#FCE0DA"],"elif(idx == 9)",["#E7DDFB"],"elif(land == 1)",["#E2EEFF"],"elif(land == 2)",["#FFE7E2"],"else",["#FFFFFF"],"endif"],"ui":[{"compname":"fill","compid":"233","posx":"2400","posy":"13600"}]},
-				{"compname":"xywh","compid":"234","posx":"1600","posy":"13800","compvalues":[["0","0","pW","pH * 0.105","true"]],"ui":[
-					{"compname":"hexcolor","compid":"235","posx":"2400","posy":"13800","compvalues":["if(land == 1)",["#2475ED"],"elif(land == 2)",["#EF6153"],"elif(idx == 0)",["#209665"],"elif(idx == 3)",["#D59D28"],"elif(idx == 6)",["#D07564"],"elif(idx == 9)",["#9664CF"],"else",["#81B7A5"],"endif"],"ui":[{"compname":"fill","compid":"236","posx":"3200","posy":"13800"}]}
+				{"compname":"hexcolor","compid":"232","posx":"1600","posy":"13600","compvalues":["if(idx == 0)",["#BDF2DD"],"elif(idx == 3)",["#FFE8A5"],"elif(idx == 6)",["#FFDBD4"],"elif(idx == 9)",["#E7DCFF"],"elif(land == 1)",["#DCEBFF"],"elif(land == 2)",["#FFE2DC"],"elif(idx <= 2)",["#F0FCF8"],"elif(idx <= 5)",["#FFF7E9"],"elif(idx <= 8)",["#F6F1FF"],"else",["#EFF6FF"],"endif"],"ui":[{"compname":"fill","compid":"233","posx":"2400","posy":"13600"}]},
+				{"compname":"xywh","compid":"234","posx":"1600","posy":"13800","compvalues":[["0","0","pW","pH * 0.085","true"]],"ui":[
+					{"compname":"hexcolor","compid":"235","posx":"2400","posy":"13800","compvalues":["if(land == 1)",["#2475ED"],"elif(land == 2)",["#EF6153"],"elif(idx == 0)",["#0CB786"],"elif(idx == 3)",["#F4B632"],"elif(idx == 6)",["#EE7865"],"elif(idx == 9)",["#9E6BE4"],"elif(idx <= 2)",["#2FC6A3"],"elif(idx <= 5)",["#F5A34C"],"elif(idx <= 8)",["#AB83ED"],"else",["#5B9CF2"],"endif"],"ui":[{"compname":"fill","compid":"236","posx":"3200","posy":"13800"}]}
 				]},
-				{"compname":"xywh","compid":"237","posx":"1600","posy":"14000","compvalues":[["2","pH * 0.13","pW - 4","pH * 0.32","true"]],"ui":[
-					{"compname":"hexcolor","compid":"238","posx":"2400","posy":"14000","compvalues":[["#1B3A39"]],"ui":[
-						{"compname":"font","compid":"239","posx":"3200","posy":"14000","compvalues":[["(cell * 0.015) [min] 1.55","bold"]],"ui":[
+				{"compname":"xywh","compid":"446","posx":"1600","posy":"13840","compvalues":[["pW * 0.335","pH * 0.105","pW * 0.33","pH * 0.25","true"]],"ui":[
+					{"compname":"jump","compid":"447","uiname":"landmark","posx":"2400","posy":"13840"}
+				]},
+				{"compname":"xywh","compid":"237","posx":"1600","posy":"14000","compvalues":[["2","pH * 0.345","pW - 4","pH * 0.235","true"]],"ui":[
+					{"compname":"hexcolor","compid":"238","posx":"2400","posy":"14000","compvalues":[["#1B3552"]],"ui":[
+						{"compname":"font","compid":"239","posx":"3200","posy":"14000","compvalues":[["(cell * 0.0145) [min] 1.55","bold"]],"ui":[
 							{"compname":"text","compid":"240","posx":"4000","posy":"14000","compvalues":[["'City' @ ('d.booroomable.data.city.c' + idx + '.' + za_lang)","centermiddle","right"]]}
 						]}
 					]}
 				]},
-				{"compname":"xywh","compid":"241","posx":"1600","posy":"14200","compvalues":[["1","pH * 0.43","pW - 2","pH * 0.26","true"]],"ui":[
-					{"compname":"hexcolor","compid":"242","posx":"2400","posy":"14200","compvalues":[["#536C68"]],"ui":[
-						{"compname":"font","compid":"243","posx":"3200","posy":"14200","compvalues":[["(cell * 0.0125) [min] 1.25","za_font"]],"ui":[
+				{"compname":"xywh","compid":"241","posx":"1600","posy":"14200","compvalues":[["1","pH * 0.56","pW - 2","pH * 0.19","true"]],"ui":[
+					{"compname":"hexcolor","compid":"242","posx":"2400","posy":"14200","compvalues":["if(idx == 6)",["#BB473C"],"elif(idx == 0)",["#087D59"],"elif(idx == 3)",["#986410"],"elif(idx == 9)",["#7642AF"],"elif(land == 1)",["#245AB2"],"elif(land == 2)",["#C74D40"],"else",["#536C83"],"endif"],"ui":[
+						{"compname":"font","compid":"243","posx":"3200","posy":"14200","compvalues":[["(cell * 0.0115) [min] 1.25","bold"]],"ui":[
 							{"compname":"text","compid":"244","posx":"4000","posy":"14200","compvalues":["if(idx == 0)",["'+200'","centermiddle"],"elif(idx == 3)",["'+120'","centermiddle"],"elif(idx == 6)",["'-100'","centermiddle"],"elif(idx == 9)",["'+160'","centermiddle"],"elif(land == 0)",["'M ' + cost","centermiddle","right"],"else",["'P' + land + ' · ' + (cost [divide] 2)","centermiddle","right"],"endif"]}
 						]}
 					]}
 				]},
+				{"compname":"if((idx == spot) [and] (phase >= 2))","compid":"448","posx":"1600","posy":"14260"},
+				{"compname":"hexcolor","compid":"449","posx":"1600","posy":"14300","compvalues":[["#FFB52B"]],"ui":[{"compname":"rect","compid":"450","posx":"2400","posy":"14300","compvalues":[["2 + flash * 2"]]}]},
+				{"compname":"endif","compid":"451","posx":"1600","posy":"14350"},
 				{"compname":"if(pawn1 == idx)","compid":"245","posx":"1600","posy":"14400"},
-				{"compname":"xywh","compid":"246","posx":"1600","posy":"14600","compvalues":[["pW * 0.25","pH * 0.72","pH * 0.22","pH * 0.22","true"]],"ui":[
+				{"compname":"xywh","compid":"246","posx":"1600","posy":"14600","compvalues":[["pW * 0.25","pH * 0.755","pH * 0.225","pH * 0.225","true"]],"ui":[
 					{"compname":"hexcolor","compid":"247","posx":"2400","posy":"14600","compvalues":[["#2475ED"]],"ui":[{"compname":"circle","compid":"248","posx":"3200","posy":"14600"}]},
 					{"compname":"hexcolor","compid":"249","posx":"2400","posy":"14800","compvalues":[["#FFFFFF"]],"ui":[{"compname":"font","compid":"250","posx":"3200","posy":"14800","compvalues":[["(cell * 0.01) [min] 1.1","bold"]],"ui":[{"compname":"text","compid":"251","posx":"4000","posy":"14800","compvalues":[["'1'","centermiddle"]]}]}]}
 				]},
 				{"compname":"endif","compid":"252","posx":"1600","posy":"15000"},
 				{"compname":"if(pawn2 == idx)","compid":"253","posx":"1600","posy":"15200"},
-				{"compname":"xywh","compid":"254","posx":"1600","posy":"15400","compvalues":[["pW * 0.54","pH * 0.72","pH * 0.22","pH * 0.22","true"]],"ui":[
+				{"compname":"xywh","compid":"254","posx":"1600","posy":"15400","compvalues":[["pW * 0.54","pH * 0.755","pH * 0.225","pH * 0.225","true"]],"ui":[
 					{"compname":"hexcolor","compid":"255","posx":"2400","posy":"15400","compvalues":[["#EF6153"]],"ui":[{"compname":"circle","compid":"256","posx":"3200","posy":"15400"}]},
 					{"compname":"hexcolor","compid":"257","posx":"2400","posy":"15600","compvalues":[["#FFFFFF"]],"ui":[{"compname":"font","compid":"258","posx":"3200","posy":"15600","compvalues":[["(cell * 0.01) [min] 1.1","bold"]],"ui":[{"compname":"text","compid":"259","posx":"4000","posy":"15600","compvalues":[["'2'","centermiddle"]]}]}]}
 				]},
@@ -185,22 +229,22 @@
 		{"compname":"gate","compid":"270","uiname":"controls","posx":"0","posy":"16200","ui":[
 			{"compname":"ninepatch","compid":"271","posx":"800","posy":"16200","compvalues":[["r.gz_card"]]},
 			{"compname":"xywh","compid":"272","posx":"800","posy":"16400","compvalues":[["8","4","pW - 16","(pH * 0.23) [min] 38","true"]],"ui":[
-				{"compname":"hexcolor","compid":"273","posx":"1600","posy":"16400","compvalues":[["#183F39"]],"ui":[
+				{"compname":"hexcolor","compid":"273","posx":"1600","posy":"16400","compvalues":["if(phase == 4)",["#9D6714"],"elif(turn == 0)",["#245AB2"],"else",["#C74D40"],"endif"],"ui":[
 					{"compname":"font","compid":"274","posx":"2400","posy":"16400","compvalues":[["1.42","bold"]],"ui":[
-						{"compname":"text","compid":"275","posx":"3200","posy":"16400","compvalues":["if((phase == 4) [and] (cash1 < 0))",["'Player 2 wins!' @ ('d.booroomable.data.win2.' + za_lang)","centermiddle","right"],"elif((phase == 4) [and] (cash2 < 0))",["'Player 1 wins!' @ ('d.booroomable.data.win1.' + za_lang)","centermiddle","right"],"elif((phase == 4) [and] (score1 > score2))",["'Player 1 wins!' @ ('d.booroomable.data.win1.' + za_lang)","centermiddle","right"],"elif((phase == 4) [and] (score2 > score1))",["'Player 2 wins!' @ ('d.booroomable.data.win2.' + za_lang)","centermiddle","right"],"elif(phase == 4)",["'Draw' @ ('d.booroomable.data.draw.' + za_lang)","centermiddle","right"],"elif((phase == 0) [and] (turn == 0))",["'Player 1 turn' @ ('d.booroomable.data.turn1.' + za_lang)","centermiddle","right"],"elif(phase == 0)",["'Player 2 turn' @ ('d.booroomable.data.turn2.' + za_lang)","centermiddle","right"],"else",["('City' @ ('d.booroomable.data.city.c' + spot + '.' + za_lang)) + '  ·  ' + dice + (' steps' @ ('d.booroomable.data.steps.' + za_lang))","centermiddle","right"],"endif"]}
+						{"compname":"text","compid":"275","posx":"3200","posy":"16400","compvalues":["if((phase == 4) [and] (cash1 < 0))",["'Player 2 wins!' @ ('d.booroomable.data.win2.' + za_lang)","centermiddle","right"],"elif((phase == 4) [and] (cash2 < 0))",["'Player 1 wins!' @ ('d.booroomable.data.win1.' + za_lang)","centermiddle","right"],"elif((phase == 4) [and] (score1 > score2))",["'Player 1 wins!' @ ('d.booroomable.data.win1.' + za_lang)","centermiddle","right"],"elif((phase == 4) [and] (score2 > score1))",["'Player 2 wins!' @ ('d.booroomable.data.win2.' + za_lang)","centermiddle","right"],"elif(phase == 4)",["'Draw' @ ('d.booroomable.data.draw.' + za_lang)","centermiddle","right"],"elif(phase == 1)",["'Rolling...' @ ('d.booroomable.data.rolling.' + za_lang)","centermiddle","right"],"elif((phase == 0) [and] (turn == 0))",["'Player 1 turn' @ ('d.booroomable.data.turn1.' + za_lang)","centermiddle","right"],"elif(phase == 0)",["'Player 2 turn' @ ('d.booroomable.data.turn2.' + za_lang)","centermiddle","right"],"else",["('City' @ ('d.booroomable.data.city.c' + spot + '.' + za_lang)) + '  ·  ' + dice + (' steps' @ ('d.booroomable.data.steps.' + za_lang))","centermiddle","right"],"endif"]}
 					]}
 				]}
 			]},
 			{"compname":"xywh","compid":"276","posx":"800","posy":"16600","compvalues":[["6","((pH * 0.23) [min] 38) + 3","pW - 12","(pH * 0.2) [min] 28","true"]],"ui":[
-				{"compname":"hexcolor","compid":"277","posx":"1600","posy":"16600","compvalues":[["#536C68"]],"ui":[
+				{"compname":"hexcolor","compid":"277","posx":"1600","posy":"16600","compvalues":[["#536C83"]],"ui":[
 					{"compname":"font","compid":"278","posx":"2400","posy":"16600","compvalues":[["1.12","za_font"]],"ui":[
-						{"compname":"text","compid":"279","posx":"3200","posy":"16600","compvalues":["if((phase == 4) [and] ((cash1 < 0) [or] (cash2 < 0)))",["'Bankruptcy' @ ('d.booroomable.data.bankrupt.' + za_lang)","centermiddle","right"],"elif(phase == 4)",["'P1  ' + score1 + '     /     P2  ' + score2","centermiddle","right"],"elif(phase == 0)",["'Most assets after 20 turns wins' @ ('d.booroomable.data.goal.' + za_lang)","centermiddle","right"],"elif(event == 1)",["('Price ' @ ('d.booroomable.data.price.' + za_lang)) + price + '  ·  ' + ('Rent ' @ ('d.booroomable.data.rent.' + za_lang)) + rent","centermiddle","right"],"elif(event == 2)",["('Rent paid ' @ ('d.booroomable.data.paid.' + za_lang)) + rent","centermiddle","right"],"elif(event == 3)",["'Your city' @ ('d.booroomable.data.own.' + za_lang)","centermiddle","right"],"elif(event == 4)",["'Start bonus +200' @ ('d.booroomable.data.startBonus.' + za_lang)","centermiddle","right"],"elif(event == 5)",["'Travel grant +120' @ ('d.booroomable.data.bonus.' + za_lang)","centermiddle","right"],"elif(event == 6)",["'Travel tax -100' @ ('d.booroomable.data.tax.' + za_lang)","centermiddle","right"],"elif(event == 7)",["'Lucky prize +160' @ ('d.booroomable.data.lucky.' + za_lang)","centermiddle","right"],"elif(event == 8)",["'Insufficient cash' @ ('d.booroomable.data.short.' + za_lang)","centermiddle","right"],"elif(event == 9)",["('Purchased ' @ ('d.booroomable.data.bought.' + za_lang)) + price","centermiddle","right"],"else",["'City skipped' @ ('d.booroomable.data.skipped.' + za_lang)","centermiddle","right"],"endif"]}
+						{"compname":"text","compid":"279","posx":"3200","posy":"16600","compvalues":["if((phase == 4) [and] ((cash1 < 0) [or] (cash2 < 0)))",["'Bankruptcy' @ ('d.booroomable.data.bankrupt.' + za_lang)","centermiddle","right"],"elif(phase == 4)",["'P1  ' + score1 + '     /     P2  ' + score2","centermiddle","right"],"elif(phase == 1)",["'Good luck!' @ ('d.booroomable.data.goodLuck.' + za_lang)","centermiddle","right"],"elif(phase == 0)",["'Most assets after 20 turns wins' @ ('d.booroomable.data.goal.' + za_lang)","centermiddle","right"],"elif(event == 1)",["('Price ' @ ('d.booroomable.data.price.' + za_lang)) + price + '  ·  ' + ('Rent ' @ ('d.booroomable.data.rent.' + za_lang)) + rent","centermiddle","right"],"elif(event == 2)",["('Rent paid ' @ ('d.booroomable.data.paid.' + za_lang)) + rent","centermiddle","right"],"elif(event == 3)",["'Your city' @ ('d.booroomable.data.own.' + za_lang)","centermiddle","right"],"elif(event == 4)",["'Start bonus +200' @ ('d.booroomable.data.startBonus.' + za_lang)","centermiddle","right"],"elif(event == 5)",["'Travel grant +120' @ ('d.booroomable.data.bonus.' + za_lang)","centermiddle","right"],"elif(event == 6)",["'Travel tax -100' @ ('d.booroomable.data.tax.' + za_lang)","centermiddle","right"],"elif(event == 7)",["'Lucky prize +160' @ ('d.booroomable.data.lucky.' + za_lang)","centermiddle","right"],"elif(event == 8)",["'Insufficient cash' @ ('d.booroomable.data.short.' + za_lang)","centermiddle","right"],"elif(event == 9)",["('Purchased ' @ ('d.booroomable.data.bought.' + za_lang)) + price","centermiddle","right"],"else",["'City skipped' @ ('d.booroomable.data.skipped.' + za_lang)","centermiddle","right"],"endif"]}
 					]}
 				]}
 			]},
-			{"compname":"if(pH >= 135)","compid":"280","posx":"800","posy":"16800"},
-			{"compname":"xywh","compid":"281","posx":"800","posy":"17000","compvalues":[["6","((pH * 0.23) [min] 38) + ((pH * 0.2) [min] 28) + 4","pW - 12","21","true"]],"ui":[
-				{"compname":"hexcolor","compid":"282","posx":"1600","posy":"17000","compvalues":[["#508477"]],"ui":[
+			{"compname":"if(pH >= 150)","compid":"280","posx":"800","posy":"16800"},
+			{"compname":"xywh","compid":"281","posx":"800","posy":"17000","compvalues":[["6","((pH * 0.23) [min] 38) + ((pH * 0.2) [min] 28) + 4","pW - 12","19","true"]],"ui":[
+				{"compname":"hexcolor","compid":"282","posx":"1600","posy":"17000","compvalues":[["#64859C"]],"ui":[
 					{"compname":"font","compid":"283","posx":"2400","posy":"17000","compvalues":[["1.0","za_font"]],"ui":[
 						{"compname":"text","compid":"284","posx":"3200","posy":"17000","compvalues":["if(phase == 4)",["'Cash + property value' @ ('d.booroomable.data.total.' + za_lang)","centermiddle","right"],"elif((passed == 1) [and] (spot != 0))",["'Passed start +200' @ ('d.booroomable.data.pass.' + za_lang)","centermiddle","right"],"else",["'Start +200 · Rent 50%' @ ('d.booroomable.data.rule.' + za_lang)","centermiddle","right"],"endif"]}
 					]}
@@ -208,12 +252,25 @@
 			]},
 			{"compname":"endif","compid":"285","posx":"800","posy":"17200"},
 			{"compname":"if(phase == 0)","compid":"286","posx":"800","posy":"17400"},
-			{"compname":"xywh","compid":"287","posx":"800","posy":"17600","uiname":"roll_dice","compvalues":[["9","pH - ((pH * 0.38) [min] 54) - 8","pW - 18","(pH * 0.38) [min] 54","true"]],"onclick":[{"phase":"1"},{"seed":"(seed * 73 + 41) % 997"},{"lift":"8 ~ 0 : 0.25"},{"passed":"0"},{"event":"0"},"playsound('sound/gz_tap.wav', gain)","update(0.3)"],"ui":[
+			{"compname":"xywh","compid":"287","posx":"800","posy":"17600","uiname":"roll_dice","compvalues":[["9","pH - ((pH * 0.38) [min] 54) - 8","pW - 18","(pH * 0.38) [min] 54","true"]],"onclick":[{"phase":"1"},{"seed":"(seed * 73 + 41) % 997"},{"elapsed":"0 ~ 1 : 0.88"},{"lift":"0"},{"passed":"0"},{"event":"0"},{"flash":"0"},"playsound('sound/gz_press.wav', gain)","update(1.2)"],"ui":[
 				{"compname":"ninepatch","compid":"288","posx":"1600","posy":"17600","compvalues":["ifpressed(roll_dice)",["r.gz_primary_pressed"],"eliffocused(roll_dice)",["r.gz_primary_hover"],"else",["r.gz_primary"],"endif"]},
+				{"compname":"xywh","compid":"452","posx":"1600","posy":"17700","compvalues":[["12","pH * 0.2","pH * 0.6","pH * 0.6","true"]],"ui":[
+					{"compname":"icon","compid":"453","posx":"2400","posy":"17700","compvalues":[["r.gz_play","center"]]}
+				]},
 				{"compname":"hexcolor","compid":"289","posx":"1600","posy":"17800","compvalues":[["#FFFFFF"]],"ui":[
 					{"compname":"font","compid":"290","posx":"2400","posy":"17800","compvalues":[["1.48","bold"]],"ui":[
 						{"compname":"text","compid":"291","posx":"3200","posy":"17800","compvalues":[["'Roll dice' @ ('d.booroomable.data.roll.' + za_lang)","centermiddle","right"]]}
 					]}
+				]}
+			]},
+			{"compname":"elif(phase == 1)","compid":"454","posx":"800","posy":"17840"},
+			{"compname":"xywh","compid":"455","posx":"800","posy":"17880","compvalues":[["9","pH - ((pH * 0.38) [min] 54) - 8","pW - 18","(pH * 0.38) [min] 54","true"]],"ui":[
+				{"compname":"ninepatch","compid":"456","posx":"1600","posy":"17880","compvalues":[["r.gz_active"]]},
+				{"compname":"xywh","compid":"457","posx":"1600","posy":"17910","compvalues":[["(pW - pH) [divide] 2","0","pH","pH","true"]],"ui":[
+					{"compname":"user_content","compid":"458","posx":"2400","posy":"17910","compvalues":[["'apng'","'apng/gz_busy.apng'","elapsed"]]}
+				]},
+				{"compname":"xywh","compid":"459","posx":"1600","posy":"17950","compvalues":[["5","pH - 5","(pW - 10) * elapsed","3","true"]],"ui":[
+					{"compname":"hexcolor","compid":"460","posx":"2400","posy":"17950","compvalues":[["#397DF5"]],"ui":[{"compname":"fill","compid":"461","posx":"3200","posy":"17950"}]}
 				]}
 			]},
 			{"compname":"elif(phase == 2)","compid":"292","posx":"800","posy":"18000"},
@@ -221,43 +278,125 @@
 				{"compname":"ninepatch","compid":"294","posx":"1600","posy":"18200","compvalues":["ifpressed(skip_city)",["r.gz_button_pressed"],"else",["r.gz_button"],"endif"]},
 				{"compname":"hexcolor","compid":"295","posx":"1600","posy":"18400","compvalues":[["#375650"]],"ui":[{"compname":"font","compid":"296","posx":"2400","posy":"18400","compvalues":[["1.25","bold"]],"ui":[{"compname":"text","compid":"297","posx":"3200","posy":"18400","compvalues":[["'Skip' @ ('d.booroomable.data.skip.' + za_lang)","centermiddle","right"]]}]}]}
 			]},
-			{"compname":"xywh","compid":"298","posx":"800","posy":"18600","uiname":"buy_city","compvalues":[["(pW * 0.35) + 3","pH - ((pH * 0.38) [min] 54) - 8","(pW * 0.65) - 12","(pH * 0.38) [min] 54","true"]],"onclick":["if(turn == 0)",{"cash1":"cash1 - price"},{"asset1":"asset1 + price"},"else",{"cash2":"cash2 - price"},{"asset2":"asset2 + price"},"endif","if(spot == 1)",{"o1":"turn + 1"},"elif(spot == 2)",{"o2":"turn + 1"},"elif(spot == 4)",{"o4":"turn + 1"},"elif(spot == 5)",{"o5":"turn + 1"},"elif(spot == 7)",{"o7":"turn + 1"},"elif(spot == 8)",{"o8":"turn + 1"},"elif(spot == 10)",{"o10":"turn + 1"},"elif(spot == 11)",{"o11":"turn + 1"},"endif",{"phase":"3"},{"event":"9"},"playsound('sound/gz_success.wav', gain)","update(0.2)"],"ui":[
+			{"compname":"xywh","compid":"298","posx":"800","posy":"18600","uiname":"buy_city","compvalues":[["(pW * 0.35) + 3","pH - ((pH * 0.38) [min] 54) - 8","(pW * 0.65) - 12","(pH * 0.38) [min] 54","true"]],"onclick":["if(turn == 0)",{"cash1":"cash1 - price"},{"asset1":"asset1 + price"},"else",{"cash2":"cash2 - price"},{"asset2":"asset2 + price"},"endif","if(spot == 1)",{"o1":"turn + 1"},"elif(spot == 2)",{"o2":"turn + 1"},"elif(spot == 4)",{"o4":"turn + 1"},"elif(spot == 5)",{"o5":"turn + 1"},"elif(spot == 7)",{"o7":"turn + 1"},"elif(spot == 8)",{"o8":"turn + 1"},"elif(spot == 10)",{"o10":"turn + 1"},"elif(spot == 11)",{"o11":"turn + 1"},"endif",{"phase":"3"},{"event":"9"},{"flash":"1 ~ 0 : 0.45"},"playsound('sound/gz_success.wav', gain)","update(0.5)"],"ui":[
 				{"compname":"ninepatch","compid":"299","posx":"1600","posy":"18600","compvalues":["ifpressed(buy_city)",["r.gz_primary_pressed"],"else",["r.gz_primary"],"endif"]},
 				{"compname":"hexcolor","compid":"300","posx":"1600","posy":"18800","compvalues":[["#FFFFFF"]],"ui":[{"compname":"font","compid":"301","posx":"2400","posy":"18800","compvalues":[["1.35","bold"]],"ui":[{"compname":"text","compid":"302","posx":"3200","posy":"18800","compvalues":[["('Buy' @ ('d.booroomable.data.buy.' + za_lang)) + '  M ' + price","centermiddle","right"]]}]}]}
 			]},
 			{"compname":"elif(phase == 3)","compid":"303","posx":"800","posy":"19000"},
-			{"compname":"xywh","compid":"304","posx":"800","posy":"19200","uiname":"next_turn","compvalues":[["9","pH - ((pH * 0.38) [min] 54) - 8","pW - 18","(pH * 0.38) [min] 54","true"]],"onclick":["if(round >= 19)",{"phase":"4"},{"round":"20"},"playsound('sound/gz_success.wav', gain)","else",{"turn":"1 - turn"},{"round":"round + 1"},{"phase":"0"},{"passed":"0"},{"event":"0"},"playsound('sound/gz_tap.wav', gain)","endif","update(0.15)"],"ui":[
+			{"compname":"xywh","compid":"304","posx":"800","posy":"19200","uiname":"next_turn","compvalues":[["9","pH - ((pH * 0.38) [min] 54) - 8","pW - 18","(pH * 0.38) [min] 54","true"]],"onclick":["if(round >= 19)",{"phase":"4"},{"round":"20"},{"finish":"0 ~ 1 : 1.5"},"playsound('sound/gz_success.wav', gain)","update(1.6)","else",{"turn":"1 - turn"},{"round":"round + 1"},{"phase":"0"},{"passed":"0"},{"event":"0"},{"flash":"0"},"playsound('sound/gz_tap.wav', gain)","endif","update(0.15)"],"ui":[
 				{"compname":"ninepatch","compid":"305","posx":"1600","posy":"19200","compvalues":["ifpressed(next_turn)",["r.gz_primary_pressed"],"else",["r.gz_primary"],"endif"]},
 				{"compname":"hexcolor","compid":"306","posx":"1600","posy":"19400","compvalues":[["#FFFFFF"]],"ui":[{"compname":"font","compid":"307","posx":"2400","posy":"19400","compvalues":[["1.4","bold"]],"ui":[{"compname":"text","compid":"308","posx":"3200","posy":"19400","compvalues":["if(round >= 19)",["'Results' @ ('d.booroomable.data.results.' + za_lang)","centermiddle","right"],"else",["'Next turn' @ ('d.booroomable.data.next.' + za_lang)","centermiddle","right"],"endif"]}]}]}
 			]},
 			{"compname":"elif(phase == 4)","compid":"309","posx":"800","posy":"19600"},
-			{"compname":"xywh","compid":"310","posx":"800","posy":"19800","uiname":"play_again","compvalues":[["9","pH - ((pH * 0.38) [min] 54) - 8","pW - 18","(pH * 0.38) [min] 54","true"]],"onclick":[{"turn":"0"},{"round":"0"},{"phase":"0"},{"cash1":"1000"},{"cash2":"1000"},{"asset1":"0"},{"asset2":"0"},{"pawn1":"0"},{"pawn2":"0"},{"dice":"0"},{"seed":"seed + 29"},{"spot":"0"},{"owner":"0"},{"price":"0"},{"rent":"0"},{"event":"0"},{"o1":"0"},{"o2":"0"},{"o4":"0"},{"o5":"0"},{"o7":"0"},{"o8":"0"},{"o10":"0"},{"o11":"0"},{"passed":"0"},"playsound('sound/gz_tap.wav', gain)","update(0.15)"],"ui":[
+			{"compname":"xywh","compid":"310","posx":"800","posy":"19800","uiname":"play_again","compvalues":[["9","pH - ((pH * 0.38) [min] 54) - 8","pW - 18","(pH * 0.38) [min] 54","true"]],"onclick":[{"turn":"0"},{"round":"0"},{"phase":"0"},{"cash1":"1000"},{"cash2":"1000"},{"asset1":"0"},{"asset2":"0"},{"pawn1":"0"},{"pawn2":"0"},{"dice":"0"},{"seed":"seed + 29"},{"spot":"0"},{"owner":"0"},{"price":"0"},{"rent":"0"},{"event":"0"},{"o1":"0"},{"o2":"0"},{"o4":"0"},{"o5":"0"},{"o7":"0"},{"o8":"0"},{"o10":"0"},{"o11":"0"},{"passed":"0"},{"elapsed":"0"},{"finish":"0"},{"face":"5"},{"lift":"0"},{"flash":"0"},"playsound('sound/gz_tap.wav', gain)","update(0.15)"],"ui":[
 				{"compname":"ninepatch","compid":"311","posx":"1600","posy":"19800","compvalues":["ifpressed(play_again)",["r.gz_primary_pressed"],"else",["r.gz_primary"],"endif"]},
 				{"compname":"hexcolor","compid":"312","posx":"1600","posy":"20000","compvalues":[["#FFFFFF"]],"ui":[{"compname":"font","compid":"313","posx":"2400","posy":"20000","compvalues":[["1.4","bold"]],"ui":[{"compname":"text","compid":"314","posx":"3200","posy":"20000","compvalues":[["'Play again' @ ('d.booroomable.data.again.' + za_lang)","centermiddle","right"]]}]}]}
 			]},
 			{"compname":"endif","compid":"315","posx":"800","posy":"20200"}
 		]},
 		{"compname":"gate","compid":"320","uiname":"resolve","posx":"0","posy":"20600","ui":[
-			{"compname":"code","compid":"321","posx":"800","posy":"20600","compinputs":[{"dice":"(seed % 6) + 1"},{"owner":"0"},{"price":"0"},{"rent":"0"},{"event":"0"}]},
-			{"compname":"code","compid":"322","posx":"800","posy":"20800","compinputs":["if(turn == 0)",{"spot":"pawn1 + dice"},"else",{"spot":"pawn2 + dice"},"endif"]},
+			{"compname":"code","compid":"321","posx":"800","posy":"20600","compinputs":[{"dice":"(seed % 6) + 1"},{"owner":"0"},{"price":"0"},{"rent":"0"},{"event":"0"},{"shift":"0"},{"bounce":"0"},{"lift":"5 ~ 0 : 0.18"},{"flash":"1 ~ 0 : 0.5"},"playsound('sound/gz_drop.wav', gain)","update(0.55)"]},
+			{"compname":"code","compid":"322","posx":"800","posy":"20800","compinputs":[{"face":"dice"},"if(turn == 0)",{"spot":"pawn1 + dice"},"else",{"spot":"pawn2 + dice"},"endif"]},
 			{"compname":"code","compid":"323","posx":"800","posy":"21000","compinputs":["if((spot >= 12) [and] (turn == 0))",{"cash1":"cash1 + 200"},{"passed":"1"},"elif((spot >= 12) [and] (turn == 1))",{"cash2":"cash2 + 200"},{"passed":"1"},"endif"]},
 			{"compname":"code","compid":"324","posx":"800","posy":"21200","compinputs":["if(spot >= 12)",{"spot":"spot - 12"},"endif"]},
 			{"compname":"code","compid":"325","posx":"800","posy":"21400","compinputs":["if(turn == 0)",{"pawn1":"spot"},{"money":"cash1"},"else",{"pawn2":"spot"},{"money":"cash2"},"endif"]},
 			{"compname":"code","compid":"326","posx":"800","posy":"21600","compinputs":["if(spot == 1)",{"owner":"o1"},{"price":"100"},"elif(spot == 2)",{"owner":"o2"},{"price":"120"},"elif(spot == 4)",{"owner":"o4"},{"price":"140"},"elif(spot == 5)",{"owner":"o5"},{"price":"160"},"elif(spot == 7)",{"owner":"o7"},{"price":"180"},"elif(spot == 8)",{"owner":"o8"},{"price":"200"},"elif(spot == 10)",{"owner":"o10"},{"price":"240"},"elif(spot == 11)",{"owner":"o11"},{"price":"280"},"endif"]},
 			{"compname":"code","compid":"327","posx":"800","posy":"21800","compinputs":[{"rent":"price [divide] 2"},{"phase":"3"}]},
 			{"compname":"code","compid":"328","posx":"800","posy":"22000","compinputs":["if(spot == 0)",{"event":"4"},"elif(spot == 3)",{"event":"5"},"elif(spot == 6)",{"event":"6"},"elif(spot == 9)",{"event":"7"},"elif((owner == 0) [and] (money >= price))",{"event":"1"},{"phase":"2"},"elif(owner == 0)",{"event":"8"},"elif(owner == (turn + 1))",{"event":"3"},"else",{"event":"2"},"endif"]},
-			{"compname":"code","compid":"329","posx":"800","posy":"22200","compinputs":["if((event == 2) [and] (turn == 0))",{"cash1":"cash1 - rent"},{"cash2":"cash2 + rent"},"playsound('sound/gz_drop.wav', gain)","elif((event == 2) [and] (turn == 1))",{"cash2":"cash2 - rent"},{"cash1":"cash1 + rent"},"playsound('sound/gz_drop.wav', gain)","elif((event == 5) [and] (turn == 0))",{"cash1":"cash1 + 120"},"elif((event == 5) [and] (turn == 1))",{"cash2":"cash2 + 120"},"elif((event == 6) [and] (turn == 0))",{"cash1":"cash1 - 100"},"elif((event == 6) [and] (turn == 1))",{"cash2":"cash2 - 100"},"elif((event == 7) [and] (turn == 0))",{"cash1":"cash1 + 160"},"elif((event == 7) [and] (turn == 1))",{"cash2":"cash2 + 160"},"endif"]},
-			{"compname":"code","compid":"330","posx":"800","posy":"22400","compinputs":["if((cash1 < 0) [or] (cash2 < 0))",{"phase":"4"},"playsound('sound/gz_error.wav', gain)","endif"]}
+			{"compname":"code","compid":"329","posx":"800","posy":"22200","compinputs":["if((event == 2) [and] (turn == 0))",{"cash1":"cash1 - rent"},{"cash2":"cash2 + rent"},"elif((event == 2) [and] (turn == 1))",{"cash2":"cash2 - rent"},{"cash1":"cash1 + rent"},"elif((event == 5) [and] (turn == 0))",{"cash1":"cash1 + 120"},"elif((event == 5) [and] (turn == 1))",{"cash2":"cash2 + 120"},"elif((event == 6) [and] (turn == 0))",{"cash1":"cash1 - 100"},"elif((event == 6) [and] (turn == 1))",{"cash2":"cash2 - 100"},"elif((event == 7) [and] (turn == 0))",{"cash1":"cash1 + 160"},"elif((event == 7) [and] (turn == 1))",{"cash2":"cash2 + 160"},"endif"]},
+			{"compname":"code","compid":"330","posx":"800","posy":"22400","compinputs":["if((cash1 < 0) [or] (cash2 < 0))",{"phase":"4"},{"finish":"0 ~ 1 : 1.5"},"playsound('sound/gz_error.wav', gain)","update(1.6)","elif((event == 2) [or] (event == 6) [or] (event == 8))","playsound('sound/gz_error.wav', gain)","elif((event == 4) [or] (event == 5) [or] (event == 7) [or] (passed == 1))","playsound('sound/gz_success.wav', gain)","endif"]}
+		]},
+		{"compname":"gate","compid":"462","uiname":"rolling","posx":"0","posy":"22800","ui":[
+			{"compname":"code","compid":"463","posx":"800","posy":"22800","compinputs":["if(elapsed < 0.08)",{"face":"2"},{"shift":"cell * 0.08"},{"bounce":"cell * elapsed * 1.2"},"elif(elapsed < 0.16)",{"face":"6"},{"shift":"cell * 0.13"},{"bounce":"cell * 0.1"},"elif(elapsed < 0.24)",{"face":"3"},{"shift":"cell * 0.07"},{"bounce":"cell * 0.055"},"elif(elapsed < 0.32)",{"face":"1"},{"shift":"0"},{"bounce":"0"},"elif(elapsed < 0.4)",{"face":"5"},{"shift":"0 - cell * 0.08"},{"bounce":"cell * 0.065"},"elif(elapsed < 0.48)",{"face":"4"},{"shift":"0 - cell * 0.12"},{"bounce":"cell * 0.11"},"elif(elapsed < 0.56)",{"face":"2"},{"shift":"0 - cell * 0.06"},{"bounce":"cell * 0.06"},"elif(elapsed < 0.64)",{"face":"6"},{"shift":"0"},{"bounce":"0"},"elif(elapsed < 0.73)",{"face":"1"},{"shift":"cell * 0.055"},{"bounce":"cell * 0.06"},"elif(elapsed < 0.82)",{"face":"4"},{"shift":"cell * 0.04"},{"bounce":"cell * 0.035"},"elif(elapsed < 0.91)",{"face":"3"},{"shift":"0 - cell * 0.025"},{"bounce":"cell * 0.015"},"else",{"face":"(seed % 6) + 1"},{"shift":"0"},{"bounce":"0"},"endif"]},
+			{"compname":"if(elapsed >= 1)","compid":"464","posx":"800","posy":"23000"},
+			{"compname":"jump","compid":"465","uiname":"resolve","posx":"800","posy":"23200"},
+			{"compname":"endif","compid":"466","posx":"800","posy":"23400"}
+		]},
+		{"compname":"gate","compid":"467","uiname":"die","posx":"0","posy":"23800","ui":[
+			{"compname":"xywh","compid":"468","posx":"800","posy":"23800","compvalues":[["0","pH * 0.075","pW","pH * 0.925","true"]],"ui":[
+				{"compname":"ninepatch","compid":"469","posx":"1600","posy":"23800","compvalues":[["r.gz_button_pressed"]]}
+			]},
+			{"compname":"xywh","compid":"470","posx":"800","posy":"24000","compvalues":[["0","0","pW","pH * 0.925","true"]],"ui":[
+				{"compname":"ninepatch","compid":"181","posx":"1600","posy":"24000","compvalues":[["r.gz_card"]]},
+				{"compname":"code","compid":"471","posx":"1600","posy":"24200","compinputs":[{"dot":"pH * 0.175"}]},
+				{"compname":"if(face >= 2)","compid":"472","posx":"1600","posy":"24400"},
+				{"compname":"xywh","compid":"473","posx":"1600","posy":"24600","compvalues":[["pW * 0.245 - (dot [divide] 2)","pH * 0.235 - (dot [divide] 2)","dot","dot","true"]],"ui":[{"compname":"jump","compid":"474","uiname":"pip","posx":"2400","posy":"24600"}]},
+				{"compname":"xywh","compid":"475","posx":"1600","posy":"24800","compvalues":[["pW * 0.755 - (dot [divide] 2)","pH * 0.765 - (dot [divide] 2)","dot","dot","true"]],"ui":[{"compname":"jump","compid":"476","uiname":"pip","posx":"2400","posy":"24800"}]},
+				{"compname":"endif","compid":"477","posx":"1600","posy":"25000"},
+				{"compname":"if(face >= 4)","compid":"478","posx":"1600","posy":"25200"},
+				{"compname":"xywh","compid":"479","posx":"1600","posy":"25400","compvalues":[["pW * 0.755 - (dot [divide] 2)","pH * 0.235 - (dot [divide] 2)","dot","dot","true"]],"ui":[{"compname":"jump","compid":"480","uiname":"pip","posx":"2400","posy":"25400"}]},
+				{"compname":"xywh","compid":"481","posx":"1600","posy":"25600","compvalues":[["pW * 0.245 - (dot [divide] 2)","pH * 0.765 - (dot [divide] 2)","dot","dot","true"]],"ui":[{"compname":"jump","compid":"482","uiname":"pip","posx":"2400","posy":"25600"}]},
+				{"compname":"endif","compid":"483","posx":"1600","posy":"25800"},
+				{"compname":"if(face == 6)","compid":"484","posx":"1600","posy":"26000"},
+				{"compname":"xywh","compid":"485","posx":"1600","posy":"26200","compvalues":[["pW * 0.245 - (dot [divide] 2)","(pH - dot) [divide] 2","dot","dot","true"]],"ui":[{"compname":"jump","compid":"486","uiname":"pip","posx":"2400","posy":"26200"}]},
+				{"compname":"xywh","compid":"487","posx":"1600","posy":"26400","compvalues":[["pW * 0.755 - (dot [divide] 2)","(pH - dot) [divide] 2","dot","dot","true"]],"ui":[{"compname":"jump","compid":"488","uiname":"pip","posx":"2400","posy":"26400"}]},
+				{"compname":"endif","compid":"489","posx":"1600","posy":"26600"},
+				{"compname":"if(face == 1)","compid":"490","posx":"1600","posy":"26800"},
+				{"compname":"xywh","compid":"491","posx":"1600","posy":"27000","compvalues":[["(pW - dot * 1.55) [divide] 2","(pH - dot * 1.55) [divide] 2","dot * 1.55","dot * 1.55","true"]],"ui":[
+					{"compname":"hexcolor","compid":"492","posx":"2400","posy":"27000","compvalues":[["#EA514C"]],"ui":[{"compname":"circle","compid":"493","posx":"3200","posy":"27000"}]},
+					{"compname":"xywh","compid":"494","posx":"2400","posy":"27100","compvalues":[["pW * 0.18","pH * 0.15","pW * 0.27","pH * 0.27","true"]],"ui":[{"compname":"hexcolor","compid":"495","posx":"3200","posy":"27100","compvalues":[["#FF9087"]],"ui":[{"compname":"circle","compid":"496","posx":"4000","posy":"27100"}]}]}
+				]},
+				{"compname":"elif((face == 3) [or] (face == 5))","compid":"497","posx":"1600","posy":"27200"},
+				{"compname":"xywh","compid":"498","posx":"1600","posy":"27400","compvalues":[["(pW - dot) [divide] 2","(pH - dot) [divide] 2","dot","dot","true"]],"ui":[{"compname":"jump","compid":"499","uiname":"pip","posx":"2400","posy":"27400"}]},
+				{"compname":"endif","compid":"500","posx":"1600","posy":"27600"}
+			]}
+		]},
+		{"compname":"gate","compid":"501","uiname":"pip","posx":"0","posy":"28000","ui":[
+			{"compname":"hexcolor","compid":"502","posx":"800","posy":"28000","compvalues":[["#192E50"]],"ui":[{"compname":"circle","compid":"503","posx":"1600","posy":"28000"}]},
+			{"compname":"xywh","compid":"504","posx":"800","posy":"28200","compvalues":[["pW * 0.17","pH * 0.15","pW * 0.29","pH * 0.29","true"]],"ui":[
+				{"compname":"hexcolor","compid":"505","posx":"1600","posy":"28200","compvalues":[["#577496"]],"ui":[{"compname":"circle","compid":"506","posx":"2400","posy":"28200"}]}
+			]}
+		]},
+		{"compname":"gate","compid":"507","uiname":"landmark","posx":"0","posy":"28600","ui":[
+			{"compname":"if(idx == 0)","compid":"508","posx":"800","posy":"28600"},
+			{"compname":"stretch","compid":"509","posx":"800","posy":"28800","compvalues":[["r.gz_send"]]},
+			{"compname":"elif(idx == 3)","compid":"510","posx":"800","posy":"29000"},
+			{"compname":"stretch","compid":"511","posx":"800","posy":"29200","compvalues":[["r.gz_plus"]]},
+			{"compname":"elif(idx == 6)","compid":"512","posx":"800","posy":"29400"},
+			{"compname":"stretch","compid":"513","posx":"800","posy":"29600","compvalues":[["r.gz_docs"]]},
+			{"compname":"elif(idx == 9)","compid":"514","posx":"800","posy":"29800"},
+			{"compname":"hexcolor","compid":"515","posx":"800","posy":"30000","compvalues":[["#8C54CB"]],"ui":[{"compname":"font","compid":"516","posx":"1600","posy":"30000","compvalues":[["cell * 0.021","bold"]],"ui":[{"compname":"text","compid":"517","posx":"2400","posy":"30000","compvalues":[["'★'","centermiddle"]]}]}]},
+			{"compname":"else","compid":"518","posx":"800","posy":"30200"},
+			{"compname":"inner","compid":"519","posx":"800","posy":"30400","compvalues":[["0"]],"ui":[
+				{"compname":"hexcolor","compid":"520","posx":"1600","posy":"30400","compvalues":["if(land == 1)",["#2875ED"],"elif(land == 2)",["#EF6153"],"elif(idx <= 2)",["#269E86"],"elif(idx <= 5)",["#DA8940"],"elif(idx <= 8)",["#8965C6"],"else",["#497FC1"],"endif"],"ui":[
+					{"compname":"xywh","compid":"521","posx":"2400","posy":"30400","compvalues":[["0","pH * 0.9","pW","pH * 0.1","true"]],"ui":[{"compname":"fill","compid":"522","posx":"3200","posy":"30400"}]},
+					{"compname":"if((idx == 1) [or] (idx == 7))","compid":"523","posx":"2400","posy":"30600"},
+					{"compname":"xywh","compid":"524","posx":"2400","posy":"30800","compvalues":[["pW * 0.12","pH * 0.35","pW * 0.76","pH * 0.58","true"]],"ui":[{"compname":"fill","compid":"525","posx":"3200","posy":"30800"}]},
+					{"compname":"xywh","compid":"526","posx":"2400","posy":"31000","compvalues":[["pW * 0.22","pH * 0.07","pW * 0.56","pH * 0.66","true"]],"ui":[{"compname":"circle","compid":"527","posx":"3200","posy":"31000"}]},
+					{"compname":"xywh","compid":"528","posx":"2400","posy":"31200","compvalues":[["pW * 0.46","0","pW * 0.08","pH * 0.22","true"]],"ui":[{"compname":"fill","compid":"529","posx":"3200","posy":"31200"}]},
+					{"compname":"elif((idx == 2) [or] (idx == 4) [or] (idx == 8) [or] (idx == 11))","compid":"530","posx":"2400","posy":"31400"},
+					{"compname":"xywh","compid":"531","posx":"2400","posy":"31600","compvalues":[["pW * 0.455","0","pW * 0.09","pH * 0.92","true"]],"ui":[{"compname":"fill","compid":"532","posx":"3200","posy":"31600"}]},
+					{"compname":"xywh","compid":"533","posx":"2400","posy":"31800","compvalues":[["pW * 0.31","pH * 0.22","pW * 0.38","pH * 0.17","true"]],"ui":[{"compname":"fill","compid":"534","posx":"3200","posy":"31800"}]},
+					{"compname":"xywh","compid":"535","posx":"2400","posy":"32000","compvalues":[["pW * 0.35","pH * 0.37","pW * 0.3","pH * 0.32","true"]],"ui":[{"compname":"fill","compid":"536","posx":"3200","posy":"32000"}]},
+					{"compname":"xywh","compid":"537","posx":"2400","posy":"32200","compvalues":[["pW * 0.23","pH * 0.65","pW * 0.54","pH * 0.13","true"]],"ui":[{"compname":"fill","compid":"538","posx":"3200","posy":"32200"}]},
+					{"compname":"xywh","compid":"539","posx":"2400","posy":"32400","compvalues":[["pW * 0.18","pH * 0.76","pW * 0.2","pH * 0.16","true"]],"ui":[{"compname":"fill","compid":"540","posx":"3200","posy":"32400"}]},
+					{"compname":"xywh","compid":"541","posx":"2400","posy":"32600","compvalues":[["pW * 0.62","pH * 0.76","pW * 0.2","pH * 0.16","true"]],"ui":[{"compname":"fill","compid":"542","posx":"3200","posy":"32600"}]},
+					{"compname":"else","compid":"543","posx":"2400","posy":"32800"},
+					{"compname":"xywh","compid":"544","posx":"2400","posy":"33000","compvalues":[["pW * 0.04","pH * 0.39","pW * 0.26","pH * 0.53","true"]],"ui":[{"compname":"fill","compid":"545","posx":"3200","posy":"33000"}]},
+					{"compname":"xywh","compid":"546","posx":"2400","posy":"33200","compvalues":[["pW * 0.35","pH * 0.13","pW * 0.3","pH * 0.8","true"]],"ui":[{"compname":"fill","compid":"547","posx":"3200","posy":"33200"}]},
+					{"compname":"xywh","compid":"548","posx":"2400","posy":"33400","compvalues":[["pW * 0.7","pH * 0.53","pW * 0.26","pH * 0.4","true"]],"ui":[{"compname":"fill","compid":"549","posx":"3200","posy":"33400"}]},
+					{"compname":"xywh","compid":"550","posx":"2400","posy":"33600","compvalues":[["pW * 0.46","0","pW * 0.08","pH * 0.2","true"]],"ui":[{"compname":"fill","compid":"551","posx":"3200","posy":"33600"}]},
+					{"compname":"endif","compid":"552","posx":"2400","posy":"33800"}
+				]},
+				{"compname":"xywh","compid":"553","posx":"1600","posy":"34000","compvalues":[["pW * 0.45","pH * 0.47","pW * 0.1","pH * 0.13","true"]],"ui":[
+					{"compname":"hexcolor","compid":"554","posx":"2400","posy":"34000","compvalues":[["#FFF2BF"]],"ui":[{"compname":"fill","compid":"555","posx":"3200","posy":"34000"}]}
+				]}
+			]},
+			{"compname":"endif","compid":"556","posx":"800","posy":"34200"}
 		]}
 	],
 	"ui":[
-		{"compname":"code","compid":"340","posx":"800","posy":"100","compinputs":["if(za_lang == 'ja')",{"za_font":"'Noto Sans CJK JP.Regular'"},{"bold":"'Noto Sans CJK JP.Bold'"},"else",{"za_font":"'SUIT.Regular'"},{"bold":"'SUIT.SemiBold'"},"endif",{"gain":"(80 @ 'd.settings.sound_volume') / 100.0"}]},
+		{"compname":"code","compid":"340","posx":"800","posy":"100","compinputs":["if(za_lang == 'ja')",{"za_font":"'Noto Sans CJK JP.Regular'"},{"bold":"'Noto Sans CJK JP.Bold'"},"else",{"za_font":"'SUIT.Regular'"},{"bold":"'SUIT.SemiBold'"},"endif",{"volume":"((80 @ 'd.settings.sound_volume') [divide] 100.0) [max] 0"}]},
+		{"compname":"code","compid":"557","posx":"800","posy":"160","compinputs":[{"gain":"(volume [min] 1) * sound"}]},
+		{"compname":"code","compid":"558","posx":"800","posy":"220","compinputs":["if((pW > (pH * 1.12)) [and] (pW >= 500))",{"wide":"1"},{"side":"(((pH - 70) [min] (pW * 0.55)) [min] 600) [max] 1"},"else",{"wide":"0"},{"side":"(((pW - 24) [min] (pH - 272)) [min] 540) [max] 1"},"endif"]},
+		{"compname":"code","compid":"345","posx":"800","posy":"270","compinputs":[{"cell":"side [divide] 4"}]},
 		{"compname":"if(phase == 1)","compid":"341","posx":"800","posy":"300"},
-		{"compname":"jump","compid":"342","uiname":"resolve","posx":"800","posy":"450"},
+		{"compname":"jump","compid":"342","uiname":"rolling","posx":"800","posy":"450"},
+		{"compname":"else","compid":"559","posx":"800","posy":"500"},
+		{"compname":"code","compid":"560","posx":"800","posy":"550","compinputs":[{"shift":"0"},{"bounce":"0"}]},
 		{"compname":"endif","compid":"343","posx":"800","posy":"600"},
-		{"compname":"code","compid":"344","posx":"800","posy":"750","compinputs":[{"score1":"cash1 + asset1"},{"score2":"cash2 + asset2"},"if((pW > (pH * 1.12)) [and] (pW >= 500))",{"wide":"1"},{"side":"((pH - 62) [min] (pW * 0.55)) [min] 600"},"else",{"wide":"0"},{"side":"((pW - 24) [min] (pH - 264)) [min] 540"},"endif"]},
-		{"compname":"code","compid":"345","posx":"800","posy":"900","compinputs":[{"cell":"side [divide] 4"}]},
-		{"compname":"hexcolor","compid":"346","posx":"800","posy":"1050","compvalues":[["#EFF6F3"]],"ui":[{"compname":"fill","compid":"347","posx":"1600","posy":"1050"}]},
+		{"compname":"code","compid":"344","posx":"800","posy":"750","compinputs":[{"score1":"cash1 + asset1"},{"score2":"cash2 + asset2"},{"size":"(cell * 0.83) + (bounce * 0.55)"}]},
+		{"compname":"hexcolor","compid":"346","posx":"800","posy":"1050","compvalues":[["#EAF0FA"]],"ui":[{"compname":"fill","compid":"347","posx":"1600","posy":"1050"}]},
 		{"compname":"xywh","compid":"348","posx":"800","posy":"1250","compvalues":[["0","0","pW","pH","true"]],"ui":[
 			{"compname":"jump","compid":"349","posx":"1600","posy":"1250","uiname":"za_content"}
 		]}

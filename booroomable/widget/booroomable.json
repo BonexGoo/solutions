@@ -11,6 +11,8 @@
 	"goal":{"ko":"20턴 후 총자산이 더 많으면 승리!","en":"Most assets after 20 turns wins!","ja":"20ターン後の総資産で勝負！"},
 	"rule":{"ko":"출발 통과 +200 · 통행료는 매입가의 50%","en":"Pass start +200 · Rent 50%","ja":"スタート通過 +200・通行料50%"},
 	"roll":{"ko":"주사위 굴리기","en":"Roll dice","ja":"サイコロを振る"},
+	"rolling":{"ko":"굴리는 중…","en":"Rolling…","ja":"回転中…"},
+	"goodLuck":{"ko":"행운이 함께하길!","en":"Good luck!","ja":"幸運を祈ります！"},
 	"steps":{"ko":"칸 이동","en":" steps","ja":"マス移動"},
 	"price":{"ko":"매입가 M ","en":"Price M ","ja":"購入 M "},
 	"rent":{"ko":"통행료 M ","en":"Rent M ","ja":"通行料 M "},
