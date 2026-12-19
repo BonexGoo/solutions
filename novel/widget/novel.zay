@@ -1,0 +1,240 @@
+{
+	"addw":"0","expanded":"1","posx":"0","posy":"0","savecount":"3",
+	"oncreate":[{"za_lang":"'ko' @ 'd.settings.language'"},{"za_font":"'SUIT.Regular'"},{"za_bold":"'SUIT.SemiBold'"},{"reading":"0"},{"page":"1"},{"sound":"1"},{"lift":"0"},{"bookw":"0"},{"bookh":"0"},{"lineh":"0"},{"bodysize":"1"},{"storypath":"''"}],
+	"extends":[
+		{"compname":"gate","compid":"101","uiname":"sunset","posx":"0","posy":"1500","ui":[
+			{"compname":"hexcolor","compid":"102","posx":"800","posy":"1500","compvalues":[["#393857"]],"ui":[
+				{"compname":"fill","compid":"103","posx":"1600","posy":"1500"}
+			]},
+			{"compname":"xywh","compid":"104","posx":"800","posy":"1700","compvalues":[["0","pH * 0.08","pW","pH * 0.92","true"]],"ui":[
+				{"compname":"hexcolor","compid":"105","posx":"1600","posy":"1700","compvalues":[["#514361"]],"ui":[{"compname":"fill","compid":"106","posx":"2400","posy":"1700"}]}
+			]},
+			{"compname":"xywh","compid":"107","posx":"800","posy":"1900","compvalues":[["0","pH * 0.16","pW","pH * 0.84","true"]],"ui":[
+				{"compname":"hexcolor","compid":"108","posx":"1600","posy":"1900","compvalues":[["#70516A"]],"ui":[{"compname":"fill","compid":"109","posx":"2400","posy":"1900"}]}
+			]},
+			{"compname":"xywh","compid":"110","posx":"800","posy":"2100","compvalues":[["0","pH * 0.24","pW","pH * 0.76","true"]],"ui":[
+				{"compname":"hexcolor","compid":"111","posx":"1600","posy":"2100","compvalues":[["#945F72"]],"ui":[{"compname":"fill","compid":"112","posx":"2400","posy":"2100"}]}
+			]},
+			{"compname":"xywh","compid":"113","posx":"800","posy":"2300","compvalues":[["0","pH * 0.32","pW","pH * 0.68","true"]],"ui":[
+				{"compname":"hexcolor","compid":"114","posx":"1600","posy":"2300","compvalues":[["#B96F78"]],"ui":[{"compname":"fill","compid":"115","posx":"2400","posy":"2300"}]}
+			]},
+			{"compname":"xywh","compid":"116","posx":"800","posy":"2500","compvalues":[["0","pH * 0.39","pW","pH * 0.61","true"]],"ui":[
+				{"compname":"hexcolor","compid":"117","posx":"1600","posy":"2500","compvalues":[["#D98279"]],"ui":[{"compname":"fill","compid":"118","posx":"2400","posy":"2500"}]}
+			]},
+			{"compname":"xywh","compid":"119","posx":"800","posy":"2700","compvalues":[["0","pH * 0.46","pW","pH * 0.54","true"]],"ui":[
+				{"compname":"hexcolor","compid":"120","posx":"1600","posy":"2700","compvalues":[["#EE9678"]],"ui":[{"compname":"fill","compid":"121","posx":"2400","posy":"2700"}]}
+			]},
+			{"compname":"xywh","compid":"122","posx":"800","posy":"2900","compvalues":[["0","pH * 0.52","pW","pH * 0.48","true"]],"ui":[
+				{"compname":"hexcolor","compid":"123","posx":"1600","posy":"2900","compvalues":[["#F8AF80"]],"ui":[{"compname":"fill","compid":"124","posx":"2400","posy":"2900"}]}
+			]},
+			{"compname":"xywh","compid":"125","posx":"800","posy":"3100","compvalues":[["0","pH * 0.57","pW","pH * 0.43","true"]],"ui":[
+				{"compname":"hexcolor","compid":"126","posx":"1600","posy":"3100","compvalues":[["#FFCA91"]],"ui":[{"compname":"fill","compid":"127","posx":"2400","posy":"3100"}]}
+			]},
+			{"compname":"xywh","compid":"128","posx":"800","posy":"3300","compvalues":[["(pW - ((pH * 0.19) [min] (pW * 0.32))) [divide] 2","pH * 0.615 - (((pH * 0.19) [min] (pW * 0.32)) * 0.86)","(pH * 0.19) [min] (pW * 0.32)","(pH * 0.19) [min] (pW * 0.32)","true"]],"ui":[
+				{"compname":"hexcolor","compid":"129","posx":"1600","posy":"3300","compvalues":[["#FFF0BF"]],"ui":[{"compname":"circle","compid":"130","posx":"2400","posy":"3300","compvalues":[["true","1"]]}]}
+			]},
+			{"compname":"xywh","compid":"131","posx":"800","posy":"3500","compvalues":[["0","pH * 0.615","pW","pH * 0.385","true"]],"ui":[
+				{"compname":"hexcolor","compid":"132","posx":"1600","posy":"3500","compvalues":[["#B47579"]],"ui":[{"compname":"fill","compid":"133","posx":"2400","posy":"3500"}]}
+			]},
+			{"compname":"xywh","compid":"134","posx":"800","posy":"3700","compvalues":[["0","pH * 0.66","pW","pH * 0.34","true"]],"ui":[
+				{"compname":"hexcolor","compid":"135","posx":"1600","posy":"3700","compvalues":[["#8B6278"]],"ui":[{"compname":"fill","compid":"136","posx":"2400","posy":"3700"}]}
+			]},
+			{"compname":"xywh","compid":"137","posx":"800","posy":"3900","compvalues":[["0","pH * 0.72","pW","pH * 0.28","true"]],"ui":[
+				{"compname":"hexcolor","compid":"138","posx":"1600","posy":"3900","compvalues":[["#624F6B"]],"ui":[{"compname":"fill","compid":"139","posx":"2400","posy":"3900"}]}
+			]},
+			{"compname":"xywh","compid":"140","posx":"800","posy":"4100","compvalues":[["0","pH * 0.79","pW","pH * 0.21","true"]],"ui":[
+				{"compname":"hexcolor","compid":"141","posx":"1600","posy":"4100","compvalues":[["#443F5D"]],"ui":[{"compname":"fill","compid":"142","posx":"2400","posy":"4100"}]}
+			]},
+			{"compname":"xywh","compid":"143","posx":"800","posy":"4300","compvalues":[["0","pH * 0.88","pW","pH * 0.12","true"]],"ui":[
+				{"compname":"hexcolor","compid":"144","posx":"1600","posy":"4300","compvalues":[["#302F49"]],"ui":[{"compname":"fill","compid":"145","posx":"2400","posy":"4300"}]}
+			]},
+			{"compname":"hexcolor","compid":"146","posx":"800","posy":"4500","compvalues":[["#FFDAA5"]],"ui":[
+				{"compname":"xywh","compid":"147","posx":"1600","posy":"4500","compvalues":[["pW * 0.38","pH * 0.624","pW * 0.24","2","true"]],"ui":[{"compname":"fill","compid":"148","posx":"2400","posy":"4500"}]},
+				{"compname":"xywh","compid":"149","posx":"1600","posy":"4700","compvalues":[["pW * 0.43","pH * 0.638","pW * 0.16","2","true"]],"ui":[{"compname":"fill","compid":"150","posx":"2400","posy":"4700"}]},
+				{"compname":"xywh","compid":"151","posx":"1600","posy":"4900","compvalues":[["pW * 0.46","pH * 0.652","pW * 0.09","1","true"]],"ui":[{"compname":"fill","compid":"152","posx":"2400","posy":"4900"}]},
+				{"compname":"xywh","compid":"153","posx":"1600","posy":"5100","compvalues":[["pW * 0.41","pH * 0.674","pW * 0.15","2","true"]],"ui":[{"compname":"fill","compid":"154","posx":"2400","posy":"5100"}]},
+				{"compname":"xywh","compid":"155","posx":"1600","posy":"5300","compvalues":[["pW * 0.48","pH * 0.693","pW * 0.06","1","true"]],"ui":[{"compname":"fill","compid":"156","posx":"2400","posy":"5300"}]}
+			]}
+		]},
+		{"compname":"gate","compid":"201","uiname":"cover","posx":"0","posy":"5800","ui":[
+			{"compname":"xywh","compid":"202","posx":"800","posy":"5800","compvalues":[["12","pH * 0.135","pW - 24","26","true"]],"ui":[
+				{"compname":"hexcolor","compid":"203","posx":"1600","posy":"5800","compvalues":[["#FFD9BC"]],"ui":[
+					{"compname":"font","compid":"204","posx":"2400","posy":"5800","compvalues":[["1.12","za_bold"]],"ui":[
+						{"compname":"text","compid":"205","posx":"3200","posy":"5800","compvalues":[["'단편소설' @ ('d.novel.data.genre.' + za_lang)","centermiddle","right"]]}
+					]}
+				]}
+			]},
+			{"compname":"xywh","compid":"206","posx":"800","posy":"6100","compvalues":[["12","pH * 0.22","pW - 24","(pH * 0.105) [max] 38","true"]],"ui":[
+				{"compname":"hexcolor","compid":"207","posx":"1600","posy":"6100","compvalues":[["#FFF7EA"]],"ui":[
+					{"compname":"font","compid":"208","posx":"2400","posy":"6100","compvalues":[["(pW [divide] 132) [min] 3.4","za_bold"]],"ui":[
+						{"compname":"text","compid":"209","posx":"3200","posy":"6100","compvalues":[["'노을이 머무는 곳' @ ('d.novel.data.title.' + za_lang)","centermiddle","right"]]}
+					]}
+				]}
+			]},
+			{"compname":"xywh","compid":"210","posx":"800","posy":"6400","compvalues":[["10","pH * 0.34","pW - 20","30","true"]],"ui":[
+				{"compname":"hexcolor","compid":"211","posx":"1600","posy":"6400","compvalues":[["#FFE4CF"]],"ui":[
+					{"compname":"font","compid":"212","posx":"2400","posy":"6400","compvalues":[["(pW [divide] 260) [min] 1.45","za_font"]],"ui":[
+						{"compname":"text","compid":"213","posx":"3200","posy":"6400","compvalues":[["'' @ ('d.novel.data.subtitle.' + za_lang)","centermiddle","right"]]}
+					]}
+				]}
+			]},
+			{"compname":"xywh","compid":"214","posx":"800","posy":"6700","uiname":"start_story","compvalues":[["(pW - 76) [divide] 2","pH * 0.795 - 38","76","76","true"]],
+			 "onclick":[{"reading":"1"},{"lift":"12 ~ 0 : 0.35"},"if(sound == 1)","playsound('sound/gz_drop.wav', (80 @ 'd.settings.sound_volume') [divide] 350.0)","endif","update(0.4)"],"ui":[
+				{"compname":"hexcolor","compid":"215","posx":"1600","posy":"6700","compvalues":["ifpressed(start_story)",["#FFCA9D"],"eliffocused(start_story)",["#FFF7E6"],"else",["#FFE5C7"],"endif"],"ui":[
+					{"compname":"circle","compid":"216","posx":"2400","posy":"6700","compvalues":[["true","1"]]}
+				]},
+				{"compname":"xywh","compid":"217","posx":"1600","posy":"6900","compvalues":[["24","21","34","34","true"]],"ui":[
+					{"compname":"stretch","compid":"218","posx":"2400","posy":"6900","compvalues":[["r.gz_play","true","inner"]]}
+				]}
+			]},
+			{"compname":"xywh","compid":"219","posx":"800","posy":"7200","compvalues":[["8","pH * 0.795 + 40","pW - 16","26","true"]],"ui":[
+				{"compname":"hexcolor","compid":"220","posx":"1600","posy":"7200","compvalues":[["#FFF0DD"]],"ui":[
+					{"compname":"font","compid":"221","posx":"2400","posy":"7200","compvalues":[["1.25","za_bold"]],"ui":[
+						{"compname":"text","compid":"222","posx":"3200","posy":"7200","compvalues":["if(page == 1)",["'이야기 시작' @ ('d.novel.data.play.' + za_lang)","centermiddle","right"],"else",["'이어 읽기' @ ('d.novel.data.resume.' + za_lang)","centermiddle","right"],"endif"]}
+					]}
+				]}
+			]}
+		]},
+		{"compname":"gate","compid":"301","uiname":"reader","posx":"0","posy":"7800","ui":[
+			{"compname":"xywh","compid":"302","posx":"800","posy":"7800","compvalues":[["(pW - bookw) [divide] 2","(pH - bookh) [divide] 2 + 18 + lift","bookw","bookh","true"]],"ui":[
+				{"compname":"hexcolor","compid":"303","posx":"1600","posy":"7800","compvalues":[["#FFF6E8"]],"ui":[{"compname":"fill","compid":"304","posx":"2400","posy":"7800"}]},
+				{"compname":"xywh","compid":"305","posx":"1600","posy":"8000","compvalues":[["0","0","pW * page [divide] 6","3","true"]],"ui":[
+					{"compname":"hexcolor","compid":"306","posx":"2400","posy":"8000","compvalues":[["#DC855F"]],"ui":[{"compname":"fill","compid":"307","posx":"3200","posy":"8000"}]}
+				]},
+				{"compname":"xywh","compid":"308","posx":"1600","posy":"8200","compvalues":[["20","12","pW - 74","30","true"]],"ui":[
+					{"compname":"hexcolor","compid":"309","posx":"2400","posy":"8200","compvalues":[["#9A5F50"]],"ui":[
+						{"compname":"font","compid":"310","posx":"3200","posy":"8200","compvalues":[["1.18","za_bold"]],"ui":[
+							{"compname":"text","compid":"311","posx":"4000","posy":"8200","compvalues":[["'' @ ('d.novel.data.title.' + za_lang)","leftmiddle","right"]]}
+						]}
+					]}
+				]},
+				{"compname":"xywh","compid":"312","posx":"1600","posy":"8500","uiname":"close_story","compvalues":[["pW - 50","5","44","44","true"]],
+				 "onclick":[{"reading":"0"},"if(sound == 1)","playsound('sound/gz_tap.wav', (80 @ 'd.settings.sound_volume') [divide] 450.0)","endif","update(0.1)"],"ui":[
+					{"compname":"xywh","compid":"313","posx":"2400","posy":"8500","compvalues":[["12","12","20","20","true"]],"ui":[
+						{"compname":"stretch","compid":"314","posx":"3200","posy":"8500","compvalues":[["r.gz_close","true","inner"]]}
+					]}
+				]},
+				{"compname":"xywh","compid":"315","posx":"1600","posy":"8800","compvalues":[["20","49","pW - 40","1","true"]],"ui":[
+					{"compname":"hexcolor","compid":"316","posx":"2400","posy":"8800","compvalues":[["#E8D5C2"]],"ui":[{"compname":"fill","compid":"317","posx":"3200","posy":"8800"}]}
+				]},
+				{"compname":"xywh","compid":"318","posx":"1600","posy":"9000","compvalues":[["20","56","pW - 40","36","true"]],"ui":[
+					{"compname":"hexcolor","compid":"319","posx":"2400","posy":"9000","compvalues":[["#493744"]],"ui":[
+						{"compname":"font","compid":"320","posx":"3200","posy":"9000","compvalues":[["(pW [divide] 175) [min] 1.68","za_bold"]],"ui":[
+							{"compname":"text","compid":"321","posx":"4000","posy":"9000","compvalues":[["'' @ ('d.novel.data.story.p' + page + '.heading.' + za_lang)","leftmiddle","right"]]}
+						]}
+					]}
+				]},
+				{"compname":"xywh","compid":"322","posx":"1600","posy":"9300","compvalues":[["20","98","pW - 40","pH - 164","true"]],"ui":[
+					{"compname":"code","compid":"350","posx":"2400","posy":"9140","compinputs":[{"lineh":"(pH [divide] 13) [min] 36"},{"storypath":"'d.novel.data.story.p' + page + '.lines.'"}]},
+					{"compname":"code","compid":"351","posx":"2400","posy":"9220","compinputs":[{"bodysize":"((pW [divide] 274) [min] (lineh [divide] 16)) [min] 1.62"}]},
+					{"compname":"hexcolor","compid":"323","posx":"2400","posy":"9300","compvalues":[["#493E42"]],"ui":[
+						{"compname":"font","compid":"324","posx":"3200","posy":"9300","compvalues":[["bodysize","za_font"]],"ui":[
+							{"compname":"jump","compid":"325","posx":"4000","posy":"9300","uiname":"story_lines"}
+						]}
+					]}
+				]},
+				{"compname":"xywh","compid":"326","posx":"1600","posy":"9600","compvalues":[["20","pH - 60","pW - 40","1","true"]],"ui":[
+					{"compname":"hexcolor","compid":"327","posx":"2400","posy":"9600","compvalues":[["#E8D5C2"]],"ui":[{"compname":"fill","compid":"328","posx":"3200","posy":"9600"}]}
+				]},
+				{"compname":"if(page > 1)","compid":"329","posx":"1600","posy":"9800"},
+				{"compname":"xywh","compid":"330","posx":"1600","posy":"10000","uiname":"prev_page","compvalues":[["8","pH - 56","(pW - 32) [divide] 3","50","true"]],
+				 "onclick":[{"page":"(page - 1) [max] 1"},{"lift":"5 ~ 0 : 0.18"},"if(sound == 1)","playsound('sound/gz_tap.wav', (80 @ 'd.settings.sound_volume') [divide] 450.0)","endif","update(0.2)"],"ui":[
+					{"compname":"hexcolor","compid":"331","posx":"2400","posy":"10000","compvalues":["ifpressed(prev_page)",["#D88260"],"else",["#806B69"],"endif"],"ui":[
+						{"compname":"font","compid":"332","posx":"3200","posy":"10000","compvalues":[["1.3","za_bold"]],"ui":[
+							{"compname":"text","compid":"333","posx":"4000","posy":"10000","compvalues":[["'이전' @ ('d.novel.data.prev.' + za_lang)","centermiddle","right"]]}
+						]}
+					]}
+				]},
+				{"compname":"endif","compid":"334","posx":"1600","posy":"10300"},
+				{"compname":"xywh","compid":"335","posx":"1600","posy":"10500","compvalues":[["pW [divide] 3","pH - 56","pW [divide] 3","50","true"]],"ui":[
+					{"compname":"hexcolor","compid":"336","posx":"2400","posy":"10500","compvalues":[["#A1867A"]],"ui":[
+						{"compname":"font","compid":"337","posx":"3200","posy":"10500","compvalues":[["1.2","za_font"]],"ui":[
+							{"compname":"text","compid":"338","posx":"4000","posy":"10500","compvalues":[["'' + page + '  /  6'","centermiddle","right"]]}
+						]}
+					]}
+				]},
+				{"compname":"if(page < 6)","compid":"339","posx":"1600","posy":"10800"},
+				{"compname":"xywh","compid":"340","posx":"1600","posy":"11000","uiname":"next_page","compvalues":[["pW - ((pW - 32) [divide] 3) - 8","pH - 56","(pW - 32) [divide] 3","50","true"]],
+				 "onclick":[{"page":"(page + 1) [min] 6"},{"lift":"7 ~ 0 : 0.22"},"if(sound == 1)","playsound('sound/gz_drop.wav', (80 @ 'd.settings.sound_volume') [divide] 450.0)","endif","update(0.25)"],"ui":[
+					{"compname":"hexcolor","compid":"341","posx":"2400","posy":"11000","compvalues":["ifpressed(next_page)",["#E18A61"],"else",["#A8543D"],"endif"],"ui":[
+						{"compname":"font","compid":"342","posx":"3200","posy":"11000","compvalues":[["1.3","za_bold"]],"ui":[
+							{"compname":"text","compid":"343","posx":"4000","posy":"11000","compvalues":[["'다음' @ ('d.novel.data.next.' + za_lang)","centermiddle","right"]]}
+						]}
+					]}
+				]},
+				{"compname":"else","compid":"344","posx":"1600","posy":"11300"},
+				{"compname":"xywh","compid":"345","posx":"1600","posy":"11500","uiname":"finish_story","compvalues":[["pW - ((pW - 32) [divide] 3) - 8","pH - 56","(pW - 32) [divide] 3","50","true"]],
+				 "onclick":[{"page":"1"},{"reading":"0"},"if(sound == 1)","playsound('sound/gz_success.wav', (80 @ 'd.settings.sound_volume') [divide] 500.0)","endif","update(0.2)"],"ui":[
+					{"compname":"hexcolor","compid":"346","posx":"2400","posy":"11500","compvalues":[["#A8543D"]],"ui":[
+						{"compname":"font","compid":"347","posx":"3200","posy":"11500","compvalues":[["1.3","za_bold"]],"ui":[
+							{"compname":"text","compid":"348","posx":"4000","posy":"11500","compvalues":[["'끝내기' @ ('d.novel.data.finish.' + za_lang)","centermiddle","right"]]}
+						]}
+					]}
+				]},
+				{"compname":"endif","compid":"349","posx":"1600","posy":"11800"}
+			]}
+		]},
+		{"compname":"gate","compid":"401","uiname":"sound_control","posx":"0","posy":"12300","ui":[
+			{"compname":"xywh","compid":"402","posx":"800","posy":"12300","uiname":"toggle_sound","compvalues":[["pW - 114","4","106","42","true"]],
+			 "onclick":["if(sound == 1)",{"sound":"0"},"stopsound('sound/gz_tap.wav')","stopsound('sound/gz_drop.wav')","stopsound('sound/gz_success.wav')","else",{"sound":"1"},"playsound('sound/gz_tap.wav', (80 @ 'd.settings.sound_volume') [divide] 400.0)","endif","update(0.1)"],"ui":[
+				{"compname":"hexcolor","compid":"403","posx":"1600","posy":"12300","compvalues":["if(sound == 1)",["#FFE6C9"],"else",["#C7B8C8"],"endif"],"ui":[
+					{"compname":"font","compid":"404","posx":"2400","posy":"12300","compvalues":[["1.13","za_bold"]],"ui":[
+						{"compname":"text","compid":"405","posx":"3200","posy":"12300","compvalues":["if(sound == 1)",["'♪ 소리 켜짐' @ ('d.novel.data.soundon.' + za_lang)","centermiddle","right"],"else",["'소리 꺼짐' @ ('d.novel.data.soundoff.' + za_lang)","centermiddle","right"],"endif"]}
+					]}
+				]}
+			]}
+		]},
+		{"compname":"gate","compid":"601","uiname":"story_lines","posx":"0","posy":"13000","ui":[
+			{"compname":"xywh","compid":"602","posx":"800","posy":"13000","compvalues":[["0","0","pW","lineh","true"]],"ui":[
+				{"compname":"text","compid":"603","posx":"1600","posy":"13000","compvalues":[["'' @ (storypath + 'l1.' + za_lang)","leftmiddle","right"]]}
+			]},
+			{"compname":"xywh","compid":"604","posx":"800","posy":"13200","compvalues":[["0","lineh","pW","lineh","true"]],"ui":[
+				{"compname":"text","compid":"605","posx":"1600","posy":"13200","compvalues":[["'' @ (storypath + 'l2.' + za_lang)","leftmiddle","right"]]}
+			]},
+			{"compname":"xywh","compid":"606","posx":"800","posy":"13400","compvalues":[["0","lineh * 2","pW","lineh","true"]],"ui":[
+				{"compname":"text","compid":"607","posx":"1600","posy":"13400","compvalues":[["'' @ (storypath + 'l3.' + za_lang)","leftmiddle","right"]]}
+			]},
+			{"compname":"xywh","compid":"608","posx":"800","posy":"13600","compvalues":[["0","lineh * 3","pW","lineh","true"]],"ui":[
+				{"compname":"text","compid":"609","posx":"1600","posy":"13600","compvalues":[["'' @ (storypath + 'l4.' + za_lang)","leftmiddle","right"]]}
+			]},
+			{"compname":"xywh","compid":"610","posx":"800","posy":"13800","compvalues":[["0","lineh * 4","pW","lineh","true"]],"ui":[
+				{"compname":"text","compid":"611","posx":"1600","posy":"13800","compvalues":[["'' @ (storypath + 'l5.' + za_lang)","leftmiddle","right"]]}
+			]},
+			{"compname":"xywh","compid":"612","posx":"800","posy":"14000","compvalues":[["0","lineh * 5","pW","lineh","true"]],"ui":[
+				{"compname":"text","compid":"613","posx":"1600","posy":"14000","compvalues":[["'' @ (storypath + 'l6.' + za_lang)","leftmiddle","right"]]}
+			]},
+			{"compname":"xywh","compid":"614","posx":"800","posy":"14200","compvalues":[["0","lineh * 6","pW","lineh","true"]],"ui":[
+				{"compname":"text","compid":"615","posx":"1600","posy":"14200","compvalues":[["'' @ (storypath + 'l7.' + za_lang)","leftmiddle","right"]]}
+			]},
+			{"compname":"xywh","compid":"616","posx":"800","posy":"14400","compvalues":[["0","lineh * 7","pW","lineh","true"]],"ui":[
+				{"compname":"text","compid":"617","posx":"1600","posy":"14400","compvalues":[["'' @ (storypath + 'l8.' + za_lang)","leftmiddle","right"]]}
+			]},
+			{"compname":"xywh","compid":"618","posx":"800","posy":"14600","compvalues":[["0","lineh * 8","pW","lineh","true"]],"ui":[
+				{"compname":"text","compid":"619","posx":"1600","posy":"14600","compvalues":[["'' @ (storypath + 'l9.' + za_lang)","leftmiddle","right"]]}
+			]},
+			{"compname":"xywh","compid":"620","posx":"800","posy":"14800","compvalues":[["0","lineh * 9","pW","lineh","true"]],"ui":[
+				{"compname":"text","compid":"621","posx":"1600","posy":"14800","compvalues":[["'' @ (storypath + 'l10.' + za_lang)","leftmiddle","right"]]}
+			]},
+			{"compname":"xywh","compid":"622","posx":"800","posy":"15000","compvalues":[["0","lineh * 10","pW","lineh","true"]],"ui":[
+				{"compname":"text","compid":"623","posx":"1600","posy":"15000","compvalues":[["'' @ (storypath + 'l11.' + za_lang)","leftmiddle","right"]]}
+			]},
+			{"compname":"xywh","compid":"624","posx":"800","posy":"15200","compvalues":[["0","lineh * 11","pW","lineh","true"]],"ui":[
+				{"compname":"text","compid":"625","posx":"1600","posy":"15200","compvalues":[["'' @ (storypath + 'l12.' + za_lang)","leftmiddle","right"]]}
+			]},
+			{"compname":"xywh","compid":"626","posx":"800","posy":"15400","compvalues":[["0","lineh * 12","pW","lineh","true"]],"ui":[
+				{"compname":"text","compid":"627","posx":"1600","posy":"15400","compvalues":[["'' @ (storypath + 'l13.' + za_lang)","leftmiddle","right"]]}
+			]}
+		]}
+	],
+	"ui":[
+		{"compname":"code","compid":"501","posx":"800","posy":"100","compinputs":["if(za_lang == 'ja')",{"za_font":"'Noto Sans CJK JP.Regular' @ 'd.program.fonts.noto_sans_cjk_jp'"},{"za_bold":"'Noto Sans CJK JP.Bold'"},"else",{"za_font":"'SUIT.Regular' @ 'd.program.fonts.suit'"},{"za_bold":"'SUIT.SemiBold'"},"endif"]},
+		{"compname":"code","compid":"502","posx":"800","posy":"350","compinputs":[{"bookw":"(pW - 32) [min] 620"},{"bookh":"(pH - 72) [min] 760"}]},
+		{"compname":"jump","compid":"503","posx":"800","posy":"550","uiname":"sunset"},
+		{"compname":"if(reading == 0)","compid":"504","posx":"800","posy":"700"},
+		{"compname":"jump","compid":"505","posx":"800","posy":"850","uiname":"cover"},
+		{"compname":"else","compid":"506","posx":"800","posy":"1000"},
+		{"compname":"jump","compid":"507","posx":"800","posy":"1150","uiname":"reader"},
+		{"compname":"endif","compid":"508","posx":"800","posy":"1300"},
+		{"compname":"jump","compid":"509","posx":"1600","posy":"1300","uiname":"sound_control"}
+	]
+}

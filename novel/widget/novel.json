@@ -1,0 +1,130 @@
+{
+	"atlas":[{"path":"genzay_atlas.png"}],
+	"fonts":[{"path":"font/SUIT-Regular.ttf"},{"path":"font/SUIT-SemiBold.ttf"},{"path":"font/NotoSansCJKjp-Regular.otf"},{"path":"font/NotoSansCJKjp-Bold.otf"}],
+	"title":{"ko":"노을이 머무는 곳","en":"Where Sunset Lingers","ja":"夕焼けの残る場所"},
+	"genre":{"ko":"단 편 소 설   ·   01","en":"SHORT STORY   ·   01","ja":"短編小説   ·   01"},
+	"subtitle":{"ko":"그해 여름, 우리는 같은 노을을 보았다.","en":"That summer, we shared a sunset.","ja":"あの夏、同じ夕焼けを見ていた。"},
+	"play":{"ko":"이야기 시작","en":"Play story","ja":"物語を始める"},
+	"resume":{"ko":"이어 읽기","en":"Continue reading","ja":"続きを読む"},
+	"prev":{"ko":"‹  이전","en":"‹  Back","ja":"‹  前へ"},
+	"next":{"ko":"다음  ›","en":"Next  ›","ja":"次へ  ›"},
+	"finish":{"ko":"끝내기","en":"Finish","ja":"読み終える"},
+	"soundon":{"ko":"♪  소리 켜짐","en":"♪  Sound on","ja":"♪  音声オン"},
+	"soundoff":{"ko":"소리 꺼짐","en":"Sound off","ja":"音声オフ"},
+	"story":{
+		"p1":{
+			"heading":{"ko":"01   오래된 정류장","en":"01   The Old Bus Stop","ja":"01   古いバス停"},
+			"body":{"ko":"십 년 만에 돌아온 바닷마을에는 아직도 버스가 하루에 세 번만 왔다.\n\n마지막 버스에서 내리자 짭조름한 바람이 옷깃을 흔들었다. 정류장 옆 나무 의자는 한쪽 다리가 짧아져 있었다.\n\n나는 무심코 의자 밑을 더듬었다.\n\n손끝에 작은 양철 상자가 닿았다.","en":"Ten years later, the seaside village still had only three buses a day.\n\nI stepped off the last one. Salt wind tugged at my collar. The bench beside the stop had a short leg now.\n\nWithout thinking, I reached beneath the seat.\n\nMy fingers touched a little tin box.","ja":"十年ぶりに帰った海辺の町には、今も一日に三度しかバスが来なかった。\n\n最終バスを降りると、潮風が襟を揺らした。バス停の木のベンチは、脚が一本短くなっていた。\n\n何気なく座面の下を探った。\n\n指先に小さなブリキの箱が触れた。"},
+			"lines":{
+				"l1":{"ko":"십 년 만에 돌아온 바닷마을에는","en":"Ten years later, the seaside village","ja":"十年ぶりに帰った海辺の町には、"},
+				"l2":{"ko":"아직도 버스가 하루에 세 번만 왔다.","en":"still had only three buses a day.","ja":"今も一日に三度しかバスが来なかった。"},
+				"l3":{"ko":"","en":"","ja":""},
+				"l4":{"ko":"마지막 버스에서 내리자 짭조름한","en":"I stepped off the last one. Salt wind","ja":"最終バスを降りると、潮風が襟を"},
+				"l5":{"ko":"바람이 옷깃을 흔들었다. 정류장 옆","en":"tugged at my collar. The bench beside","ja":"揺らした。バス停の木のベンチは、"},
+				"l6":{"ko":"나무 의자는 한쪽 다리가 짧아져 있었다.","en":"the stop had a short leg now.","ja":"脚が一本短くなっていた。"},
+				"l7":{"ko":"","en":"","ja":""},
+				"l8":{"ko":"나는 무심코 의자 밑을 더듬었다.","en":"Without thinking, I reached beneath","ja":"何気なく座面の下を探った。"},
+				"l9":{"ko":"","en":"the seat.","ja":""},
+				"l10":{"ko":"손끝에 작은 양철 상자가 닿았다.","en":"","ja":"指先に小さなブリキの箱が触れた。"},
+				"l11":{"ko":"","en":"My fingers touched a little tin box.","ja":""},
+				"l12":{"ko":"","en":"","ja":""},
+				"l13":{"ko":"","en":"","ja":""}
+			}
+		},
+		"p2":{
+			"heading":{"ko":"02   여름의 약속","en":"02   A Summer Promise","ja":"02   夏の約束"},
+			"body":{"ko":"열일곱 살의 우리는 해가 질 때마다 이곳에 앉아 편지를 썼다.\n\n서윤은 편지마다 날짜 대신 그날의 하늘색을 적었다. 살구색, 복숭아색, 가끔은 덜 익은 자두색.\n\n마을을 떠나던 날, 나는 마지막 편지를 읽지 못했다.\n\n버스가 너무 일찍 왔으니까.","en":"At seventeen, we sat here every evening writing letters.\n\nInstead of a date, Seoyun wrote the color of the sky. Apricot. Peach. Sometimes the purple of an unripe plum.\n\nThe day I left, I never read her last letter.\n\nThe bus came too early.","ja":"十七歳の私たちは、日暮れになるとここで手紙を書いた。\n\nソユンは日付の代わりに空の色を記した。杏色、桃色、ときには熟す前のすももの色。\n\n町を離れた日、最後の手紙は読めなかった。\n\nバスが早く来すぎたから。"},
+			"lines":{
+				"l1":{"ko":"열일곱 살의 우리는 해가 질 때마다","en":"At seventeen, we sat here every","ja":"十七歳の私たちは、日暮れになると"},
+				"l2":{"ko":"이곳에 앉아 편지를 썼다.","en":"evening writing letters.","ja":"ここで手紙を書いた。"},
+				"l3":{"ko":"","en":"","ja":""},
+				"l4":{"ko":"서윤은 편지마다 날짜 대신 그날의","en":"Instead of a date, Seoyun wrote the","ja":"ソユンは日付の代わりに空の色を"},
+				"l5":{"ko":"하늘색을 적었다. 살구색, 복숭아색,","en":"color of the sky. Apricot. Peach.","ja":"記した。杏色、桃色、ときには"},
+				"l6":{"ko":"가끔은 덜 익은 자두색.","en":"Sometimes the purple of an unripe plum.","ja":"熟す前のすももの色。"},
+				"l7":{"ko":"","en":"","ja":""},
+				"l8":{"ko":"마을을 떠나던 날, 나는 마지막 편지를","en":"The day I left, I never read her","ja":"町を離れた日、最後の手紙は"},
+				"l9":{"ko":"읽지 못했다.","en":"last letter.","ja":"読めなかった。"},
+				"l10":{"ko":"","en":"","ja":""},
+				"l11":{"ko":"버스가 너무 일찍 왔으니까.","en":"The bus came too early.","ja":"バスが早く来すぎたから。"},
+				"l12":{"ko":"","en":"","ja":""},
+				"l13":{"ko":"","en":"","ja":""}
+			}
+		},
+		"p3":{
+			"heading":{"ko":"03   이름 없는 색","en":"03   A Color Without a Name","ja":"03   名前のない色"},
+			"body":{"ko":"녹슨 뚜껑을 열었다. 낡은 봉투 한 장과 파란 유리 조각이 들어 있었다.\n\n봉투에는 익숙한 글씨가 남아 있었다.\n\n『오늘은 무슨 색인지 모르겠어. 네가 돌아오면 같이 이름을 지어 줘.』\n\n나는 한참 동안 봉투를 손에 쥔 채 수평선을 바라보았다.","en":"I lifted the rusty lid. Inside were a worn envelope and a piece of blue sea glass.\n\nI knew the handwriting.\n\n『I cannot name the color today. When you come back, help me find a name for it.』\n\nI held the envelope and watched the horizon for a long time.","ja":"錆びた蓋を開けると、古い封筒と青いガラスの欠片が入っていた。\n\n懐かしい筆跡が残っていた。\n\n『今日は何色かわからない。帰ってきたら、一緒に名前をつけてね。』\n\n封筒を握ったまま、しばらく水平線を見つめた。"},
+			"lines":{
+				"l1":{"ko":"녹슨 뚜껑을 열었다. 낡은 봉투 한 장과","en":"I lifted the rusty lid. Inside were a","ja":"錆びた蓋を開けると、古い封筒と"},
+				"l2":{"ko":"파란 유리 조각이 들어 있었다.","en":"worn envelope and a piece of blue","ja":"青いガラスの欠片が入っていた。"},
+				"l3":{"ko":"","en":"sea glass.","ja":""},
+				"l4":{"ko":"봉투에는 익숙한 글씨가 남아 있었다.","en":"","ja":"懐かしい筆跡が残っていた。"},
+				"l5":{"ko":"","en":"I knew the handwriting.","ja":""},
+				"l6":{"ko":"『오늘은 무슨 색인지 모르겠어.","en":"","ja":"『今日は何色かわからない。"},
+				"l7":{"ko":"네가 돌아오면 같이 이름을 지어 줘.』","en":"『I cannot name the color today.","ja":"帰ってきたら、一緒に名前をつけてね。』"},
+				"l8":{"ko":"","en":"When you come back, help me find","ja":""},
+				"l9":{"ko":"나는 한참 동안 봉투를 손에 쥔 채","en":"a name for it.』","ja":"封筒を握ったまま、しばらく"},
+				"l10":{"ko":"수평선을 바라보았다.","en":"","ja":"水平線を見つめた。"},
+				"l11":{"ko":"","en":"I held the envelope and watched","ja":""},
+				"l12":{"ko":"","en":"the horizon for a long time.","ja":""},
+				"l13":{"ko":"","en":"","ja":""}
+			}
+		},
+		"p4":{
+			"heading":{"ko":"04   두 잔의 차","en":"04   Two Cups of Tea","ja":"04   二杯のお茶"},
+			"body":{"ko":"“아직도 그걸 가지고 있네.”\n\n등 뒤에서 들려온 목소리에 돌아보았다. 서윤이 종이컵 두 개를 들고 서 있었다.\n\n“네가 오늘 온다고 어머니께 들었어.”\n\n그녀가 건넨 따뜻한 보리차에서는 오래전 여름마다 마시던 것과 똑같은 냄새가 났다.","en":"“You still have that.”\n\nI turned. Seoyun stood behind me, holding two paper cups.\n\n“Your mother told me you were coming today.”\n\nShe handed me warm barley tea. It smelled exactly like the tea we used to drink every summer.","ja":"「まだ持っていたんだね」\n\n振り向くと、ソユンが紙コップを二つ持って立っていた。\n\n「今日帰るって、お母さんから聞いたの」\n\n差し出された温かい麦茶は、昔の夏とまったく同じ香りがした。"},
+			"lines":{
+				"l1":{"ko":"“아직도 그걸 가지고 있네.”","en":"“You still have that.”","ja":"「まだ持っていたんだね」"},
+				"l2":{"ko":"","en":"","ja":""},
+				"l3":{"ko":"등 뒤에서 들려온 목소리에 돌아보았다.","en":"I turned. Seoyun stood behind me,","ja":"振り向くと、ソユンが紙コップを"},
+				"l4":{"ko":"서윤이 종이컵 두 개를 들고 서 있었다.","en":"holding two paper cups.","ja":"二つ持って立っていた。"},
+				"l5":{"ko":"","en":"","ja":""},
+				"l6":{"ko":"“네가 오늘 온다고 어머니께 들었어.”","en":"“Your mother told me you were","ja":"「今日帰るって、お母さんから聞いたの」"},
+				"l7":{"ko":"","en":"coming today.”","ja":""},
+				"l8":{"ko":"그녀가 건넨 따뜻한 보리차에서는","en":"","ja":"差し出された温かい麦茶は、"},
+				"l9":{"ko":"오래전 여름마다 마시던 것과 똑같은","en":"She handed me warm barley tea.","ja":"昔の夏とまったく同じ香りがした。"},
+				"l10":{"ko":"냄새가 났다.","en":"It smelled exactly like the tea we","ja":""},
+				"l11":{"ko":"","en":"used to drink every summer.","ja":""},
+				"l12":{"ko":"","en":"","ja":""},
+				"l13":{"ko":"","en":"","ja":""}
+			}
+		},
+		"p5":{
+			"heading":{"ko":"05   늦은 대답","en":"05   A Late Reply","ja":"05   遅い返事"},
+			"body":{"ko":"“답장이 많이 늦었지?”\n\n서윤은 웃으며 짧은 다리 쪽에 돌멩이를 받쳤다. 기울어 있던 의자가 반듯해졌다.\n\n“괜찮아. 나도 아직 이름을 못 지었거든.”\n\n우리는 나란히 앉았다. 파란 유리 너머로 붉은 해가 천천히 바다에 잠겼다.","en":"“My reply is rather late, isn't it?”\n\nSeoyun smiled and slipped a stone under the short leg. The bench settled level.\n\n“That's all right. I still haven't found a name either.”\n\nWe sat side by side. Through the blue glass, the red sun slowly sank into the sea.","ja":"「返事、ずいぶん遅くなったね」\n\nソユンは笑って短い脚の下に小石を置いた。ベンチが水平になった。\n\n「いいよ。私もまだ名前をつけられないから」\n\n二人で並んで座った。青いガラス越しに赤い太陽が海へ沈んだ。"},
+			"lines":{
+				"l1":{"ko":"“답장이 많이 늦었지?”","en":"“My reply is rather late, isn't it?”","ja":"「返事、ずいぶん遅くなったね」"},
+				"l2":{"ko":"","en":"","ja":""},
+				"l3":{"ko":"서윤은 웃으며 짧은 다리 쪽에 돌멩이를","en":"Seoyun smiled and slipped a stone","ja":"ソユンは笑って短い脚の下に小石を"},
+				"l4":{"ko":"받쳤다. 기울어 있던 의자가 반듯해졌다.","en":"under the short leg. The bench","ja":"置いた。ベンチが水平になった。"},
+				"l5":{"ko":"","en":"settled level.","ja":""},
+				"l6":{"ko":"“괜찮아. 나도 아직 이름을 못 지었거든.”","en":"","ja":"「いいよ。私もまだ名前を"},
+				"l7":{"ko":"","en":"“That's all right. I still haven't","ja":"つけられないから」"},
+				"l8":{"ko":"우리는 나란히 앉았다. 파란 유리 너머로","en":"found a name either.”","ja":""},
+				"l9":{"ko":"붉은 해가 천천히 바다에 잠겼다.","en":"","ja":"二人で並んで座った。青いガラス越しに"},
+				"l10":{"ko":"","en":"We sat side by side. Through the","ja":"赤い太陽が海へ沈んだ。"},
+				"l11":{"ko":"","en":"blue glass, the red sun slowly","ja":""},
+				"l12":{"ko":"","en":"sank into the sea.","ja":""},
+				"l13":{"ko":"","en":"","ja":""}
+			}
+		},
+		"p6":{
+			"heading":{"ko":"06   노을이 머무는 곳","en":"06   Where Sunset Lingers","ja":"06   夕焼けの残る場所"},
+			"body":{"ko":"“돌아온 사람의 색은 어때?”\n\n내 말에 서윤은 잠시 생각하더니 봉투 뒷면에 작은 글씨를 적었다.\n\n『그리고 기다린 사람의 색.』\n\n해가 완전히 사라진 뒤에도 우리는 한동안 자리를 뜨지 않았다. 그날의 노을은 두 사람의 손바닥 안에 오래도록 남아 있었다.\n\n끝.","en":"“How about the color of coming home?”\n\nSeoyun thought for a moment, then wrote on the back of the envelope.\n\n『And the color of waiting.』\n\nLong after the sun had gone, we stayed on that bench. The sunset lingered in the palms of our hands.\n\nThe End.","ja":"「帰ってきた人の色はどう？」\n\nソユンは少し考えて、封筒の裏に小さく書いた。\n\n『そして、待っていた人の色。』\n\n日が沈んでも、二人はそこに座っていた。あの日の夕焼けは、いつまでも二人の手のひらに残っていた。\n\nおしまい。"},
+			"lines":{
+				"l1":{"ko":"“돌아온 사람의 색은 어때?”","en":"“How about the color of coming home?”","ja":"「帰ってきた人の色はどう？」"},
+				"l2":{"ko":"","en":"","ja":""},
+				"l3":{"ko":"내 말에 서윤은 잠시 생각하더니","en":"Seoyun thought for a moment, then","ja":"ソユンは少し考えて、封筒の裏に"},
+				"l4":{"ko":"봉투 뒷면에 작은 글씨를 적었다.","en":"wrote on the back of the envelope.","ja":"小さく書いた。"},
+				"l5":{"ko":"","en":"","ja":""},
+				"l6":{"ko":"『그리고 기다린 사람의 색.』","en":"『And the color of waiting.』","ja":"『そして、待っていた人の色。』"},
+				"l7":{"ko":"","en":"","ja":""},
+				"l8":{"ko":"해가 완전히 사라진 뒤에도 우리는","en":"Long after the sun had gone, we","ja":"日が沈んでも、二人はそこに"},
+				"l9":{"ko":"한동안 자리를 뜨지 않았다. 그날의","en":"stayed on that bench. The sunset","ja":"座っていた。あの日の夕焼けは、"},
+				"l10":{"ko":"노을은 두 사람의 손바닥 안에","en":"lingered in the palms of our hands.","ja":"いつまでも二人の手のひらに"},
+				"l11":{"ko":"오래도록 남아 있었다.","en":"","ja":"残っていた。"},
+				"l12":{"ko":"","en":"The End.","ja":""},
+				"l13":{"ko":"끝.","en":"","ja":"おしまい。"}
+			}
+		}
+	}
+}

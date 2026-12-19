@@ -1,0 +1,12 @@
+{
+	"focus":-1,
+	"list":
+	[
+		{
+			"dom":"novel",
+			"script":"novel.zay",
+			"title":"novel"
+		}
+	],
+	"version":"zayapp_deck_v1"
+}
