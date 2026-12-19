@@ -1,0 +1,12 @@
+{
+	"focus":-1,
+	"list":
+	[
+		{
+			"dom":"supermario",
+			"script":"supermario.zay",
+			"title":"supermario"
+		}
+	],
+	"version":"zayapp_deck_v1"
+}

@@ -1,0 +1,14 @@
+{
+	"atlas":[{"path":"genzay_atlas.png"}],
+	"fonts":[{"path":"font/SUIT-Regular.ttf"},{"path":"font/NotoSansCJKjp-Regular.otf"},{"path":"font/SUIT-SemiBold.ttf"},{"path":"font/NotoSansCJKjp-Bold.otf"}],
+	"title":{"ko":"구름섬 점프","en":"Cloud Hop","ja":"雲の島ジャンプ"},
+	"reset":{"ko":"다시 시작","en":"Restart","ja":"リセット"},
+	"best":{"ko":"최고","en":"Best","ja":"最高"},
+	"short":{"ko":"짧은 점프 · 1칸","en":"Short · 1","ja":"小ジャンプ・1"},
+	"long":{"ko":"긴 점프 · 2칸","en":"Long · 2","ja":"大ジャンプ・2"},
+	"hint":{"ko":"물에 빠지지 않고 별을 모아 깃발에 도착하세요!","en":"Collect stars and reach the flag!","ja":"星を集めて旗を目指そう！"},
+	"clear":{"ko":"도착 성공!","en":"Stage clear!","ja":"クリア！"},
+	"over":{"ko":"게임 오버","en":"Game over","ja":"ゲームオーバー"},
+	"again":{"ko":"다시 도전해 최고 기록을 세워 보세요!","en":"Try again and beat your best!","ja":"もう一度挑戦しよう！"},
+	"replay":{"ko":"다시 플레이","en":"Play again","ja":"もう一度遊ぶ"}
+}
