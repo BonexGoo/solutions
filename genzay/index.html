@@ -134,7 +134,7 @@
     <section class="intro" aria-labelledby="app-name">
       <div class="identity">
         <img src="image/icon/genzay.png" srcset="image/icon/genzay_512.png 2x" alt="" width="78" height="78">
-        <h1 id="app-name">GenZay</h1><span class="version">v0.6.5</span>
+        <h1 id="app-name">GenZay</h1><span class="version">v0.7.7</span>
       </div>
       <h2 data-i18n="heading">GPT와 대화하며 앱 만들기</h2>
       <p class="summary" data-i18n="summary">만들고 싶은 앱을 설명하고 이미지나 문서를 첨부하세요. GPT가 만든 ZayApp 사이트를 실행해 보고, 대화를 이어 가며 수정할 수 있어요.</p>
@@ -163,12 +163,12 @@
       <ol>
         <li>
           <h3 data-i18n="local">PC에서 GenZay 열기</h3>
-          <p data-i18n="localText">위 주소를 ZayApp 일반 창에서 열고 처음 연결할 때 사이트 주소를 확인한 뒤 프로젝트 폴더를 선택하세요.</p>
+          <p data-i18n="localText">PC용 ZayApp의 일반 창에서 위 주소를 열고 프로젝트 폴더를 선택하세요. 같은 폴더의 프로젝트는 brain에 저장된 제작 팁을 공유합니다.</p>
           <p class="example"><span id="example-label" data-i18n="example">예시</span><code id="local-address">http://localhost/genzay/</code></p>
         </li>
         <li>
           <h3 data-i18n="access">배포 위치 설정</h3>
-          <p data-i18n="accessText">설정에서 로컬 폴더 또는 WinSCP에 저장한 FTP·SFTP 사이트와 상위 폴더를 지정하세요. 원하는 버전에서 배포를 누르면 프로젝트 ID 폴더로 바로 전송됩니다.</p>
+          <p data-i18n="accessText">설정에서 로컬 폴더, FTP, SFTP, GitHub 중 하나를 선택하세요. GitHub를 선택하면 서비스 기본 URL을 설정한 뒤 결과 카드에서 앱 소개 링크를 복사할 수 있습니다. WinSCP 6.3.2 이상은 FTP와 SFTP에만 필요합니다.</p>
         </li>
         <li>
           <h3 data-i18n="account">ChatGPT 계정 연결</h3>
@@ -221,11 +221,11 @@
         addressHint: 'Paste this address into the address bar in ZayApp for PC.',
         guide: 'Edit projects on your PC',
         local: 'Open GenZay on your PC',
-        localText: 'Open this address in a regular ZayApp window, verify the site at first launch and choose your project folder.',
+        localText: 'Open this address in a regular ZayApp window and choose your project folder. Projects in the same folder share the tips saved in brain.',
         localReady: 'Open this address in a regular window in ZayApp for PC.',
         example: 'Example',
         access: 'Set a deployment destination',
-        accessText: 'In Settings, choose a local folder or a saved WinSCP FTP/SFTP site and parent folder. Deploy sends the chosen revision to a subfolder named after the project ID.',
+        accessText: 'Choose a local folder, FTP, SFTP or GitHub in Settings. For GitHub, set the public base URL to copy a link to the app page from a result card. Only FTP and SFTP require WinSCP 6.3.2 or later.',
         account: 'Connect your ChatGPT account',
         accountText: 'Make sure Codex CLI is installed, then sign in to ChatGPT from GenZay.',
         docs: 'Codex CLI installation guide'
@@ -244,11 +244,11 @@
         addressHint: 'PC版ZayAppのアドレスバーに貼り付けてください。',
         guide: 'PCでプロジェクトを編集する',
         local: 'PC で GenZay を開く',
-        localText: 'ZayApp の通常ウィンドウで上のアドレスを開き、接続先を確認してプロジェクトフォルダーを選択します。',
+        localText: 'ZayApp の通常ウィンドウで上のアドレスを開き、プロジェクトフォルダーを選択します。同じフォルダー内では brain に保存した制作のヒントを共有します。',
         localReady: 'PC版ZayAppの通常ウィンドウで下のアドレスを開きます。',
         example: '例',
         access: '公開先を設定',
-        accessText: '設定でローカルフォルダー、または WinSCP の保存済み FTP・SFTP サイトと親フォルダーを指定します。公開を押すと選択した版がプロジェクト ID のフォルダーに転送されます。',
+        accessText: '設定でローカルフォルダー、FTP、SFTP、GitHub から選択します。GitHub ではサービスのベース URL を設定すると、結果カードからアプリ紹介ページのリンクをコピーできます。WinSCP 6.3.2 以降が必要なのは FTP と SFTP のみです。',
         account: 'ChatGPTアカウントを接続',
         accountText: 'Codex CLIがインストールされていることを確認し、GenZayからChatGPTにログインします。',
         docs: 'Codex CLIのインストール方法'
