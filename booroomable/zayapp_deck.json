@@ -1,0 +1,12 @@
+{
+	"focus":-1,
+	"list":
+	[
+		{
+			"dom":"booroomable",
+			"script":"booroomable.zay",
+			"title":"booroomable"
+		}
+	],
+	"version":"zayapp_deck_v1"
+}
