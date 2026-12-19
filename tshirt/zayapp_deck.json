@@ -1,0 +1,12 @@
+{
+	"focus":-1,
+	"list":
+	[
+		{
+			"dom":"tshirt",
+			"script":"tshirt.zay",
+			"title":"tshirt"
+		}
+	],
+	"version":"zayapp_deck_v1"
+}

@@ -1,0 +1,15 @@
+{
+	"atlas":[{"path":"genzay_atlas.png"}],
+	"fonts":[{"path":"font/SUIT-Regular.ttf"},{"path":"font/SUIT-SemiBold.ttf"},{"path":"font/NotoSansCJKjp-Regular.otf"},{"path":"font/NotoSansCJKjp-Bold.otf"}],
+	"title":{"ko":"티셔츠 스튜디오","en":"T-shirt Studio","ja":"Tシャツスタジオ"},
+	"reset":{"ko":"초기화","en":"Reset","ja":"リセット"},
+	"art":{"ko":"그림","en":"Art","ja":"素材"},
+	"drop":{"ko":"여기에 놓기","en":"Drop here","ja":"ここに配置"},
+	"hint":{"ko":"그림을 끌어오거나 눌러 보세요","en":"Drag or tap artwork","ja":"素材をドラッグ、またはタップ"},
+	"move":{"ko":"그림을 드래그해 위치를 바꿔 보세요","en":"Drag artwork to reposition","ja":"ドラッグして位置を調整"},
+	"size":{"ko":"그림 크기","en":"Size","ja":"サイズ"},
+	"add":{"ko":"이미지 추가","en":"Add image","ja":"画像を追加"},
+	"importhint":{"ko":"외부 이미지를 여기에 끌어 놓으세요","en":"Drop an image here","ja":"画像をここにドロップ"},
+	"confirm":{"ko":"그림 목록에 추가","en":"Add to library","ja":"素材一覧に追加"},
+	"drag":{"item":{"path":"","name":""}}
+}
